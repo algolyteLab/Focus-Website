@@ -1,0 +1,13 @@
+# Send the app sources and captured site only.
+**
+!Dockerfile
+!serve.py
+!accounts.py
+!admin.py
+!admin_data.py
+!cms.py
+!public_cms.py
+!manifest.json
+!site/
+!site/**
+site/**/*.download

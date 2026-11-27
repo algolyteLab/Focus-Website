@@ -1,0 +1,257 @@
+{
+  "source": "https://www.focus.co.ke",
+  "capturedOn": "2026-11-26",
+  "pages": [
+    {
+      "url": "https://www.focus.co.ke/",
+      "route": "/",
+      "path": "index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/services",
+      "route": "/services",
+      "path": "services/index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/facilities",
+      "route": "/facilities",
+      "path": "facilities/index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/quote",
+      "route": "/quote",
+      "path": "quote/index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/about",
+      "route": "/about",
+      "path": "about/index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/contact",
+      "route": "/contact",
+      "path": "contact/index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/faqs",
+      "route": "/faqs",
+      "path": "faqs/index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/sustainability",
+      "route": "/sustainability",
+      "path": "sustainability/index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/careers",
+      "route": "/careers",
+      "path": "careers/index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/news",
+      "route": "/news",
+      "path": "news/index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/tracking",
+      "route": "/tracking",
+      "path": "tracking/index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/privacy",
+      "route": "/privacy",
+      "path": "privacy/index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/terms",
+      "route": "/terms",
+      "path": "terms/index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/services/container-handling",
+      "route": "/services/container-handling",
+      "path": "services/container-handling/index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/services/motor-vehicle-transfer",
+      "route": "/services/motor-vehicle-transfer",
+      "path": "services/motor-vehicle-transfer/index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/services/reefer-handling",
+      "route": "/services/reefer-handling",
+      "path": "services/reefer-handling/index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/services/project-cargo",
+      "route": "/services/project-cargo",
+      "path": "services/project-cargo/index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/services/out-of-gauge-cargo",
+      "route": "/services/out-of-gauge-cargo",
+      "path": "services/out-of-gauge-cargo/index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/services/warehousing",
+      "route": "/services/warehousing",
+      "path": "services/warehousing/index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/services/loose-cargo",
+      "route": "/services/loose-cargo",
+      "path": "services/loose-cargo/index.html"
+    },
+    {
+      "url": "https://www.focus.co.ke/services/export-cargo",
+      "route": "/services/export-cargo",
+      "path": "services/export-cargo/index.html"
+    }
+  ],
+  "redirects": {
+    "/mission-vision": "/about#mission",
+    "/container-handling": "/services/container-handling"
+  },
+  "binaryAssets": [
+    {
+      "url": "https://www.focus.co.ke/icon.png?icon.2swxcz38ykyco.png",
+      "path": "/icon.png"
+    },
+    {
+      "url": "https://www.focus.co.ke/apple-icon.png?apple-icon.244ewiv3qje9j.png",
+      "path": "/apple-icon.png"
+    },
+    {
+      "url": "https://www.focus.co.ke/_next/static/immutable/media/focus-logo-dark.1438o2gqbpu7y.png",
+      "path": "/_next/static/immutable/media/focus-logo-dark.1438o2gqbpu7y.png"
+    },
+    {
+      "url": "https://www.focus.co.ke/images/container-stacks.jpg",
+      "path": "/images/container-stacks.jpg"
+    },
+    {
+      "url": "https://zfkazsswnasgkbiazgon.supabase.co/storage/v1/object/public/website-media/container-yard.jpg",
+      "path": "/_archive/media/container-yard.jpg"
+    },
+    {
+      "url": "https://zfkazsswnasgkbiazgon.supabase.co/storage/v1/object/public/website-media/vehicle-yard.jpg",
+      "path": "/_archive/media/vehicle-yard.jpg"
+    },
+    {
+      "url": "https://zfkazsswnasgkbiazgon.supabase.co/storage/v1/object/public/website-media/reefer-handling.jpg",
+      "path": "/_archive/media/reefer-handling.jpg"
+    },
+    {
+      "url": "https://zfkazsswnasgkbiazgon.supabase.co/storage/v1/object/public/website-media/project-cargo-lift.jpg",
+      "path": "/_archive/media/project-cargo-lift.jpg"
+    },
+    {
+      "url": "https://zfkazsswnasgkbiazgon.supabase.co/storage/v1/object/public/website-media/focus-yard-project-cargo.jpg",
+      "path": "/_archive/media/focus-yard-project-cargo.jpg"
+    },
+    {
+      "url": "https://zfkazsswnasgkbiazgon.supabase.co/storage/v1/object/public/website-media/warehouse-exterior.png",
+      "path": "/_archive/media/warehouse-exterior.png"
+    },
+    {
+      "url": "https://zfkazsswnasgkbiazgon.supabase.co/storage/v1/object/public/website-media/loose-cargo.jpg",
+      "path": "/_archive/media/loose-cargo.jpg"
+    },
+    {
+      "url": "https://zfkazsswnasgkbiazgon.supabase.co/storage/v1/object/public/website-media/export-cargo.jpg",
+      "path": "/_archive/media/export-cargo.jpg"
+    },
+    {
+      "url": "https://zfkazsswnasgkbiazgon.supabase.co/storage/v1/object/public/website-media/vehicle-transfer.jpg",
+      "path": "/_archive/media/vehicle-transfer.jpg"
+    },
+    {
+      "url": "https://zfkazsswnasgkbiazgon.supabase.co/storage/v1/object/public/website-media/warehouse-20261004021545.jpg",
+      "path": "/_archive/media/warehouse-20261004021545.jpg"
+    },
+    {
+      "url": "https://zfkazsswnasgkbiazgon.supabase.co/storage/v1/object/public/website-media/reach-stacker.jpg",
+      "path": "/_archive/media/reach-stacker.jpg"
+    },
+    {
+      "url": "https://www.focus.co.ke/images/container-yard.jpg",
+      "path": "/images/container-yard.jpg"
+    },
+    {
+      "url": "https://www.focus.co.ke/images/project-cargo-lift.jpg",
+      "path": "/images/project-cargo-lift.jpg"
+    },
+    {
+      "url": "https://www.focus.co.ke/images/warehouse.jpg",
+      "path": "/images/warehouse.jpg"
+    },
+    {
+      "url": "https://www.focus.co.ke/images/export-cargo.jpg",
+      "path": "/images/export-cargo.jpg"
+    },
+    {
+      "url": "https://www.focus.co.ke/_next/static/immutable/media/83afe278b6a6bb3c-s.p.45535valc9rzk.woff2",
+      "path": "/_next/static/immutable/media/83afe278b6a6bb3c-s.p.45535valc9rzk.woff2"
+    },
+    {
+      "url": "https://www.focus.co.ke/_next/static/immutable/media/2c55a0e60120577a-s.03ez25a9g3i0n.woff2",
+      "path": "/_next/static/immutable/media/2c55a0e60120577a-s.03ez25a9g3i0n.woff2"
+    },
+    {
+      "url": "https://www.focus.co.ke/_next/static/immutable/media/9c72aa0f40e4eef8-s.3i9rha7jpxn0q.woff2",
+      "path": "/_next/static/immutable/media/9c72aa0f40e4eef8-s.3i9rha7jpxn0q.woff2"
+    },
+    {
+      "url": "https://www.focus.co.ke/_next/static/immutable/media/ad66f9afd8947f86-s.2o7ko1d-5m1xu.woff2",
+      "path": "/_next/static/immutable/media/ad66f9afd8947f86-s.2o7ko1d-5m1xu.woff2"
+    },
+    {
+      "url": "https://www.focus.co.ke/_next/static/immutable/media/5476f68d60460930-s.1ee5w62fj497l.woff2",
+      "path": "/_next/static/immutable/media/5476f68d60460930-s.1ee5w62fj497l.woff2"
+    },
+    {
+      "url": "https://www.focus.co.ke/_next/static/immutable/media/2bbe8d2671613f1f-s.1way2z9fj6cig.woff2",
+      "path": "/_next/static/immutable/media/2bbe8d2671613f1f-s.1way2z9fj6cig.woff2"
+    },
+    {
+      "url": "https://www.focus.co.ke/_next/static/immutable/media/1bffadaabf893a1e-s.0szrwpqb9mkwe.woff2",
+      "path": "/_next/static/immutable/media/1bffadaabf893a1e-s.0szrwpqb9mkwe.woff2"
+    },
+    {
+      "url": "https://www.focus.co.ke/_next/static/immutable/media/focus-logo-light.42q41kibw4xvi.png",
+      "path": "/_next/static/immutable/media/focus-logo-light.42q41kibw4xvi.png"
+    },
+    {
+      "url": "https://www.focus.co.ke/_next/static/immutable/media/focus-mark.1ecu3kmpn1il2.png",
+      "path": "/_next/static/immutable/media/focus-mark.1ecu3kmpn1il2.png"
+    }
+  ],
+  "textAssets": [
+    "/_next/static/immutable/chunks/0oorjurf6ixqp.css",
+    "/_next/static/immutable/chunks/0-po6z9-hf80i.css",
+    "/_next/static/immutable/chunks/17tuxysuvqwd2.js",
+    "/_next/static/immutable/chunks/2wilaw-s27oq8.js",
+    "/_next/static/immutable/chunks/3tye5ci7h2656.js",
+    "/_next/static/immutable/chunks/3d86o6k__mt_8.js",
+    "/_next/static/immutable/chunks/31tcpybs-b989.js",
+    "/_next/static/immutable/chunks/turbopack-28i__hsiys-4c.js",
+    "/_next/static/immutable/chunks/3r392yjnzccf4.js",
+    "/_next/static/immutable/chunks/1kswvw6pdl542.js",
+    "/_next/static/immutable/chunks/3zt7a0y4_cu62.js",
+    "/_next/static/immutable/chunks/0ba3hiz008g-s.js",
+    "/_next/static/immutable/chunks/44j4bbqqxx6s9.js",
+    "/_next/static/immutable/chunks/0bzeqe-e2c216.js",
+    "/_next/static/immutable/chunks/05e78a9ozg6f7.js",
+    "/_next/static/immutable/chunks/3_eyjrevs0dme.js",
+    "/_next/static/immutable/chunks/0c0hxoamwjsbw.js",
+    "/_next/static/immutable/chunks/0nhxa4yl3sbey.js",
+    "/_next/static/immutable/chunks/3d_-lobbwtat5.js",
+    "/_next/static/immutable/chunks/394m7uzzek1lt.js",
+    "/_next/static/immutable/chunks/1ey4_vuekq2nb.js",
+    "/_next/static/immutable/chunks/1f-2jb9z8syo3.js",
+    "/_next/static/immutable/chunks/1w-fxkwotq6l8.js",
+    "/_next/static/immutable/chunks/0coxdv62qhqes.js",
+    "/_next/static/immutable/chunks/1ubwquatr08zl.js",
+    "/_next/static/immutable/chunks/3pp3c_25h4ln8.js"
+  ]
+}

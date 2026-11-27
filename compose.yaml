@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    init: true
+    environment:
+      FOCUS_PORT: "${FOCUS_PORT:-8422}"
+      FOCUS_OFFLINE: "${FOCUS_OFFLINE:-0}"
+    ports:
+      - "127.0.0.1:${FOCUS_PORT:-8422}:${FOCUS_PORT:-8422}"
+    volumes:
+      - focus-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+
+volumes:
+  focus-data:
