@@ -45,10 +45,6 @@ def event(db, what, actor=None):
     db.execute('INSERT INTO events (at, what, actor) VALUES (?, ?, ?)', (at, what, actor))
 
 
-def account_cookie(token='', lifetime=0):
-    return f'{COOKIE}={token}; Path=/admin; HttpOnly; SameSite=Strict; Max-Age={lifetime}'
-
-
 class AccountError(ValueError):
     pass
 
@@ -74,8 +70,9 @@ class Session:
 class Accounts:
     columns = 'id, email, name, role, active, version, last_sign_in'
 
-    def __init__(self, connect):
+    def __init__(self, connect, *, cookie_name=COOKIE):
         self.connect = connect
+        self.cookie_name = cookie_name
         self.lock = Lock()
         self.hash_slots = BoundedSemaphore(2)
         self.sessions = {}
@@ -175,7 +172,7 @@ class Accounts:
             cookie = SimpleCookie(headers.get('Cookie', ''))
         except CookieError:
             return None
-        token = cookie[COOKIE].value if COOKIE in cookie else ''
+        token = cookie[self.cookie_name].value if self.cookie_name in cookie else ''
         with self.lock:
             session = self.sessions.get(token)
         if not session:
@@ -189,6 +186,9 @@ class Accounts:
                 return Session(token, User(*row), csrf)
         self.sign_out(token)
         return None
+
+    def cookie(self, token='', lifetime=0):
+        return f'{self.cookie_name}={token}; Path=/admin; HttpOnly; SameSite=Strict; Max-Age={lifetime}'
 
     def sign_out(self, token):
         with self.lock:

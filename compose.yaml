@@ -13,5 +13,21 @@ services:
     tmpfs:
       - /tmp:mode=1777
 
+  redesign:
+    build: .
+    init: true
+    environment:
+      FOCUS_VARIANT: redesign
+      FOCUS_PORT: "${FOCUS_REDESIGN_PORT:-8423}"
+      FOCUS_OFFLINE: "${FOCUS_OFFLINE:-0}"
+    ports:
+      - "127.0.0.1:${FOCUS_REDESIGN_PORT:-8423}:${FOCUS_REDESIGN_PORT:-8423}"
+    volumes:
+      - focus-redesign-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777
+
 volumes:
   focus-data:
+  focus-redesign-data:

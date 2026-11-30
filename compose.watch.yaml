@@ -1,0 +1,38 @@
+x-watch-service: &watch-service
+  read_only: false
+  develop:
+    watch:
+    - action: sync
+      path: ./site
+      target: /app/site
+      initial_sync: true
+    - action: sync+restart
+      path: ./serve.py
+      target: /app/serve.py
+    - action: sync+restart
+      path: ./accounts.py
+      target: /app/accounts.py
+    - action: sync+restart
+      path: ./admin.py
+      target: /app/admin.py
+    - action: sync+restart
+      path: ./admin_data.py
+      target: /app/admin_data.py
+    - action: sync+restart
+      path: ./cms.py
+      target: /app/cms.py
+    - action: sync+restart
+      path: ./public_cms.py
+      target: /app/public_cms.py
+    - action: sync+restart
+      path: ./redesign.py
+      target: /app/redesign.py
+    - action: sync+restart
+      path: ./manifest.json
+      target: /app/manifest.json
+    - action: rebuild
+      path: ./Dockerfile
+
+services:
+  app: *watch-service
+  redesign: *watch-service

@@ -7,6 +7,7 @@
 !admin_data.py
 !cms.py
 !public_cms.py
+!redesign.py
 !manifest.json
 !site/
 !site/**

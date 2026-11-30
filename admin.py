@@ -7,7 +7,7 @@ import secrets
 import sqlite3
 from urllib.parse import quote
 
-from accounts import Accounts, AccountError, PASSWORD_MAX, PASSWORD_MIN, ROLES, SESSION_SECONDS, account_cookie, can_visit
+from accounts import COOKIE, Accounts, AccountError, PASSWORD_MAX, PASSWORD_MIN, ROLES, SESSION_SECONDS, can_visit
 from admin_data import (
     EDITOR_FIELDS, GROUPS, HERO_DESCRIPTION, HERO_TITLE, LEAD_COLUMNS, LEADS, TITLES,
     row, seed,
@@ -84,7 +84,7 @@ def head(title, body_class=''):
 
 
 class AdminPreview(ContentStore):
-    def __init__(self, database, site, manifest):
+    def __init__(self, database, site, manifest, *, cookie_name=COOKIE):
         self.database = database
         self.csrf = secrets.token_urlsafe(24)
         self.request_user = ContextVar('focus_admin_session', default=None)
@@ -100,7 +100,7 @@ class AdminPreview(ContentStore):
                 );
             ''')
             self.initialize_cms(db)
-        self.accounts = Accounts(self.connect)
+        self.accounts = Accounts(self.connect, cookie_name=cookie_name)
 
     def connect(self):
         return sqlite3.connect(self.database)
@@ -468,13 +468,13 @@ class AdminPreview(ContentStore):
             signed_in = self.accounts.sign_in(field('email'), field('password'))
             if not signed_in:
                 return 401, {}, self.login('The email or password is incorrect.', field('email'))
-            return self.redirect('/admin/dashboard', account_cookie(signed_in.token, SESSION_SECONDS))
+            return self.redirect('/admin/dashboard', self.accounts.cookie(signed_in.token, SESSION_SECONDS))
         if not session:
             return self.redirect('/admin/login')
         user = session.user
         if path == '/admin/logout':
             self.accounts.sign_out(session.token)
-            return self.redirect('/admin/login', account_cookie())
+            return self.redirect('/admin/login', self.accounts.cookie())
 
         if path == '/admin/account':
             try:
@@ -483,7 +483,7 @@ class AdminPreview(ContentStore):
                 notice = f'<p class="notice" role="alert">{escape(str(error))}</p>'
                 return 400, {}, self.chrome('dashboard', notice + self.user_settings(), title='My account')
             self.accounts.sign_out(session.token)
-            return self.redirect('/admin/login?changed=1', account_cookie())
+            return self.redirect('/admin/login?changed=1', self.accounts.cookie())
 
         if path == '/admin/users':
             if user.role != 'admin':

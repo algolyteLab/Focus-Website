@@ -20,10 +20,11 @@ from urllib.request import Request, urlopen
 import warnings
 import webbrowser
 
-from accounts import AccountError, PASSWORD_MIN, can_visit
+from accounts import COOKIE, AccountError, PASSWORD_MIN, can_visit
 from admin import AdminPreview
 from cms import MAX_FORM, parse_form
 from public_cms import render as render_public_page, sitemap
+from redesign import Redesign
 
 
 ROOT = Path(__file__).resolve().parent
@@ -91,7 +92,7 @@ def sync_assets(cache=SITE):
 
 class ArchiveHandler(SimpleHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
-    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".woff2": "font/woff2"}
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".woff2": "font/woff2", ".avif": "image/avif"}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(SITE), **kwargs)
@@ -179,6 +180,8 @@ class ArchiveHandler(SimpleHTTPRequestHandler):
         public_route = (route.removesuffix('/index.html') or '/') if route.endswith('/index.html') else route
         if public_route in self.server.pages or public_route.startswith(('/services/', '/news/', '/careers/', '/pages/')):
             page = render_public_page(self.server.admin, public_route)
+            if self.server.redesign:
+                page = self.server.redesign.render(public_route, page)
             if page is not None:
                 status, body = page
                 return self.admin_response(status, {}, body)
@@ -209,7 +212,8 @@ class ArchiveHandler(SimpleHTTPRequestHandler):
 
         if asset:
             stored = asset_file(asset, self.server.asset_cache)
-            if stored.is_file() and stored != SITE / asset["path"].lstrip("/"):
+            exists = stored.is_file()
+            if exists and stored != SITE / asset["path"].lstrip("/"):
                 original_directory = self.directory
                 self.directory = str(self.server.asset_cache)
                 self.path = asset["path"]
@@ -217,9 +221,15 @@ class ArchiveHandler(SimpleHTTPRequestHandler):
                     return super().send_head()
                 finally:
                     self.directory = original_directory
-            if not stored.is_file() and not self.server.offline:
-                self.redirect(asset["url"])
-                return None
+            if not exists:
+                if self.server.redesign:
+                    bundled = self.server.redesign.bundled_photo(asset["path"])
+                    if bundled:
+                        self.path = bundled
+                        return super().send_head()
+                if not self.server.offline:
+                    self.redirect(asset["url"])
+                    return None
 
         # Directory URLs are served at their original route without a trailing slash.
         if route in self.server.pages:
@@ -261,10 +271,12 @@ class ArchiveHandler(SimpleHTTPRequestHandler):
 class ArchiveServer(ThreadingHTTPServer):
     request_queue_size = 64
     asset_cache = SITE
+    redesign = None
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--variant", choices=("archive", "redesign"), default=os.getenv("FOCUS_VARIANT", "archive"))
     parser.add_argument("--port", type=int, default=os.getenv("FOCUS_PORT", "8422"))
     parser.add_argument("--bind", default="127.0.0.1", help="Listen address")
     parser.add_argument("--data-dir", type=Path, default=ROOT, help="Directory for the CMS database")
@@ -310,9 +322,12 @@ def main():
         server.offline = options.offline
         server.asset_cache = options.asset_cache
         server.pages = {page["route"]: page["path"] for page in MANIFEST["pages"]}
-        server.admin = AdminPreview(options.data_dir / '.focus-local.sqlite3', SITE, MANIFEST)
+        cookie_name = 'focus_redesign_admin_session' if options.variant == 'redesign' else COOKIE
+        server.admin = AdminPreview(options.data_dir / '.focus-local.sqlite3', SITE, MANIFEST, cookie_name=cookie_name)
+        if options.variant == 'redesign':
+            server.redesign = Redesign(server.admin, SITE, server.pages)
         url = f"http://127.0.0.1:{server.server_port}/"
-        print(f"Focus CFS archive is ready at {url}\nAdmin: {url}admin", flush=True)
+        print(f"Focus CFS {options.variant} is ready at {url}\nAdmin: {url}admin", flush=True)
         print("Press Ctrl+C to stop.", flush=True)
         if not options.no_open:
             webbrowser.open(url)

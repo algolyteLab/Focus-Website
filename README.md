@@ -11,9 +11,24 @@ docker compose up -d --build --wait
 docker compose logs app
 ```
 
-Open `http://127.0.0.1:8422/` for the website or `http://127.0.0.1:8422/admin` for the CMS. The first start downloads the original archive assets. The container publishes its HTTP port on localhost.
+| Version | Website | Staff CMS |
+| --- | --- | --- |
+| Original archive | http://127.0.0.1:8422/ | http://127.0.0.1:8422/admin |
+| Redesign | http://127.0.0.1:8423/ | http://127.0.0.1:8423/admin |
 
-The `focus-data` volume keeps CMS accounts, content, drafts, uploaded images and the asset cache across restarts and rebuilds. Use `docker compose down` to stop and remove the container while keeping the volume. Set `FOCUS_PORT` in your environment or a `.env` file to use a different local port. Set `FOCUS_OFFLINE=1` to start using the bundled and cached assets.
+The `app` and `redesign` services start from the same captured content. The redesign introduces a new homepage and service directory, with shared navigation and footer around the captured detail pages. Both services fetch the original Focus CFS assets on first start and publish their HTTP ports on localhost.
+
+The original archive keeps its CMS accounts, edits, uploaded images and asset cache in `focus-data`. The redesign uses its own `focus-redesign-data` volume, so you can try CMS changes independently. Use `docker compose down` to stop both containers while keeping the volumes. To change the local ports, set `FOCUS_PORT` or `FOCUS_REDESIGN_PORT`. Set `FOCUS_OFFLINE=1` to start both using the bundled and cached assets.
+
+### Develop with Compose Watch
+
+Run both sites in watch mode from the project folder:
+
+```sh
+docker compose -f compose.yaml -f compose.watch.yaml up --build --watch
+```
+
+Append `app` or `redesign` to watch just one service. Changes under `site/` sync into the running containers. Refresh the browser to see them. Changes to Python files or `manifest.json` restart the servers, and changes to the Dockerfile rebuild the images. A server restart signs you out of the CMS because sessions live in memory.
 
 ### Bring over existing standalone CMS data
 
@@ -41,7 +56,7 @@ For a new database, seed the first Super Admin from an interactive terminal. Wit
 docker compose exec app python serve.py --data-dir /data --seed-admin
 ```
 
-For the standalone Windows installation, run `launch.cmd --seed-admin` from the project directory.
+For the redesign CMS, run `docker compose exec redesign python serve.py --data-dir /data --seed-admin`. For the standalone Windows installation, run `launch.cmd --seed-admin` from the project directory.
 
 Enter a name, email and password of at least 12 characters. The password prompt hides input, and the database stores a salted password hash. Sign in with that email and password. Existing CMS accounts can sign in with their current credentials and skip seeding.
 
