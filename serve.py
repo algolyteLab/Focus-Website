@@ -24,7 +24,7 @@ from accounts import COOKIE, AccountError, PASSWORD_MIN, can_visit
 from admin import AdminPreview
 from cms import MAX_FORM, parse_form
 from public_cms import render as render_public_page, sitemap
-from redesign import Redesign
+from redesign import CARGO_LIFECYCLE_VIDEO, Redesign
 
 
 ROOT = Path(__file__).resolve().parent
@@ -97,6 +97,13 @@ class ArchiveHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(SITE), **kwargs)
 
+    def copyfile(self, source, outputfile):
+        try:
+            super().copyfile(source, outputfile)
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            # Browsers may cancel an in-flight response when seeking or navigating away.
+            self.close_connection = True
+
     def end_headers(self):
         origins = "" if self.server.offline else f" {PHOTO_ORIGINS}"
         maps = "'none'" if self.server.offline else "https://www.openstreetmap.org"
@@ -110,6 +117,8 @@ class ArchiveHandler(SimpleHTTPRequestHandler):
         admin_page = path == '/admin' or path.startswith('/admin/')
         self.send_header("Referrer-Policy", "same-origin" if admin_page else "no-referrer")
         self.send_header("X-Content-Type-Options", "nosniff")
+        if path == CARGO_LIFECYCLE_VIDEO:
+            self.send_header('Accept-Ranges', 'bytes')
         super().end_headers()
 
     def redirect(self, location):
@@ -145,6 +154,47 @@ class ArchiveHandler(SimpleHTTPRequestHandler):
         self.end_headers()
         return BytesIO(data)
 
+    def cargo_video_response(self):
+        # The standard static handler ignores Range, which prevents seeking in streamed video.
+        requested = re.fullmatch(r'bytes=([0-9]*)-([0-9]*)', self.headers.get('Range', ''))
+        if not requested or not any(requested.groups()):
+            return super().send_head()
+
+        video = SITE / CARGO_LIFECYCLE_VIDEO.lstrip('/')
+        try:
+            source = video.open('rb')
+        except FileNotFoundError:
+            return super().send_head()
+        with source:
+            stat = os.fstat(source.fileno())
+            size = stat.st_size
+            modified = self.date_time_string(stat.st_mtime)
+            if self.headers.get('If-Range', modified) != modified:
+                return super().send_head()
+            first, last = requested.groups()
+            try:
+                start = int(first) if first else max(0, size - int(last))
+                end = min(int(last), size - 1) if first and last else size - 1
+            except ValueError:
+                return super().send_head()
+            if start > end:
+                self.send_response(HTTPStatus.REQUESTED_RANGE_NOT_SATISFIABLE)
+                self.send_header('Content-Range', f'bytes */{size}')
+                self.send_header('Content-Length', '0')
+                self.end_headers()
+                return None
+
+            length = end - start + 1
+            source.seek(start)
+            body = BytesIO(source.read(length)) if self.command == 'GET' else BytesIO()
+        self.send_response(HTTPStatus.PARTIAL_CONTENT)
+        self.send_header('Content-Type', 'video/mp4')
+        self.send_header('Content-Range', f'bytes {start}-{end}/{size}')
+        self.send_header('Content-Length', str(length))
+        self.send_header('Last-Modified', modified)
+        self.end_headers()
+        return body
+
     def send_head(self):
         parsed = urlsplit(self.path)
         decoded = unquote(parsed.path)
@@ -154,6 +204,8 @@ class ArchiveHandler(SimpleHTTPRequestHandler):
         route = normpath('/' + decoded.lstrip('/'))
         if route == '/healthz':
             return self.admin_response(200, {}, 'ok\n', 'text/plain')
+        if route == CARGO_LIFECYCLE_VIDEO:
+            return self.cargo_video_response()
         if route.startswith('/cms-media/'):
             return self.image_response(self.server.admin.get_image(route.removeprefix('/cms-media/'), public=True))
         if route == '/admin' or route.startswith('/admin/'):

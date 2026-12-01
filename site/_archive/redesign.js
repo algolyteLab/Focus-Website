@@ -57,6 +57,15 @@ for (const image of customImages) {
 }
 
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+const cargoVideo = document.getElementById('focus-cargo-video');
+if (cargoVideo && !motionPreference.matches && 'IntersectionObserver' in window) {
+  const videoObserver = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    videoObserver.disconnect();
+    if (!motionPreference.matches) cargoVideo.play().catch(() => {});
+  }, { threshold: 0.25 });
+  videoObserver.observe(cargoVideo);
+}
 const logoMotionButton = document.querySelector('.focus-logo-motion');
 if (logoMotionButton) {
   const logos = logoMotionButton.closest('.focus-organizations');
@@ -106,7 +115,7 @@ if (!motionPreference.matches && 'IntersectionObserver' in window && Element.pro
   }, { rootMargin: '0px 0px -32px 0px' });
 
   for (const section of document.querySelectorAll(
-    '.focus-section-heading, .focus-service, .focus-award-photo, .focus-award-copy, .focus-metrics, .focus-contact-panel > .focus-wrap',
+    '.focus-section-heading, .focus-service, .focus-award-photo, .focus-award-copy, .focus-metrics, .focus-contact-panel > .focus-wrap, .focus-world-map, .focus-contact-video',
   )) {
     observer.observe(section);
   }
@@ -119,6 +128,24 @@ if (!motionPreference.matches && 'IntersectionObserver' in window && Element.pro
 }
 
 for (const form of document.querySelectorAll('main form')) {
+  if (form.matches('.focus-enquiry-form')) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fields = new FormData(form);
+      const subject = 'Focus CFS enquiry: ' + fields.get('service');
+      const body = [
+        'Name: ' + fields.get('name'),
+        'Email: ' + fields.get('email'),
+        'Phone: ' + fields.get('phone'),
+        '',
+        fields.get('message'),
+      ].join('\r\n');
+      window.location.href = 'mailto:info@focus.co.ke?subject=' + encodeURIComponent(subject)
+        + '&body=' + encodeURIComponent(body);
+    });
+    form.hidden = false;
+    continue;
+  }
   const notice = document.createElement('p');
   notice.className = 'focus-form-notice';
   notice.tabIndex = -1;
