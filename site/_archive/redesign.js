@@ -49,7 +49,7 @@ header.addEventListener('keydown', (event) => {
 });
 
 const customImages = document.querySelectorAll(
-  '.focus-brand img, .focus-hero-media img, .focus-page-media img, .focus-service-media img, .focus-award-photo img',
+  '.focus-brand img, .focus-hero-media img, .focus-page-media img, .focus-service-media img, .focus-award-photo img, .focus-contact-map img',
 );
 for (const image of customImages) {
   image.addEventListener('error', () => { image.hidden = true; }, { once: true });
@@ -57,34 +57,114 @@ for (const image of customImages) {
 }
 
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
-const cargoVideo = document.getElementById('focus-cargo-video');
-if (cargoVideo && !motionPreference.matches && 'IntersectionObserver' in window) {
-  const videoObserver = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    videoObserver.disconnect();
-    if (!motionPreference.matches) cargoVideo.play().catch(() => {});
-  }, { threshold: 0.25 });
-  videoObserver.observe(cargoVideo);
-}
-const logoMotionButton = document.querySelector('.focus-logo-motion');
-if (logoMotionButton) {
-  const logos = logoMotionButton.closest('.focus-organizations');
-  let paused = false;
+const logos = document.querySelector('.focus-organizations');
+if (logos) {
   const updateLogoMotion = () => {
-    logoMotionButton.hidden = motionPreference.matches;
     if (motionPreference.matches) {
       delete logos.dataset.logoMotion;
     } else {
-      logos.dataset.logoMotion = paused ? 'paused' : 'playing';
+      logos.dataset.logoMotion = 'playing';
     }
-    logoMotionButton.textContent = paused ? 'Resume logo scrolling' : 'Pause logo scrolling';
   };
-  logoMotionButton.addEventListener('click', () => {
-    paused = !paused;
-    updateLogoMotion();
-  });
   motionPreference.addEventListener('change', updateLogoMotion);
   updateLogoMotion();
+}
+
+const sectionNavigation = document.querySelector('.focus-section-nav');
+if (sectionNavigation) {
+  const sections = [...document.querySelectorAll('[data-scroll-section]')];
+  const control = sectionNavigation.querySelector('[data-scroll-control]');
+
+  if (sections.length > 1) {
+    let animationFrame = 0;
+    let settleFrame = 0;
+    let pendingIndex = null;
+    let direction = 'down';
+
+    const sectionTitle = (section) => (
+      section.dataset.scrollLabel
+      || section.querySelector('h1, h2')?.innerText.replace(/\s+/g, ' ').trim()
+      || 'section'
+    );
+
+    const setControlDirection = (index) => {
+      direction = index === sections.length - 1 ? 'up' : 'down';
+      const targetIndex = index + (direction === 'down' ? 1 : -1);
+      const action = direction === 'down' ? 'Next' : 'Previous';
+      const label = `${action} section: ${sectionTitle(sections[targetIndex])}`;
+      control.dataset.direction = direction;
+      control.setAttribute('aria-label', label);
+      control.title = label;
+    };
+
+    const currentIndex = () => {
+      const threshold = Math.min(window.innerHeight * .4, window.innerHeight - 80);
+      let index = 0;
+      for (let candidate = 1; candidate < sections.length; candidate += 1) {
+        const targetThreshold = sections[candidate].matches('.focus-footer') ? 96 : threshold;
+        if (sections[candidate].getBoundingClientRect().top > targetThreshold) break;
+        index = candidate;
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+        return sections.length - 1;
+      }
+      return index;
+    };
+
+    const updateControls = () => {
+      animationFrame = 0;
+      setControlDirection(currentIndex());
+      sectionNavigation.hidden = false;
+    };
+
+    const scheduleUpdate = () => {
+      if (!animationFrame) animationFrame = window.requestAnimationFrame(updateControls);
+    };
+
+    const move = () => {
+      const index = pendingIndex === null ? currentIndex() : pendingIndex;
+      direction = index === sections.length - 1 ? 'up' : 'down';
+      const offset = direction === 'down' ? 1 : -1;
+      const targetIndex = Math.max(0, Math.min(sections.length - 1, index + offset));
+      pendingIndex = targetIndex;
+      const target = sections[targetIndex];
+      const targetMargin = parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
+      target.scrollIntoView({
+        behavior: motionPreference.matches ? 'auto' : 'smooth',
+        block: 'start',
+      });
+      scheduleUpdate();
+
+      if (settleFrame) window.cancelAnimationFrame(settleFrame);
+      const startedAt = performance.now();
+      const releasePendingTarget = () => {
+        const atDocumentBottom = window.scrollY + window.innerHeight
+          >= document.documentElement.scrollHeight - 2;
+        const targetAligned = Math.abs(target.getBoundingClientRect().top - targetMargin) <= 3;
+        const targetReached = targetAligned
+          || (targetIndex === sections.length - 1 && atDocumentBottom);
+        if (targetReached || performance.now() - startedAt >= 3000) {
+          pendingIndex = null;
+          settleFrame = 0;
+          scheduleUpdate();
+          return;
+        }
+        settleFrame = window.requestAnimationFrame(releasePendingTarget);
+      };
+      settleFrame = window.requestAnimationFrame(releasePendingTarget);
+    };
+
+    control.addEventListener('click', move);
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('scrollend', () => {
+      pendingIndex = null;
+      scheduleUpdate();
+    });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('pageshow', scheduleUpdate);
+    window.addEventListener('hashchange', scheduleUpdate);
+    updateControls();
+  }
 }
 
 if (!motionPreference.matches && 'IntersectionObserver' in window && Element.prototype.animate) {
@@ -98,10 +178,13 @@ if (!motionPreference.matches && 'IntersectionObserver' in window && Element.pro
       // Elements already visible on load remain steady while the hero enters.
       if (entry.boundingClientRect.top < window.innerHeight * .75) continue;
       const siblings = entry.target.parentElement.children;
-      const cardOffset = entry.target.matches('.focus-service')
-        ? Array.from(siblings).slice(0, 8).indexOf(entry.target) : 0;
+      const staggered = entry.target.matches('.focus-service, .focus-capability-stat');
+      const cardOffset = staggered ? Array.from(siblings).indexOf(entry.target) : 0;
+      const heading = entry.target.matches('.focus-organizations h2, .focus-capabilities-intro');
       const animation = entry.target.animate(
-        [{ opacity: 0.35, transform: 'translateY(24px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        heading
+          ? [{ opacity: 0, transform: 'translateX(-28px)' }, { opacity: 1, transform: 'translateX(0)' }]
+          : [{ opacity: 0.35, transform: 'translateY(24px)' }, { opacity: 1, transform: 'translateY(0)' }],
         { duration: 680, delay: Math.max(0, cardOffset % 3) * 70, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'backwards' },
       );
       const cancelOnFocus = () => animation.cancel();
@@ -115,7 +198,7 @@ if (!motionPreference.matches && 'IntersectionObserver' in window && Element.pro
   }, { rootMargin: '0px 0px -32px 0px' });
 
   for (const section of document.querySelectorAll(
-    '.focus-section-heading, .focus-service, .focus-award-photo, .focus-award-copy, .focus-metrics, .focus-contact-panel > .focus-wrap, .focus-world-map, .focus-contact-video',
+    '.focus-section-heading, .focus-organizations h2, .focus-service, .focus-capabilities-intro, .focus-capability-stat, .focus-award-photo, .focus-award-copy, .focus-contact-panel > .focus-wrap, .focus-contact-map',
   )) {
     observer.observe(section);
   }
@@ -149,7 +232,7 @@ for (const form of document.querySelectorAll('main form')) {
   const notice = document.createElement('p');
   notice.className = 'focus-form-notice';
   notice.tabIndex = -1;
-  notice.textContent = 'Local preview. To reach Focus CFS, email info@focus.co.ke or call +254 020 217 1576.';
+  notice.textContent = 'Demo mode: this preview does not send enquiries. Please email info@focus.co.ke or call +254 020 217 1576.';
   form.before(notice);
   form.addEventListener('submit', (event) => {
     event.preventDefault();

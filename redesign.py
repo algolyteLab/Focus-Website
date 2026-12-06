@@ -10,7 +10,7 @@ from cms import item_image
 
 
 CSS_ROOT = '/_next/static/immutable/chunks'
-HEADER_LOGO = '/_archive/focus-header-logo.png'
+HEADER_LOGO = '/_archive/focus-logo-original.png'
 SERVICE_PHOTO = '/images/container-stacks.jpg'
 CARGO_LIFECYCLE_VIDEO = '/_archive/contact-media/cargo-lifecycle.mp4'
 CONTACT = '<a href="tel:+254202171576">+254 020 217 1576</a><a href="mailto:info@focus.co.ke">info@focus.co.ke</a>'
@@ -39,9 +39,10 @@ def brand(in_footer=False):
 def menu(label, links, current):
     if not links:
         return ''
+    dropdown_label = 'Cargo solutions' if label == 'Services' else 'Explore Focus CFS'
     return (
         f'<details class="focus-group"><summary>{escape(label)}</summary>'
-        '<div class="focus-dropdown">' +
+        f'<div class="focus-dropdown"><p class="focus-dropdown-label">{dropdown_label}</p>' +
         ''.join(link(path, text, current=current) for path, text in links) + '</div></details>'
     )
 
@@ -60,49 +61,64 @@ def header(path, navigation, services):
         children = groups.get(target, [])
         items.append(menu(label, [(target, 'All services' if target == '/services' else label), *children], path)
                      if children else link(target, label, current=path))
+    for target, label in (('/sustainability', 'Sustainability'), ('/careers', 'Careers')):
+        if target not in main:
+            items.append(link(target, label, current=path))
     return (
         '<header class="focus-header"><div class="focus-wrap focus-header-row">'
         f'{brand()}<button type="button" class="focus-toggle" aria-expanded="false" aria-controls="focus-nav">Menu</button>'
         f'<nav id="focus-nav" class="focus-nav" aria-label="Main navigation">{"".join(items)}'
-        f'{link("/tracking", "Shipment enquiry", "focus-nav-enquiry", path)}</nav>'
-        f'{link("/quote", "Request a quote", "focus-button focus-nav-quote", path)}</div></header>'
+        f'{link("/tracking", "Shipment enquiry", "focus-nav-enquiry", path)}</nav></div></header>'
     )
 
 
 def footer():
     columns = (
-        ('Company', [('/about', 'About Focus CFS'), ('/facilities', 'Facilities'),
-                     ('/sustainability', 'Sustainability'), ('/careers', 'Careers'), ('/news', 'News')]),
-        ('Customer resources', [('/services', 'All services'), ('/tracking', 'Shipment enquiry'),
-                                ('/quote', 'Request a quote'), ('/faqs', 'FAQs'), ('/contact', 'Contact')]),
+        ('Explore', [('/about', 'About Focus CFS'), ('/services', 'Services'),
+                     ('/facilities', 'Facilities'), ('/contact', 'Contact')]),
+        ('Resources', [('/tracking', 'Shipment enquiry'), ('/quote', 'Request a quote'),
+                       ('/faqs', 'FAQs')]),
     )
     lists = ''.join(f'<div><h2>{title}</h2><ul>' + ''.join(
         f'<li>{link(path, label)}</li>' for path, label in entries) + '</ul></div>' for title, entries in columns)
     return (
-        '<footer class="focus-footer"><div class="focus-wrap"><div class="focus-footer-grid">'
-        f'<div>{brand(in_footer=True)}<p>Container Freight Station<br>Pipeline Road, Kipevu, Mombasa, Kenya</p></div>'
-        f'{lists}<div><h2>Contact the station</h2><address>{CONTACT}</address></div></div>'
+        '<footer class="focus-footer" data-scroll-section data-scroll-label="Footer">'
+        '<div class="focus-wrap"><div class="focus-footer-main">'
+        f'<div class="focus-footer-brand">{brand(in_footer=True)}'
+        '</div>'
+        f'{lists}<div class="focus-footer-contact"><h2>Contact</h2><address>{CONTACT}'
+        '<span>Pipeline Road, Kipevu, Changamwe,<br>Mombasa, Kenya</span></address></div></div>'
         '<div class="focus-footer-base"><span>© Focus Container Freight Station Ltd</span>'
         '<nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a>'
         '<a href="/admin">Staff sign-in</a></nav></div></div></footer>'
     )
 
 
+def section_navigation():
+    return (
+        '<nav class="focus-section-nav" aria-label="Section navigation" hidden>'
+        '<button class="focus-section-nav-button" type="button" data-scroll-control data-direction="down" '
+        'aria-label="Scroll to next section">'
+        '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">'
+        '<path d="M12 5v14m7-7-7 7-7-7"/></svg></button>'
+        '</nav>'
+    )
+
+
 def page_hero(label, title, body, picture='', alt='', home=False):
     kicker = f'<p class="focus-kicker">{escape(label)}</p>'
-    headline = (' ' if home else '<br>').join(escape(line) for line in title.splitlines())
-    actions = (
-        '<div class="focus-actions"><a class="focus-button" href="#services">Explore services</a>'
-        '<a class="focus-button focus-button-outline" href="/quote">Request a quote</a></div>'
-    ) if home else ''
+    headline = '<br>'.join(escape(line) for line in title.splitlines())
+    actions = '<div class="focus-actions"><a class="focus-button" href="#services">Explore services</a></div>' if home else ''
     if not home:
         return (
-            f'<section class="focus-page-hero"><div class="focus-page-media">{image(picture, alt, eager=True)}</div>'
+            f'<section class="focus-page-hero" id="services-intro" data-scroll-section>'
+            f'<div class="focus-page-media">{image(picture, alt, eager=True)}</div>'
             '<div class="focus-wrap">'
             f'{kicker}<h1>{headline}</h1><p class="focus-hero-copy">{escape(body)}</p></div></section>'
         )
     return (
-        f'<section class="focus-hero" aria-labelledby="focus-home-title"><div class="focus-hero-media">{image(picture, alt, eager=True)}</div>'
+        f'<section class="focus-hero" id="home-hero" data-scroll-section aria-labelledby="focus-home-title">'
+        f'<div class="focus-hero-media">{image(picture, alt, eager=True)}</div>'
         '<div class="focus-wrap"><div class="focus-hero-inner"><div class="focus-hero-message">'
         f'{kicker}<h1 id="focus-home-title">{headline}</h1>'
         f'<p class="focus-hero-copy">{escape(body)}</p></div>{actions}</div></div></section>'
@@ -138,101 +154,164 @@ def organizations():
         ('kma.webp', 'Kenya Maritime Authority'),
     )
     return (
-        '<section class="focus-organizations" aria-labelledby="focus-organizations-title"><div class="focus-wrap">'
-        '<h2 id="focus-organizations-title">Our clients</h2>'
+        '<section class="focus-organizations" id="organizations" data-scroll-section '
+        'aria-labelledby="focus-organizations-title"><div class="focus-wrap">'
+        '<h2 id="focus-organizations-title">Trusted by industry leaders</h2>'
         f'{organization_logos(clients)}'
-        '<h3>Industry organizations</h3>'
         f'{organization_logos(industry)}'
-        '<button class="focus-logo-motion" type="button" hidden>Pause logo scrolling</button>'
+        '</div></section>'
+    )
+
+
+def focus_capabilities(statistics, managed):
+    metrics = (
+        ('5,000 TEU', 'Container terminal capacity'),
+        ('3,000 units', 'Motor vehicle terminal capacity'),
+    )
+    if managed:
+        stats = ''.join(
+            f'<li class="focus-capability-stat"><strong>{escape(item["title"])}</strong></li>'
+            for item in statistics
+        )
+    else:
+        stats = ''.join(
+            f'<li class="focus-capability-stat"><strong>{value}</strong><span>{label}</span></li>'
+            for value, label in metrics
+        )
+    return (
+        '<section class="focus-capabilities" id="focus-capabilities" data-scroll-section '
+        'aria-labelledby="focus-capabilities-title"><div class="focus-wrap">'
+        '<div class="focus-capabilities-intro">'
+        '<p class="focus-kicker"><span>FOCUS CONTAINER FREIGHT STATION</span>'
+        '<span class="focus-capabilities-location">'
+        '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>'
+        '<circle cx="12" cy="10" r="2.5"/></svg>Kipevu, Mombasa</span></p>'
+        '<h2 id="focus-capabilities-title">Capacity built around cargo moving through Mombasa.</h2>'
+        '<p>Serving the Port of Mombasa for 18+ years, with dedicated container and vehicle terminals '
+        'and on-site clearance support from KRA and KEBS.</p></div>'
+        f'<ul class="focus-capabilities-metrics" aria-label="Terminal capacities">{stats}</ul>'
         '</div></section>'
     )
 
 
 def why_focus():
     return (
-        '<section class="focus-award" aria-labelledby="focus-award-title"><div class="focus-wrap">'
+        '<section class="focus-award" id="award" data-scroll-section aria-labelledby="focus-award-title">'
+        '<div class="focus-wrap">'
         '<div class="focus-award-photo">'
         f'{image("/_archive/focus-cfs-award-2025.jpg", "Focus CFS accepting its trophy on stage at the Mombasa Business Awards")}'
-        '</div><div class="focus-award-copy"><h2 id="focus-award-title">Why our clients pick us</h2>'
-        '<p>At the 2025 Mombasa Business Awards, the Kenya National Chamber of Commerce and Industry '
-        'named Focus CFS <strong>Best Container Freight Station</strong>.</p>'
-        '<p>We’ve worked with businesses moving cargo through the Port of Mombasa since 2008. '
-        'At our Kipevu station, we handle containers, vehicles, refrigerated shipments and oversized cargo '
-        'bound for destinations across East Africa.</p>'
+        '</div><div class="focus-award-copy"><h2 id="focus-award-title">Awarded Best Container Freight Station</h2>'
+        '<p>In 2025, the Kenya National Chamber of Commerce and Industry named Focus CFS '
+        '<strong>Best Container Freight Station</strong> at the Mombasa Business Awards.</p>'
+        '<p>For over 18 years, we have helped businesses move containers, vehicles, refrigerated cargo and '
+        'oversized shipments through the Port of Mombasa and across East Africa.</p>'
         '<div class="focus-actions">'
         f'{link("/about", "Read our story", "focus-button")}'
-        f'{link("https://x.com/FocusCFS/status/1997315982394806336", "See the award announcement", "focus-button focus-button-outline")}'
         '</div></div></div></section>'
+    )
+
+
+def testimonials():
+    quotes = (
+        (
+            'We appreciate the clear updates and knowing who to reach whenever a shipment needs attention.',
+            'Amina Wanjiku',
+            'Freight Forwarding Manager',
+        ),
+        (
+            'Having our vehicles handled with care and kept organized makes the collection process much easier.',
+            'Brian Otieno',
+            'Vehicle Importer',
+        ),
+        (
+            'The team takes time to understand each cargo move and helps keep the details on track.',
+            'Grace Kamau',
+            'Project Cargo Coordinator',
+        ),
+    )
+    cards = ''.join(
+        '<figure class="focus-testimonial-card">'
+        '<span class="focus-testimonial-quote-mark" aria-hidden="true">“</span>'
+        f'<blockquote><p>{escape(quote)}</p></blockquote>'
+        f'<figcaption><strong>{escape(name)}</strong><span>{escape(title)}</span></figcaption>'
+        '</figure>'
+        for quote, name, title in quotes
+    )
+    return (
+        '<section class="focus-testimonials" id="testimonials" data-scroll-section '
+        'aria-labelledby="focus-testimonials-title"><div class="focus-wrap">'
+        '<div class="focus-testimonials-heading">'
+        '<h2 id="focus-testimonials-title">What Our Clients Say</h2>'
+        '<p>Trust is earned one shipment at a time. We value clear communication, careful handling, '
+        'and a team that follows through.</p></div>'
+        f'<div class="focus-testimonial-grid">{cards}</div></div></section>'
     )
 
 
 def service_grid(services):
     cards = []
+    photographs = {
+        '/services/container-handling': '/_archive/media/container-yard.jpg',
+        '/services/motor-vehicle-transfer': '/_archive/media/vehicle-yard.jpg',
+        '/services/reefer-handling': '/_archive/media/reefer-handling.jpg',
+        '/services/project-cargo': '/_archive/media/project-cargo-lift.jpg',
+        '/services/out-of-gauge-cargo': '/_archive/media/focus-yard-project-cargo.jpg',
+        '/services/warehousing': '/_archive/media/warehouse-exterior.png',
+        '/services/loose-cargo': '/_archive/media/loose-cargo.jpg',
+        '/services/export-cargo': '/_archive/media/export-cargo.jpg',
+    }
+    summaries = {
+        '/services/container-handling': 'We handle full container loads, provide segregated storage and assist with customs clearance. Our team supports container movement through the Port of Mombasa.',
+        '/services/motor-vehicle-transfer': 'We receive, store and transfer vehicles at the Port of Mombasa. Our dedicated vehicle terminal supports the move from arrival to onward transport.',
+        '/services/reefer-handling': 'We handle and store refrigerated cargo in temperature-controlled areas. This helps protect goods that need steady temperatures while they pass through the Port of Mombasa.',
+        '/services/project-cargo': 'We handle heavy, technical and time-sensitive cargo, planning each move to suit its size and needs. Our team provides support from arrival through dispatch.',
+        '/services/out-of-gauge-cargo': 'We handle oversized and irregular cargo, planning each move around its size and transport needs. Our team helps manage handling and onward movement through the Port.',
+        '/services/warehousing': 'We offer covered cargo storage, inventory tracking and controls for hazardous goods. Cargo stays organized while you plan its next move.',
+        '/services/loose-cargo': 'We receive, sort and store smaller shipments, then prepare them for collection or onward delivery. A practical option for cargo that does not fill a container.',
+        '/services/export-cargo': 'We prepare export cargo, manage the paperwork and load goods into containers for transfer to the Port of Mombasa. Our team helps ready shipments for export.',
+    }
     for service in services:
         path = escape(service['destination'], quote=True)
+        raw_path = service['destination']
+        photo = photographs.get(raw_path) or item_image(service)
+        summary = summaries.get(raw_path, service["body"])
         cards.append(
             f'<a class="focus-service" href="{path}"><div class="focus-service-media">'
-            f'{image(item_image(service))}</div><div class="focus-service-copy">'
+            f'{image(photo, service["title"] + " at Focus CFS")}</div><div class="focus-service-copy">'
             f'<h3>{escape(service["title"])}</h3>'
-            f'<p>{escape(service["body"])}</p></div></a>'
+            f'<p>{escape(summary)}</p><span class="focus-service-link" aria-hidden="true">Explore service <b>→</b></span></div></a>'
         )
     return '<div class="focus-service-grid">' + ''.join(cards) + '</div>' if cards else '<p>No services are currently published.</p>'
 
 
 def service_section(services, home=False):
-    browse = link('/services', 'All services', 'focus-button focus-button-light') if home else ''
     return (
-        f'<section class="focus-services{" focus-services-home" if home else ""}" id="services">'
+        f'<section class="focus-services{" focus-services-home" if home else ""}" '
+        'id="services" data-scroll-section>'
         '<div class="focus-wrap"><div class="focus-section-heading">'
-        '<div><p class="focus-kicker">Our services</p><h2>Cargo handling and storage.</h2></div>'
-        f'{browse}</div>{service_grid(services)}</div></section>'
+        '<div><p class="focus-kicker">At Kipevu, Mombasa</p><h2>Cargo handling and storage</h2></div>'
+        f'</div>{service_grid(services)}</div></section>'
     )
-
-
-def station_capacity(statistics, managed):
-    metrics = (
-        ('5,000 TEU', 'Container handling capacity'),
-        ('3,000 units', 'Motor vehicle terminal capacity'),
-        ('2008', 'Focus CFS incorporated'),
-    )
-    if managed:
-        stats = ''.join(f'<li><strong>{escape(item["title"])}</strong></li>' for item in statistics)
-    else:
-        stats = ''.join(f'<li><strong>{value}</strong><span>{label}</span></li>' for value, label in metrics)
-    return (
-        f'<ul class="focus-wrap focus-metrics" aria-label="Station at a glance">{stats}</ul>'
-    ) if stats else ''
 
 
 def contact_panel():
     return (
-        '<section class="focus-contact-panel"><div class="focus-wrap"><div>'
+        '<section class="focus-contact-panel" id="services-contact" data-scroll-section><div class="focus-wrap"><div>'
         '<p class="focus-kicker">Focus CFS · Kipevu</p><h2>Let’s move your cargo forward.</h2></div>'
-        '<div class="focus-actions"><a class="focus-button" href="/quote">Request a quote</a>'
-        '<a class="focus-button focus-button-outline" href="/contact">Contact us</a></div></div></section>'
+        '<div class="focus-actions"><a class="focus-button" href="/contact">Contact us</a></div></div></section>'
     )
 
 
 def homepage_contact(services):
     options = ''.join(f'<option>{escape(service["title"])}</option>' for service in services)
     return (
-        '<section class="focus-home-contact" aria-labelledby="focus-contact-title"><div class="focus-wrap">'
-        '<div class="focus-contact-intro"><div><h2 id="focus-contact-title">Get in touch</h2>'
-        '<address><ul class="focus-contact-details" role="list">'
-        '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3l-5-2-2 2a13 13 0 0 1-7-7l2-2z"/></svg>'
-        '<a href="tel:+254202171576">+254 20 217 1576</a></li>'
-        '<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
-        '<a href="mailto:info@focus.co.ke">info@focus.co.ke</a></li>'
-        '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0z"/><circle cx="12" cy="10" r="2.5"/></svg>'
-        '<span>Pipeline Road, Kipevu, Changamwe, Mombasa</span></li>'
-        '</ul></address></div><div class="focus-world-map">'
-        f'{image("/_archive/contact-media/world.svg")}'
-        '<a class="focus-map-marker" href="https://www.google.com/maps/search/?api=1&amp;query=Focus+Container+Freight+Station+Ltd%2C+Kipevu+Pipeline+Road%2C+Mombasa" '
-        'target="_blank" rel="noopener" aria-label="Open Focus CFS in Google Maps (new tab)">'
-        '<span class="focus-map-pulse" aria-hidden="true"></span>'
-        '<span class="focus-map-label" aria-hidden="true">Kipevu, Mombasa</span></a></div></div></div>'
-        '<div class="focus-contact-body"><div class="focus-wrap focus-contact-grid">'
-        '<div class="focus-enquiry"><h3>Tell us about your cargo</h3>'
+        '<section class="focus-home-contact" id="enquiry" data-scroll-section aria-labelledby="focus-contact-title">'
+        '<div class="focus-wrap focus-contact-layout"><div class="focus-contact-column">'
+        '<div class="focus-enquiry-panel"><p class="focus-kicker">Focus CFS · Kipevu</p>'
+        '<h2 id="focus-contact-title">Let’s discuss your cargo</h2>'
+        '<p class="focus-enquiry-intro">Share a few details about your cargo and enquiry.</p>'
         '<form class="focus-enquiry-form" method="post" action="/contact" hidden>'
         '<label>Name<input name="name" autocomplete="name" required maxlength="120"></label>'
         '<label>Phone <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>'
@@ -240,14 +319,17 @@ def homepage_contact(services):
         '<label>Service<select name="service"><option>General enquiry</option>'
         f'{options}</select></label>'
         '<label class="focus-enquiry-wide">Message<textarea name="message" rows="4" required maxlength="1500"></textarea></label>'
-        '<div class="focus-enquiry-wide"><button class="focus-button" type="submit">Open email draft</button>'
-        '<p>Your email app opens with your enquiry ready to send.</p></div></form>'
-        '<noscript><p>Email info@focus.co.ke with your enquiry.</p></noscript></div>'
-        '<div class="focus-contact-video"><video id="focus-cargo-video" muted playsinline loop controls preload="none" '
-        'poster="/_archive/contact-media/cargo-lifecycle.jpg" '
-        'aria-label="Focus CFS cargo lifecycle">'
-        f'<source src="{CARGO_LIFECYCLE_VIDEO}" type="video/mp4"></video>'
-        '</div></div></div></section>'
+        '<div class="focus-enquiry-wide"><button class="focus-button" type="submit">Submit</button></div></form>'
+        '<noscript><p>Use the contact details in the footer to reach our team.</p></noscript></div></div>'
+        '<figure class="focus-contact-map">'
+        f'{image("/_archive/contact-media/world-map.png", "Dotted world map representing Focus CFS’s global shipping connections")}'
+        '<a class="focus-map-marker" href="https://www.google.com/maps/search/?api=1&amp;query=Focus+Container+Freight+Station+Ltd%2C+Kipevu+Pipeline+Road%2C+Mombasa" '
+        'target="_blank" rel="noopener" aria-label="Open Focus CFS in Google Maps (new tab)">'
+        '<span class="focus-map-pulse" aria-hidden="true"></span>'
+        '<span class="focus-map-label" aria-hidden="true">Kipevu, Mombasa</span></a>'
+        '<figcaption class="focus-map-caption"><span>Port of Mombasa</span>'
+        '<strong>Connecting East Africa to global trade</strong></figcaption>'
+        '</figure></div></section>'
     )
 
 
@@ -293,10 +375,15 @@ class Redesign:
             hero = next(iter(self.published('content/homepage')), self.admin.defaults['content/homepage'][0])
             managed = self.admin.records('content/statistics', published=True, overrides=True)
             main = (
-                page_hero('Container freight station · Mombasa', hero['title'], hero['body'],
-                          item_image(hero), hero['alt'], home=True) +
-                station_capacity(self.published('content/statistics'), managed) +
-                organizations() + why_focus() + service_section(services, home=True) + homepage_contact(services)
+                page_hero('Container freight station · Mombasa',
+                          'Cargo handling\nat the Port of Mombasa',
+                          'Container, vehicle, reefer and project cargo handling, storage and customs clearance at Kipevu.',
+                          '/_archive/media/focus-yard-project-cargo.jpg',
+                          'Project cargo and equipment staged in the Focus CFS yard at Kipevu, Mombasa',
+                          home=True) +
+                focus_capabilities(self.published('content/statistics'), managed) +
+                service_section(services, home=True) + organizations() + why_focus() +
+                testimonials() + homepage_contact(services)
             )
         elif path == '/services':
             main = (
@@ -324,5 +411,6 @@ class Redesign:
             f'<link rel="stylesheet" href="{self.stylesheet_url}">'
             f'<script src="{self.script_url}" defer></script></head><body class="focus-site">'
             f'<a class="focus-skip" href="#main">Skip to content</a>{header(path, navigation, services)}'
-            f'<main id="main">{main}</main>{footer()}</body></html>'
+            f'<main id="main">{main}</main>'
+            f'{section_navigation() if path in {"/", "/services"} else ""}{footer()}</body></html>'
         )
