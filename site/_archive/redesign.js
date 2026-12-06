@@ -49,7 +49,7 @@ header.addEventListener('keydown', (event) => {
 });
 
 const customImages = document.querySelectorAll(
-  '.focus-brand img, .focus-hero-media img, .focus-page-media img, .focus-service-media img, .focus-award-photo img, .focus-contact-map img',
+  '.focus-brand img, .focus-hero-media img, .focus-page-media img, .focus-service-media img, .focus-capabilities-photo img, .focus-award-photo img, .focus-contact-map img',
 );
 for (const image of customImages) {
   image.addEventListener('error', () => { image.hidden = true; }, { once: true });
@@ -178,9 +178,9 @@ if (!motionPreference.matches && 'IntersectionObserver' in window && Element.pro
       // Elements already visible on load remain steady while the hero enters.
       if (entry.boundingClientRect.top < window.innerHeight * .75) continue;
       const siblings = entry.target.parentElement.children;
-      const staggered = entry.target.matches('.focus-service, .focus-capability-stat');
+      const staggered = entry.target.matches('.focus-service, .focus-capabilities-list li');
       const cardOffset = staggered ? Array.from(siblings).indexOf(entry.target) : 0;
-      const heading = entry.target.matches('.focus-organizations h2, .focus-capabilities-intro');
+      const heading = entry.target.matches('.focus-organizations h2, .focus-capabilities-content');
       const animation = entry.target.animate(
         heading
           ? [{ opacity: 0, transform: 'translateX(-28px)' }, { opacity: 1, transform: 'translateX(0)' }]
@@ -198,7 +198,7 @@ if (!motionPreference.matches && 'IntersectionObserver' in window && Element.pro
   }, { rootMargin: '0px 0px -32px 0px' });
 
   for (const section of document.querySelectorAll(
-    '.focus-section-heading, .focus-organizations h2, .focus-service, .focus-capabilities-intro, .focus-capability-stat, .focus-award-photo, .focus-award-copy, .focus-contact-panel > .focus-wrap, .focus-contact-map',
+    '.focus-section-heading, .focus-organizations h2, .focus-service, .focus-capabilities-photo, .focus-capabilities-content, .focus-capabilities-list li, .focus-award-photo, .focus-award-copy, .focus-contact-panel > .focus-wrap, .focus-contact-map',
   )) {
     observer.observe(section);
   }

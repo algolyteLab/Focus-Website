@@ -127,6 +127,25 @@
 .focus-group summary:hover,
 .focus-nav [aria-current="page"],
 .focus-group[open] summary { color: var(--focus-rust); }
+
+.focus-nav .focus-nav-quote {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  margin-inline-start: .25rem;
+  padding-inline: 1rem;
+  border: 1px solid #f2aa4a;
+  border-radius: 999px;
+  background: var(--focus-cta-gold);
+  color: #fff;
+  white-space: nowrap;
+}
+
+.focus-nav .focus-nav-quote:hover {
+  background: var(--focus-cta-gold-hover);
+  color: #fff;
+}
 .focus-group { position: relative; }
 
 .focus-group summary {
@@ -284,13 +303,13 @@
 
 .focus-site img[hidden] { display: none; }
 .focus-hero-media img { position: absolute; inset: 0; object-position: 60% 56%; filter: saturate(.88) contrast(1.03); image-rendering: auto; }
-.focus-hero > .focus-wrap { display: grid; align-items: end; min-height: clamp(38rem, 83svh, 55rem); padding-top: 5.25rem; }
+.focus-hero > .focus-wrap { display: grid; align-items: end; min-height: clamp(32rem, 72svh, 48rem); padding-top: 5.25rem; }
 .focus-hero-inner {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 1.5rem 2rem;
-  margin: clamp(3rem, 5vh, 5rem) 0 clamp(4rem, 7vh, 6rem);
+  margin: clamp(2.25rem, 4vh, 3.5rem) 0 clamp(2.25rem, 4vh, 3.5rem);
   padding-bottom: 1.5rem;
   border-bottom: 1px solid #ffffff55;
 }
@@ -329,6 +348,25 @@
 }
 
 .focus-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.65rem; }
+.focus-hero-proof {
+  display: flex;
+  width: 100%;
+  gap: 0;
+  margin-top: .15rem;
+  color: #dce6ec;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+.focus-hero-proof span {
+  display: flex;
+  align-items: baseline;
+  gap: .4rem;
+  padding-inline: 1.25rem;
+  border-left: 1px solid #ffffff38;
+}
+.focus-hero-proof span:first-child { padding-inline-start: 0; border-left: 0; }
+.focus-hero-proof strong { color: #fff; font-size: 1rem; }
 .focus-page-hero .focus-wrap { padding-block: clamp(3.5rem, 7vw, 6rem); }
 .focus-page-hero h1 { font-size: clamp(2.75rem, 4.8vw, 4.75rem); }
 .focus-page-media { position: absolute; z-index: -1; inset: 0 0 0 45%; }
@@ -340,83 +378,131 @@
 }
 
 .focus-capabilities {
-  padding-block: clamp(2.5rem, 4.5vw, 4rem);
-  background: var(--focus-paper);
+  padding-block: clamp(3.75rem, 7vw, 7rem);
+  background: #fff;
 }
 .focus-capabilities .focus-wrap {
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
   align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
+  gap: clamp(2.5rem, 6vw, 6rem);
 }
-.focus-capabilities-intro .focus-kicker {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .55rem .8rem;
-  margin-bottom: .55rem;
+.focus-capabilities-photo {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 1.08 / 1;
+  border-radius: 1.25rem;
+  background: linear-gradient(140deg, #395b72, #162d42);
+  box-shadow: 0 1.25rem 3rem #10263a1f;
 }
-.focus-capabilities-location {
-  display: inline-flex;
-  align-items: center;
-  gap: .3rem;
-  color: var(--focus-muted);
+.focus-capabilities-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+}
+.focus-capabilities-photo figcaption {
+  display: grid;
+  position: absolute;
+  inset: auto 0 0;
+  gap: .35rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  background: linear-gradient(0deg, #071827df, #07182700);
+  color: #fff;
+}
+.focus-capabilities-photo figcaption span {
+  color: #ffc083;
   font-size: .72rem;
-  letter-spacing: .035em;
-  text-transform: none;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
-.focus-capabilities-location svg { width: .9rem; height: .9rem; color: var(--focus-rust); }
+.focus-capabilities-photo figcaption strong {
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+.focus-capabilities-content { min-width: 0; }
+.focus-capabilities-content > .focus-kicker { margin-bottom: .75rem; }
 .focus-capabilities h2 {
-  max-width: 22ch;
+  max-width: 17ch;
   margin: 0;
   color: var(--focus-navy);
-  font-size: clamp(1.75rem, 2.7vw, 2.5rem);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
   line-height: 1.08;
   letter-spacing: -.04em;
   text-wrap: balance;
 }
-.focus-capabilities-intro > p:last-child {
-  max-width: 36rem;
-  margin: .75rem 0 0;
+.focus-capabilities-lead {
+  max-width: 39rem;
+  margin: 1rem 0 1.5rem;
   color: var(--focus-muted);
-  font-size: .95rem;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.65;
   text-wrap: pretty;
 }
-.focus-capabilities-metrics {
+.focus-capabilities-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0;
-  padding: 1.15rem 0;
-  overflow: hidden;
-  border: 1px solid #dbe3e5;
-  border-radius: .9rem;
-  background: linear-gradient(145deg, #fff, #f8faf9);
-  box-shadow: 0 .45rem 1.25rem #10263a0a;
+  padding: 0;
+  border-top: 1px solid var(--focus-line);
   list-style: none;
 }
-.focus-capability-stat {
+.focus-capabilities-list li {
   display: flex;
-  min-width: 0;
-  flex-direction: column;
-  justify-content: center;
-  gap: .45rem;
-  min-height: 7rem;
-  padding: .5rem clamp(1rem, 2vw, 1.65rem);
+  align-items: flex-start;
+  gap: .9rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--focus-line);
 }
-.focus-capability-stat + .focus-capability-stat { border-left: 1px solid #cbd6db; }
-.focus-capability-stat strong {
+.focus-capability-icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border: 1px solid #f0d7bc;
+  border-radius: .75rem;
+  background: #fff8f0;
+  color: var(--focus-rust);
+}
+.focus-capability-icon svg { width: 1.2rem; height: 1.2rem; }
+.focus-capabilities-list h3 {
+  margin: 0;
   color: var(--focus-navy);
-  font-size: clamp(1.55rem, 2.5vw, 2.15rem);
-  line-height: 1.15;
-  letter-spacing: -.035em;
+  font-size: 1rem;
+  line-height: 1.35;
 }
-.focus-capability-stat span {
+.focus-capabilities-list p {
+  max-width: 40rem;
+  margin: .25rem 0 0;
   color: var(--focus-muted);
-  font-size: .78rem;
-  line-height: 1.4;
+  font-size: .88rem;
+  line-height: 1.5;
   text-wrap: pretty;
 }
+.focus-capabilities-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  margin-top: 1.35rem;
+  color: var(--focus-rust);
+  font-size: .92rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+.focus-capabilities-link span {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 1px solid #f0d7bc;
+  border-radius: 50%;
+}
+.focus-capabilities-link:hover { color: var(--focus-navy); }
 
 .focus-award {
   padding-block: clamp(4.5rem, 7vw, 7.5rem);
@@ -518,6 +604,45 @@
   margin-bottom: clamp(1.45rem, 3.2vw, 2.75rem);
 }
 .focus-services-home .focus-section-heading { flex-direction: column; align-items: center; text-align: center; }
+.focus-services-home .focus-service-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.8rem, 1.6vw, 1.25rem);
+  align-items: stretch;
+}
+.focus-services-home .focus-service,
+.focus-services-home .focus-service:nth-child(even) {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  gap: 0;
+  min-height: 100%;
+  padding: 0;
+  border: 1px solid var(--focus-line);
+  border-radius: 1.1rem;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 .25rem 1.2rem #10263a08;
+}
+.focus-services-home .focus-service-media,
+.focus-services-home .focus-service:nth-child(even) .focus-service-media {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+.focus-services-home .focus-service-copy,
+.focus-services-home .focus-service:nth-child(even) .focus-service-copy {
+  grid-column: 1;
+  grid-row: 2;
+  max-width: none;
+  align-self: stretch;
+  justify-content: flex-start;
+  min-height: 15rem;
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+}
+.focus-services-home .focus-service p { min-height: 0; }
 
 .focus-section-heading h2,
 .focus-contact-panel h2 { font-size: clamp(2rem, 4vw, 3.75rem); }
@@ -541,10 +666,6 @@
 .focus-service:nth-child(even) { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
 .focus-service:nth-child(even) .focus-service-media { grid-column: 2; grid-row: 1; }
 .focus-service:nth-child(even) .focus-service-copy { grid-column: 1; grid-row: 1; }
-.focus-services-home .focus-service:nth-child(even) { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
-.focus-services-home .focus-service:nth-child(even) .focus-service-media { grid-column: 1; }
-.focus-services-home .focus-service:nth-child(even) .focus-service-copy { grid-column: 2; }
-
 .focus-service-media {
   position: relative;
   height: clamp(16rem, 22vw, 21rem);
@@ -829,6 +950,7 @@
   .focus-dropdown a:focus-visible { background: #ffffff16; color: #fff; }
   .focus-dropdown a::after { color: var(--focus-orange); opacity: .8; }
   .focus-service-grid { grid-template-columns: 1fr; }
+  .focus-services-home .focus-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .focus-service { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .focus-service:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .focus-hero-inner { align-items: start; }
@@ -846,7 +968,7 @@
   .focus-footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
   .focus-footer-brand, .focus-footer-contact { grid-column: 1 / -1; }
   .focus-header .focus-toggle { padding-inline: .55rem; }
-  .focus-hero > .focus-wrap { min-height: clamp(37rem, 86svh, 49rem); align-items: end; padding-top: 4.5rem; }
+  .focus-hero > .focus-wrap { min-height: clamp(34rem, 78svh, 43rem); align-items: end; padding-top: 4.5rem; }
   .focus-hero-media::after {
     background: linear-gradient(180deg, #0717276b, transparent 30%),
       linear-gradient(0deg, #071727d9 3%, #071727a6 36%, #07172733 75%, #07172712);
@@ -854,13 +976,27 @@
   .focus-hero-inner { padding-top: 2rem; margin-bottom: 4rem; }
   .focus-hero h1 { max-width: 14ch; font-size: clamp(2.65rem, 10.5vw, 3.65rem); line-height: 1; }
   .focus-hero .focus-hero-copy { max-width: 32rem; font-size: 1rem; }
+  .focus-hero-proof {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .focus-hero-proof span {
+    display: grid;
+    gap: .2rem;
+    padding-inline: .65rem;
+  }
+  .focus-hero-proof strong { font-size: .88rem; }
+  .focus-services-home .focus-service-grid { grid-template-columns: 1fr; }
+  .focus-services-home .focus-service-copy,
+  .focus-services-home .focus-service:nth-child(even) .focus-service-copy {
+    min-height: 13rem;
+  }
   .focus-organizations ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .focus-organizations[data-logo-motion] .focus-logo-track > ul { flex-basis: 200%; }
   .focus-testimonial-grid { grid-template-columns: 1fr; }
   .focus-capabilities .focus-wrap { grid-template-columns: 1fr; gap: 1.5rem; }
-  .focus-capability-stat { min-height: 6rem; padding-inline: .9rem; }
-  .focus-capability-stat strong { font-size: clamp(1.25rem, 5vw, 1.7rem); }
-  .focus-capability-stat span { font-size: .72rem; }
+  .focus-capabilities-photo { aspect-ratio: 16 / 10; }
+  .focus-capabilities h2 { max-width: 20ch; }
   .focus-award .focus-wrap { grid-template-columns: 1fr; }
   .focus-section-heading, .focus-contact-panel > .focus-wrap { flex-direction: column; align-items: start; }
   .focus-service-grid { grid-template-columns: 1fr; }
@@ -879,19 +1015,6 @@
   .focus-header .focus-brand img { width: 8.75rem; }
   .focus-footer-main { grid-template-columns: 1fr; }
   .focus-footer-brand, .focus-footer-contact { grid-column: auto; }
-  .focus-capabilities-metrics { grid-template-columns: 1fr; padding-block: .35rem; }
-  .focus-capability-stat,
-  .focus-capability-stat + .focus-capability-stat {
-    min-height: 4rem;
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: .75rem;
-    border: 0;
-    padding: .55rem .9rem;
-  }
-  .focus-capability-stat + .focus-capability-stat { border-top: 1px solid var(--focus-line); }
-  .focus-capability-stat span { text-align: right; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

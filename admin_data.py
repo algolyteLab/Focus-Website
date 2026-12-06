@@ -54,8 +54,8 @@ NAV = (
     ('/contact', 'Contact'),
 )
 
-HERO_TITLE = 'Moving Cargo.\nConnecting\nEast Africa.'
-HERO_DESCRIPTION = 'Reliable, secure and efficient container freight solutions at the gateway to East Africa.'
+HERO_TITLE = 'Cargo handling\nat the Port of Mombasa'
+HERO_DESCRIPTION = 'Reliable container, vehicle, reefer and project cargo handling, storage and customs clearance at Kipevu, Mombasa.'
 
 EDITOR_FIELDS = {
     'content/services': ('Service', 'Summary'), 'content/facilities': ('Facility', 'Description'),
