@@ -47,7 +47,10 @@ def photograph(item, css, private=False):
 
 
 def wrap(admin, path, category, heading, description, interior, image=None, private=False):
-    nav_items = [item for item in admin.records('navigation', published=True) if item['status'] != 'Hidden']
+    nav_items = [
+        item for item in admin.records('navigation', published=True)
+        if item['status'] != 'Hidden' and item['destination'] not in ('/contact', '/quote')
+    ]
     nav = ''.join(anchor(item['destination'], item['title']) for item in nav_items)
     seo = next((item for item in admin.records('seo', published=True, overrides=True)
                 if item['destination'] == path), {})
@@ -67,7 +70,7 @@ def wrap(admin, path, category, heading, description, interior, image=None, priv
         f'<img src="{LOGO}" alt=""><span>Focus CFS</span></a>'
         f'<nav aria-label="Main navigation" class="cms-desktop-nav">{nav}</nav>'
         f'<details class="cms-mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation">{nav}</nav></details>'
-        f'{anchor("/quote", "Request a Quote", "cms-cta")}</div></header>'
+        '</div></header>'
         f'<main id="main"><section class="cms-hero"><div class="cms-wrap"><p class="cms-kicker">{escape(category)}</p>'
         f'<h1>{escape(heading)}</h1>{intro}</div></section>'
         f'<div class="cms-wrap cms-body">{picture}{interior}</div></main>'

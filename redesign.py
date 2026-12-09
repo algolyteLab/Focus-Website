@@ -56,10 +56,12 @@ def header(path, navigation, services):
     }
     items = []
     for target, label in main.items():
+        if target in ('/contact', '/quote'):
+            continue
         if target == '/' or (target in company[1:] and '/about' in main):
             continue
         children = groups.get(target, [])
-        items.append(menu(label, [(target, 'All services' if target == '/services' else label), *children], path)
+        items.append(menu(label, children, path)
                      if children else link(target, label, current=path))
     for target, label in (('/sustainability', 'Sustainability'), ('/careers', 'Careers')):
         if target not in main:
@@ -68,8 +70,7 @@ def header(path, navigation, services):
         '<header class="focus-header"><div class="focus-wrap focus-header-row">'
         f'{brand()}<button type="button" class="focus-toggle" aria-expanded="false" aria-controls="focus-nav">Menu</button>'
         f'<nav id="focus-nav" class="focus-nav" aria-label="Main navigation">{"".join(items)}'
-        f'{link("/tracking", "Shipment enquiry", "focus-nav-enquiry", path)}'
-        f'{link("/quote", "Request a quote", "focus-nav-quote", path)}</nav></div></header>'
+        f'{link("/tracking", "Shipment enquiry", "focus-nav-enquiry", path)}</nav></div></header>'
     )
 
 
@@ -112,7 +113,6 @@ def page_hero(label, title, body, picture='', alt='', home=False, proof_items=No
     actions = (
         '<div class="focus-actions">'
         '<a class="focus-button" href="#services">Explore services</a>'
-        '<a class="focus-button focus-button-outline" href="/quote">Request a quote</a>'
         '</div>'
     ) if home else ''
     proof = homepage_proof(proof_items) if home else ''
@@ -137,6 +137,8 @@ def homepage_proof(statistics=None):
         items = []
         for item in statistics:
             title = item.get('title', '').strip()
+            if item.get('key') == 'agencies' or re.search(r'\bgovernment agencies?\b', title, re.I):
+                continue
             match = re.match(r'^([\d,]+(?:\+)?(?:\s*TEU)?)\s*(.*)$', title, re.IGNORECASE)
             value, label = match.groups() if match else (title, '')
             if value:
@@ -196,7 +198,7 @@ def focus_capabilities():
     advantages = (
         (
             'On-site clearance support',
-            'KRA and KEBS support at Kipevu helps keep cargo clearance moving.',
+            'KRA and KEBS have an on-site presence to support cargo clearance.',
             '<path d="M5 12.5 9.2 17 19 7"/>',
         ),
         (
@@ -220,13 +222,30 @@ def focus_capabilities():
     return (
         '<section class="focus-capabilities" id="focus-capabilities" data-scroll-section '
         'aria-labelledby="focus-capabilities-title"><div class="focus-wrap">'
+        '<div class="focus-capabilities-intro">'
+        '<div class="focus-capabilities-intro-copy">'
+        '<h2 class="focus-capabilities-type-line" aria-label="Focus CFS. At the Port of Mombasa. '
+        '18+ years as a leading container freight station.">'
+        '<span class="focus-typewriter-part" aria-hidden="true">Focus CFS · </span>'
+        '<svg class="focus-location-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" '
+        'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>'
+        '<circle cx="12" cy="10" r="2.5"/></svg>'
+        '<span class="focus-typewriter-part focus-typewriter-accent" aria-hidden="true">'
+        'At the Port of Mombasa · '
+        '18+ years as a leading container freight station</span></h2></div>'
+        '<div class="focus-agencies"><span class="focus-agencies-label">On-site agencies</span>'
+        '<div class="focus-agencies-logos">'
+        f'{image("/_archive/organizations/kra.jpg", "Kenya Revenue Authority")}'
+        f'{image("/_archive/organizations/kebs.png", "Kenya Bureau of Standards")}'
+        '</div></div></div>'
         '<figure class="focus-capabilities-photo">'
-        f'{image("/_archive/media/warehouse-exterior.png", "Focus CFS customs warehouse at Kipevu, Mombasa")}'
-        '<figcaption><span>Kipevu, Mombasa</span><strong>Close to the Port. Ready for your cargo.</strong></figcaption>'
+        f'{image("/_archive/contact-media/port.jpg", "Container ship and cranes at a seaport")}'
+        '<figcaption><span>Mombasa, Kenya</span><strong>Ready for your cargo.</strong></figcaption>'
         '</figure><div class="focus-capabilities-content">'
         '<p class="focus-kicker">The Focus CFS advantage</p>'
         '<h2 id="focus-capabilities-title">More than a place to store cargo.</h2>'
-        '<p class="focus-capabilities-lead">At Kipevu, the right people and facilities come together to help cargo move through the Port of Mombasa.</p>'
+        '<p class="focus-capabilities-lead">With the Port of Mombasa close by, the right people and facilities come together to help cargo move.</p>'
         f'<ul class="focus-capabilities-list">{features}</ul>'
         f'<a class="focus-capabilities-link" href="/facilities">Explore our facilities <span aria-hidden="true">→</span></a>'
         '</div></section>'
@@ -240,7 +259,7 @@ def why_focus():
         '<div class="focus-award-photo">'
         f'{image("/_archive/focus-cfs-award-2025.jpg", "Focus CFS accepting its trophy on stage at the Mombasa Business Awards")}'
         '</div><div class="focus-award-copy"><h2 id="focus-award-title">Awarded Best Container Freight Station</h2>'
-        '<p>In 2025, the Kenya National Chamber of Commerce and Industry named Focus CFS '
+        '<p>The Kenya National Chamber of Commerce and Industry named Focus CFS '
         '<strong>Best Container Freight Station</strong> at the Mombasa Business Awards.</p>'
         '<p>For over 18 years, we have helped businesses move containers, vehicles, refrigerated cargo and '
         'oversized shipments through the Port of Mombasa and across East Africa.</p>'

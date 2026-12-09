@@ -184,7 +184,6 @@ def seed(site: Path, manifest):
             row('years', '17+ Years of operation', 'Corporate brochure. Incorporation date.'),
             row('containers', '5000 Container handling capacity', 'Corporate brochure. Infrastructure.'),
             row('vehicles', '3000 Motor vehicle capacity', 'Corporate brochure. Infrastructure.'),
-            row('agencies', '3 Government agencies', 'Corporate brochure. Core business.'),
         ],
         'content/news': [], 'content/careers': [], 'content/faqs': faqs,
         'content/pages': pages,

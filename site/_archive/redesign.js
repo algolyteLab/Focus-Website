@@ -210,6 +210,44 @@ if (!motionPreference.matches && 'IntersectionObserver' in window && Element.pro
   });
 }
 
+const typewriter = document.querySelector('.focus-capabilities-type-line');
+if (typewriter && 'IntersectionObserver' in window) {
+  const parts = Array.from(typewriter.querySelectorAll('.focus-typewriter-part'));
+  const text = parts.map((part) => part.textContent || '');
+  const characterCount = text.reduce((count, part) => count + part.length, 0);
+  let timer;
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    if (motionPreference.matches) return;
+
+    parts.forEach((part) => { part.textContent = ''; });
+    typewriter.classList.add('is-typing');
+    let index = 0;
+    timer = window.setInterval(() => {
+      index += 1;
+      let remaining = index;
+      parts.forEach((part, partIndex) => {
+        part.textContent = text[partIndex].slice(0, Math.max(0, Math.min(remaining, text[partIndex].length)));
+        remaining -= text[partIndex].length;
+      });
+      if (index >= characterCount) {
+        window.clearInterval(timer);
+        typewriter.classList.remove('is-typing');
+      }
+    }, 45);
+  }, { threshold: 0.6 });
+
+  observer.observe(typewriter);
+  motionPreference.addEventListener('change', (event) => {
+    if (!event.matches) return;
+    observer.disconnect();
+    window.clearInterval(timer);
+    parts.forEach((part, index) => { part.textContent = text[index]; });
+    typewriter.classList.remove('is-typing');
+  });
+}
+
 for (const form of document.querySelectorAll('main form')) {
   if (form.matches('.focus-enquiry-form')) {
     form.addEventListener('submit', (event) => {
