@@ -240,8 +240,13 @@ def focus_capabilities():
         f'{image("/_archive/organizations/kebs.png", "Kenya Bureau of Standards")}'
         '</div></div></div>'
         '<figure class="focus-capabilities-photo">'
-        f'{image("/_archive/contact-media/port.jpg", "Container ship and cranes at a seaport")}'
-        '<figcaption><span>Mombasa, Kenya</span><strong>Ready for your cargo.</strong></figcaption>'
+        f'{image("/_archive/container-stacks-original.jpg", "Stacked containers and cargo equipment at Focus CFS")}'
+        '<figcaption>'
+        '<svg class="focus-capabilities-location-icon" aria-hidden="true" focusable="false" '
+        'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+        'stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>'
+        '<circle cx="12" cy="10" r="2.5"/></svg><span>Mombasa, Kenya</span></figcaption>'
         '</figure><div class="focus-capabilities-content">'
         '<p class="focus-kicker">The Focus CFS advantage</p>'
         '<h2 id="focus-capabilities-title">More than a place to store cargo.</h2>'
@@ -266,6 +271,43 @@ def why_focus():
         '<div class="focus-actions">'
         f'{link("/about", "Read our story", "focus-button")}'
         '</div></div></div></section>'
+    )
+
+
+def news_page(articles):
+    cards = ''.join(
+        '<article class="focus-news-card">'
+        f'{image(item_image(article), article.get("alt", ""))}'
+        '<div class="focus-news-card-copy">'
+        f'<h3>{link(article["destination"], article["title"])}</h3>'
+        f'<p>{escape((article.get("body", "").splitlines() or [""])[0][:220])}</p>'
+        '</div></article>'
+        for article in articles
+    )
+    latest = (
+        '<section class="focus-news-latest" aria-labelledby="focus-news-latest-title">'
+        '<div class="focus-wrap"><p class="focus-kicker">More from Focus CFS</p>'
+        '<h2 id="focus-news-latest-title">Latest updates</h2>'
+        f'<div class="focus-news-grid">{cards}</div></div></section>'
+    ) if cards else ''
+    return (
+        page_hero(
+            'News & insights',
+            'Award-winning Focus CFS.',
+            'Focus CFS was named Best Container Freight Station at the Mombasa Business Awards.',
+            SERVICE_PHOTO,
+            'Container stacks at Focus CFS',
+        ) +
+        '<section class="focus-award focus-news-feature" id="featured-story" '
+        'aria-labelledby="focus-news-award-title"><div class="focus-wrap">'
+        '<div class="focus-award-photo">'
+        f'{image("/_archive/focus-cfs-award-2025.jpg", "Focus CFS receiving its award at the Mombasa Business Awards")}'
+        '</div><div class="focus-award-copy"><p class="focus-kicker">Recognition · Mombasa Business Awards</p>'
+        '<h2 id="focus-news-award-title">Best Container Freight Station</h2>'
+        '<p>The Kenya National Chamber of Commerce and Industry recognised Focus CFS for its work '
+        'connecting businesses to the Port of Mombasa and supporting cargo movement across East Africa.</p>'
+        f'<div class="focus-actions">{link("/about", "Discover Focus CFS", "focus-button")}</div>'
+        '</div></div></section>' + latest
     )
 
 
@@ -453,6 +495,8 @@ class Redesign:
                           SERVICE_PHOTO) +
                 service_section(services) + contact_panel()
             )
+        elif path == '/news':
+            main = news_page(self.published('content/news'))
         else:
             content = main_markup(source)
             main = f'<div class="focus-captured">{content}</div>'

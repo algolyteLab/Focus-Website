@@ -174,7 +174,8 @@ def seed(site: Path, manifest):
         markup = content_html(site, f'{key}/index.html')
         title = re.search(r'<h1\b[^>]*>(.*?)</h1>', main_markup(markup), re.S)
         pages.append(row(key, plain(title[1]) if title else key.title(), page_copy(markup), destination=f'/{key}'))
-    hero_image, hero_alt = first_image(main_markup(content_html(site, 'index.html')))
+    hero_image = '/_archive/contact-media/port.jpg'
+    hero_alt = 'Container ship at a seaport'
     listing = {
         'content/homepage': [{**row('hero', HERO_TITLE, HERO_DESCRIPTION, destination='/'),
                               'original_image': hero_image, 'alt': hero_alt}],
