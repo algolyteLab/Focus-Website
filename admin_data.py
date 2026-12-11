@@ -55,7 +55,7 @@ NAV = (
 )
 
 HERO_TITLE = 'Cargo handling\nat the Port of Mombasa'
-HERO_DESCRIPTION = 'Reliable container, vehicle, reefer and project cargo handling, storage and customs clearance at Kipevu, Mombasa.'
+HERO_DESCRIPTION = 'We handle containers, vehicles, refrigerated goods and project cargo at Kipevu, Mombasa. Our team supports storage and clearance for cargo moving through the port.'
 
 EDITOR_FIELDS = {
     'content/services': ('Service', 'Summary'), 'content/facilities': ('Facility', 'Description'),

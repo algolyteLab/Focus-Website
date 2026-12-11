@@ -49,9 +49,12 @@ def photograph(item, css, private=False):
 def wrap(admin, path, category, heading, description, interior, image=None, private=False):
     nav_items = [
         item for item in admin.records('navigation', published=True)
-        if item['status'] != 'Hidden' and item['destination'] not in ('/contact', '/quote')
+        if item['status'] != 'Hidden' and item['destination'] not in (
+            '/contact', '/quote', '/sustainability', '/careers', '/facilities', '/news'
+        )
     ]
-    nav = ''.join(anchor(item['destination'], item['title']) for item in nav_items)
+    nav = anchor('/', 'Home') + ''.join(anchor(item['destination'], item['title'])
+                                         for item in nav_items if item['destination'] != '/')
     seo = next((item for item in admin.records('seo', published=True, overrides=True)
                 if item['destination'] == path), {})
     title = seo.get('title') or (image or {}).get('meta_title') or f'{heading} | Focus CFS'

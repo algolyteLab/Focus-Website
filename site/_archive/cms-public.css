@@ -14,7 +14,7 @@ a:focus-visible, summary:focus-visible { outline:2px solid var(--orange); outlin
 .cms-contact .cms-wrap { min-height:36px; }
 .cms-contact .cms-wrap div { display:flex; gap:18px; }
 .cms-contact a { text-decoration:none; }
-.cms-header { background:white; border-bottom:1px solid var(--line); }
+.cms-header { position:sticky; top:0; z-index:50; background:white; border-bottom:1px solid var(--line); }
 .cms-header .cms-wrap { min-height:72px; }
 .cms-brand { display:flex; align-items:center; gap:8px; min-width:max-content; text-decoration:none; font-weight:760; }
 .cms-brand img { width:42px; height:42px; object-fit:contain; }
