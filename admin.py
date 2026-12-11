@@ -84,7 +84,7 @@ def head(title, body_class=''):
 
 
 class AdminPreview(ContentStore):
-    def __init__(self, database, site, manifest, *, cookie_name=COOKIE):
+    def __init__(self, database, site, manifest, *, cookie_name=COOKIE, secure_cookies=False):
         self.database = database
         self.csrf = secrets.token_urlsafe(24)
         self.request_user = ContextVar('focus_admin_session', default=None)
@@ -100,7 +100,7 @@ class AdminPreview(ContentStore):
                 );
             ''')
             self.initialize_cms(db)
-        self.accounts = Accounts(self.connect, cookie_name=cookie_name)
+        self.accounts = Accounts(self.connect, cookie_name=cookie_name, secure_cookies=secure_cookies)
 
     def connect(self):
         return sqlite3.connect(self.database)

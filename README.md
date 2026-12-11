@@ -18,6 +18,10 @@ docker compose logs app
 
 The `app` and `redesign` services start from the same captured content. The redesign introduces a new homepage and service directory, with shared navigation and footer around the captured detail pages. Both services fetch the original Focus CFS assets on first start and publish their HTTP ports on localhost.
 
+### Deploy the redesign with Coolify
+
+`compose.coolify.yaml` deploys only the redesign (container port 8423) behind Coolify's HTTPS proxy. See [COOLIFY.md](COOLIFY.md) for DNS, domain, environment and CMS seeding steps.
+
 The original archive keeps its CMS accounts, edits, uploaded images and asset cache in `focus-data`. The redesign uses its own `focus-redesign-data` volume, so you can try CMS changes independently. Use `docker compose down` to stop both containers while keeping the volumes. To change the local ports, set `FOCUS_PORT` or `FOCUS_REDESIGN_PORT`. Set `FOCUS_OFFLINE=1` to start both using the bundled and cached assets.
 
 ### Develop with Compose Watch

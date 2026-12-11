@@ -1,27 +1,25 @@
+# Coolify deployment of the redesign only (container port 8423).
+#
+# In Coolify, set the Docker Compose Location to /compose.coolify.yaml, then add
+# a domain for the `redesign` service using https://your-domain:8423 and set
+# FOCUS_PUBLIC_URL to https://your-domain (without the port).
+#
+# Do not publish `ports:` here. Coolify's proxy reaches the container over the
+# Compose network; publishing a host port would bypass proxy routing.
 services:
-  app:
-    build: .
-    init: true
-    environment:
-      FOCUS_PORT: "${FOCUS_PORT:-8422}"
-      FOCUS_OFFLINE: "${FOCUS_OFFLINE:-0}"
-    ports:
-      - "127.0.0.1:${FOCUS_PORT:-8422}:${FOCUS_PORT:-8422}"
-    volumes:
-      - focus-data:/data
-    read_only: true
-    tmpfs:
-      - /tmp:mode=1777
-
   redesign:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     init: true
+    restart: unless-stopped
     environment:
       FOCUS_VARIANT: redesign
-      FOCUS_PORT: "${FOCUS_REDESIGN_PORT:-8423}"
+      FOCUS_PORT: "8423"
       FOCUS_OFFLINE: "${FOCUS_OFFLINE:-0}"
-    ports:
-      - "127.0.0.1:${FOCUS_REDESIGN_PORT:-8423}:${FOCUS_REDESIGN_PORT:-8423}"
+      FOCUS_PUBLIC_URL: "${FOCUS_PUBLIC_URL:?Set this to the public HTTPS URL, for example https://focus.example.com}"
+    expose:
+      - "8423"
     volumes:
       - focus-redesign-data:/data
     read_only: true
@@ -29,5 +27,4 @@ services:
       - /tmp:mode=1777
 
 volumes:
-  focus-data:
   focus-redesign-data:

@@ -138,9 +138,33 @@ class ArchiveHandler(SimpleHTTPRequestHandler):
         self.end_headers()
         return BytesIO(data)
 
-    def local_host(self):
+    def trusted_host(self):
+        # Localhost keeps working for desktop use; a reverse proxy deployment adds
+        # its public hostname through FOCUS_PUBLIC_URL.
+        host = (self.headers.get('Host') or '').lower()
         port = self.server.server_port
-        return self.headers.get('Host') in {f'127.0.0.1:{port}', f'localhost:{port}'}
+        allowed = {f'127.0.0.1:{port}', f'localhost:{port}', f'[::1]:{port}'}
+        if self.server.public_host:
+            allowed.add(self.server.public_host)
+            if ':' not in self.server.public_host:
+                allowed.add(f'{self.server.public_host}:{port}')
+        return host in allowed
+
+    def same_origin(self):
+        origin = self.headers.get('Origin')
+        if origin is None:
+            return True
+        origin = origin.rstrip('/').lower()
+        host = (self.headers.get('Host') or '').lower()
+        if not host:
+            return False
+        expected = {f'http://{host}', f'https://{host}'}
+        if self.server.public_url:
+            expected.add(self.server.public_url.lower())
+        forwarded = self.headers.get('X-Forwarded-Proto', '').split(',')[0].strip().lower()
+        if forwarded in {'http', 'https'}:
+            expected.add(f'{forwarded}://{host}')
+        return origin in expected
 
     def image_response(self, image):
         if image is None:
@@ -209,7 +233,7 @@ class ArchiveHandler(SimpleHTTPRequestHandler):
         if route.startswith('/cms-media/'):
             return self.image_response(self.server.admin.get_image(route.removeprefix('/cms-media/'), public=True))
         if route == '/admin' or route.startswith('/admin/'):
-            if not self.local_host():
+            if not self.trusted_host():
                 self.send_error(HTTPStatus.MISDIRECTED_REQUEST)
                 return None
             with self.server.admin.request_session(self.headers) as session:
@@ -226,7 +250,8 @@ class ArchiveHandler(SimpleHTTPRequestHandler):
             return None
 
         if route == '/sitemap.xml':
-            origin = f'http://127.0.0.1:{self.server.server_port}'
+            origin = (self.server.public_url
+                      or f'http://{self.headers.get("Host") or f"127.0.0.1:{self.server.server_port}"}')
             return self.admin_response(200, {}, sitemap(self.server.admin, origin, self.server.pages), 'application/xml')
 
         public_route = (route.removesuffix('/index.html') or '/') if route.endswith('/index.html') else route
@@ -297,10 +322,10 @@ class ArchiveHandler(SimpleHTTPRequestHandler):
         if not route.startswith('/admin/'):
             self.send_error(HTTPStatus.METHOD_NOT_ALLOWED, 'Public forms are preview-only')
             return
-        if not self.local_host():
+        if not self.trusted_host():
             self.send_error(HTTPStatus.MISDIRECTED_REQUEST)
             return
-        if self.headers.get('Origin') not in {None, 'http://' + self.headers['Host']}:
+        if not self.same_origin():
             self.send_error(HTTPStatus.FORBIDDEN)
             return
         try:
@@ -324,6 +349,8 @@ class ArchiveServer(ThreadingHTTPServer):
     request_queue_size = 64
     asset_cache = SITE
     redesign = None
+    public_url = ''
+    public_host = ''
 
 
 def main():
@@ -334,6 +361,8 @@ def main():
     parser.add_argument("--data-dir", type=Path, default=ROOT, help="Directory for the CMS database")
     parser.add_argument("--asset-cache", type=Path, default=SITE, help="Directory for downloaded archive assets")
     parser.add_argument("--offline", action="store_true", default=os.getenv("FOCUS_OFFLINE") == "1", help="Use local assets only")
+    parser.add_argument("--public-url", default=os.getenv("FOCUS_PUBLIC_URL", ""),
+                        help="Public URL when the site runs behind a reverse proxy, for example https://focus.example.com")
     parser.add_argument("--sync-only", action="store_true", help="Download missing asset files and exit")
     parser.add_argument("--no-open", action="store_true", help="Start without opening a browser")
     parser.add_argument("--seed-admin", action="store_true", help="Create the first CMS administrator and exit")
@@ -370,19 +399,23 @@ def main():
             return 0 if complete else 1
 
     options.data_dir.mkdir(parents=True, exist_ok=True)
+    public_url = options.public_url.strip().rstrip('/')
     with ArchiveServer((options.bind, options.port), ArchiveHandler) as server:
         server.offline = options.offline
         server.asset_cache = options.asset_cache
+        server.public_url = public_url
+        server.public_host = urlsplit(public_url).netloc.lower() if public_url else ''
         server.pages = {page["route"]: page["path"] for page in MANIFEST["pages"]}
         cookie_name = 'focus_redesign_admin_session' if options.variant == 'redesign' else COOKIE
-        server.admin = AdminPreview(options.data_dir / '.focus-local.sqlite3', SITE, MANIFEST, cookie_name=cookie_name)
+        server.admin = AdminPreview(options.data_dir / '.focus-local.sqlite3', SITE, MANIFEST,
+                                    cookie_name=cookie_name, secure_cookies=public_url.startswith('https://'))
         if options.variant == 'redesign':
             server.redesign = Redesign(server.admin, SITE, server.pages)
-        url = f"http://127.0.0.1:{server.server_port}/"
-        print(f"Focus CFS {options.variant} is ready at {url}\nAdmin: {url}admin", flush=True)
+        url = public_url.rstrip('/') or f"http://127.0.0.1:{server.server_port}"
+        print(f"Focus CFS {options.variant} is ready at {url}/\nAdmin: {url}/admin", flush=True)
         print("Press Ctrl+C to stop.", flush=True)
         if not options.no_open:
-            webbrowser.open(url)
+            webbrowser.open(f"http://127.0.0.1:{server.server_port}/")
         try:
             server.serve_forever()
         except KeyboardInterrupt:

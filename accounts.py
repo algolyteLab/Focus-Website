@@ -70,9 +70,10 @@ class Session:
 class Accounts:
     columns = 'id, email, name, role, active, version, last_sign_in'
 
-    def __init__(self, connect, *, cookie_name=COOKIE):
+    def __init__(self, connect, *, cookie_name=COOKIE, secure_cookies=False):
         self.connect = connect
         self.cookie_name = cookie_name
+        self.secure_cookies = secure_cookies
         self.lock = Lock()
         self.hash_slots = BoundedSemaphore(2)
         self.sessions = {}
@@ -188,7 +189,8 @@ class Accounts:
         return None
 
     def cookie(self, token='', lifetime=0):
-        return f'{self.cookie_name}={token}; Path=/admin; HttpOnly; SameSite=Strict; Max-Age={lifetime}'
+        secure = '; Secure' if self.secure_cookies else ''
+        return f'{self.cookie_name}={token}; Path=/admin; HttpOnly; SameSite=Strict; Max-Age={lifetime}{secure}'
 
     def sign_out(self, token):
         with self.lock:
