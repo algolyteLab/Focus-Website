@@ -1,4 +1,4 @@
-const header = document.querySelector('.focus-header-row');
+﻿const header = document.querySelector('.focus-header-row');
 const menuButton = header.querySelector('.focus-toggle');
 const groups = [...header.querySelectorAll('.focus-group')];
 header.dataset.interactive = '';
@@ -267,13 +267,4 @@ for (const form of document.querySelectorAll('main form')) {
     form.hidden = false;
     continue;
   }
-  const notice = document.createElement('p');
-  notice.className = 'focus-form-notice';
-  notice.tabIndex = -1;
-  notice.textContent = 'Demo mode: this preview does not send enquiries. Please email info@focus.co.ke or call +254 020 217 1576.';
-  form.before(notice);
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    notice.focus();
-  });
 }

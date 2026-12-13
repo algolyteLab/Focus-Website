@@ -1,4 +1,4 @@
-"""Route inventory and starter content for the offline admin preview."""
+﻿"""Route inventory and starter content for the offline admin preview."""
 
 from html import unescape
 from pathlib import Path
@@ -55,7 +55,7 @@ NAV = (
 )
 
 HERO_TITLE = 'Cargo handling\nat the Port of Mombasa'
-HERO_DESCRIPTION = 'We handle containers, vehicles, refrigerated goods and project cargo at Kipevu, Mombasa. Our team supports storage and clearance for cargo moving through the port.'
+HERO_DESCRIPTION = 'We handle containers, vehicles, reefer and project cargo at Kipevu, Mombasa. Our team supports storage and clearance with 24/7 operations and customized free storage days.'
 
 EDITOR_FIELDS = {
     'content/services': ('Service', 'Summary'), 'content/facilities': ('Facility', 'Description'),
@@ -76,7 +76,7 @@ LEADS = {
     'leads/quotes': [
         ('DEMO-Q-001', 'Demo Shipping Co.', 'Container Handling', 'New', 'Normal', '12 Nov 2026'),
         ('DEMO-Q-002', 'Demo Motor Imports', 'Motor Vehicle Transfer', 'In review', 'Normal', '10 Nov 2026'),
-        ('DEMO-Q-003', 'Demo Cold Chain', 'Reefer Handling', 'Closed', 'High', '6 Nov 2026'),
+        ('DEMO-Q-003', 'Demo Cold Chain', 'Reefer Handling (Perishable Goods)', 'Closed', 'High', '6 Nov 2026'),
     ],
     'leads/contacts': [
         ('DEMO-C-001', 'Preview customer', 'Cargo clearance procedure', 'Unread', 'Unassigned', '12 Nov 2026'),

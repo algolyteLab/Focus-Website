@@ -1,4 +1,4 @@
-"""Render published CMS records on the public side of the local site."""
+﻿"""Render published CMS records on the public side of the local site."""
 
 from contextlib import closing
 from html import escape
@@ -80,6 +80,9 @@ def wrap(admin, path, category, heading, description, interior, image=None, priv
         '<footer class="cms-footer"><div class="cms-wrap"><div><strong>Focus CFS</strong>'
         '<p>Container Freight Station · Pipeline Road, Kipevu, Mombasa</p></div>'
         '<nav aria-label="Footer navigation"><a href="/contact">Contact</a><a href="/services">Services</a>'
+        '<a href="https://kwatos.kpa.co.ke/" target="_blank" rel="noopener noreferrer">KPA KWATOS</a><a href="https://icms.kra.go.ke/" target="_blank" rel="noopener noreferrer">KRA iCMS</a>'
+        '<a href="https://www.maersk.com/" target="_blank" rel="noopener noreferrer">Maersk</a><a href="https://www.msc.com/" target="_blank" rel="noopener noreferrer">MSC</a>'
+        '<a href="https://www.cma-cgm.com/" target="_blank" rel="noopener noreferrer">CMA CGM</a><a href="https://www.hapag-lloyd.com/" target="_blank" rel="noopener noreferrer">Hapag-Lloyd</a>'
         '<a href="/privacy">Privacy</a><a href="/admin">Staff sign-in</a></nav></div></footer></body></html>'
     )
 

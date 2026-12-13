@@ -1,4 +1,4 @@
-"""Present the Focus CFS archive and CMS content in the redesigned public site."""
+﻿"""Present the Focus CFS archive and CMS content in the redesigned public site."""
 
 from hashlib import sha256
 from html import escape
@@ -18,7 +18,7 @@ CONTACT = '<a href="tel:+254202171576">+254 020 217 1576</a><a href="mailto:info
 PAGE_INTROS = {
     '/about': (
         'Cargo handling at the Port of Mombasa',
-        'Since 2008, we have handled containers, vehicles, refrigerated goods and project cargo at Kipevu, near the Port of Mombasa.',
+        'Since 2008, we have handled containers, vehicles, reefer and project cargo at Kipevu, near the Port of Mombasa. We offer customized free storage days and 24/7 operations.',
     ),
     '/facilities': (
         'Our facilities at Kipevu',
@@ -60,7 +60,7 @@ SERVICE_COPY = {
         'The terminal can hold up to 3,000 vehicles. Its own ramp and gates help keep arrivals, loading and collection organised.',
     ),
     'reefer-handling': (
-        'We handle refrigerated containers and coordinate clearance to help protect temperature-sensitive goods.',
+        'We handle reefer containers and store perishable goods, with 36 plugging points and coordinated clearance to protect temperature-sensitive cargo.',
         'Our team plans documentation and clearance ahead of arrival to help reduce delays while cargo is at the station.',
     ),
     'project-cargo': (
@@ -81,14 +81,17 @@ SERVICE_COPY = {
     ),
     'export-cargo': (
         'We receive export cargo, prepare documents and consolidate shipments before transfer to the port.',
-        'KRA and KEBS can check cargo on site before it leaves for the Port of Mombasa.',
+        'KRA, Kenya Police and KEBS can check cargo on site before it leaves for the Port of Mombasa.',
     ),
 }
 
 
 def link(path, label, style='', current=''):
     active = ' aria-current="page"' if path == current else ''
-    return f'<a class="{style}" href="{escape(path, quote=True)}"{active}>{escape(label)}</a>'
+    external = ''
+    if path.startswith(('http://', 'https://')):
+        external = ' target="_blank" rel="noopener noreferrer"'
+    return f'<a class="{style}" href="{escape(path, quote=True)}"{active}{external}>{escape(label)}</a>'
 
 
 def image(source, alt='', eager=False):
@@ -133,7 +136,7 @@ def plain_language_copy(content, path):
             content = content.replace('What happens if my Delivery Order expires before I process my gate pass?',
                                       'What should I do if my Delivery Order expires before I get a gate pass?')
         content = content.replace('Every stage happens inside the same perimeter, with the agencies that release your cargo already on site.',
-                                  'Each step happens at Kipevu, with KRA and KEBS on site.')
+                                  'Each step happens at Kipevu, with KRA, Kenya Police and KEBS on site. Customized free storage days and 24/7 operations keep cargo moving.')
         content = content.replace('Get a quote for this', 'Request a quote')
         return content
 
@@ -266,6 +269,14 @@ def footer():
                      ('/facilities', 'Facilities'), ('/contact', 'Contact')]),
         ('Resources', [('/tracking', 'Shipment enquiry'), ('/quote', 'Request a quote'),
                        ('/faqs', 'FAQs')]),
+        ('Useful links', [
+            ('https://kwatos.kpa.co.ke/', 'KPA KWATOS'),
+            ('https://icms.kra.go.ke/', 'KRA iCMS'),
+            ('https://www.maersk.com/', 'Maersk'),
+            ('https://www.msc.com/', 'MSC'),
+            ('https://www.cma-cgm.com/', 'CMA CGM'),
+            ('https://www.hapag-lloyd.com/', 'Hapag-Lloyd'),
+        ]),
     )
     lists = ''.join(f'<div><h2>{title}</h2><ul>' + ''.join(
         f'<li>{link(path, label)}</li>' for path, label in entries) + '</ul></div>' for title, entries in columns)
@@ -384,7 +395,7 @@ def focus_capabilities():
     advantages = (
         (
             'Clearance support on site',
-            'KRA and KEBS are on site to support cargo checks and clearance.',
+            'KRA, Kenya Police and KEBS are on site to support cargo checks and clearance.',
             '<path d="M5 12.5 9.2 17 19 7"/>',
         ),
         (
@@ -394,7 +405,7 @@ def focus_capabilities():
         ),
         (
             'Handling for specialist cargo',
-            'We handle refrigerated, project and oversized cargo to suit each load.',
+            'We handle reefer and perishable goods, project and oversized cargo, with customized free storage days.',
             '<path d="M12 3v18M5 7l14 10M5 17 19 7M7 4l10 16M17 4 7 20"/>',
         ),
     )
@@ -424,6 +435,7 @@ def focus_capabilities():
         '<div class="focus-agencies-logos">'
         f'{image("/_archive/organizations/kra.jpg", "Kenya Revenue Authority")}'
         f'{image("/_archive/organizations/kebs.png", "Kenya Bureau of Standards")}'
+        f'{image("/_archive/organizations/kenya-police.png", "Kenya Police")}'
         '</div></div></div>'
         '<figure class="focus-capabilities-photo">'
         f'{image("/_archive/container-stacks-original.jpg", "Stacked containers and cargo equipment at Focus CFS")}'
@@ -452,7 +464,7 @@ def why_focus():
         '</div><div class="focus-award-copy"><h2 id="focus-award-title">Recognised as Mombasa’s best container freight station</h2>'
         '<p>The Kenya National Chamber of Commerce and Industry named Focus CFS '
         '<strong>Best Container Freight Station</strong> at the Mombasa Business Awards.</p>'
-        '<p>Since 2008, we have helped businesses move containers, vehicles, refrigerated goods and '
+        '<p>Since 2008, we have helped businesses move containers, vehicles, reefer and perishable goods and '
         'oversized cargo through Mombasa and across East Africa.</p>'
         '<div class="focus-actions">'
         f'{link("/about", "Read our story", "focus-button")}'
@@ -527,7 +539,7 @@ def testimonials():
         '<section class="focus-testimonials" id="testimonials" data-scroll-section '
         'aria-labelledby="focus-testimonials-title"><div class="focus-wrap">'
         '<div class="focus-testimonials-heading">'
-        '<h2 id="focus-testimonials-title">What Our Clients Say</h2>'
+        '<h2 id="focus-testimonials-title">Client Testimonials</h2>'
         '<p>Our customers count on clear updates, careful handling and a team that follows through.</p></div>'
         f'<div class="focus-testimonial-grid">{cards}</div></div></section>'
     )
@@ -548,7 +560,7 @@ def service_grid(services):
     summaries = {
         '/services/container-handling': 'We receive, store and release full container loads after checking the documents. Our yard is close to the Port of Mombasa.',
         '/services/motor-vehicle-transfer': 'We transfer vehicles from the port to our dedicated terminal for secure storage and collection.',
-        '/services/reefer-handling': 'We handle refrigerated containers and coordinate clearance to help protect temperature-sensitive goods.',
+        '/services/reefer-handling': 'We handle reefer containers and store perishable goods, with 36 plugging points and coordinated clearance.',
         '/services/project-cargo': 'We plan and handle heavy or complex cargo, including transport, permits and customs clearance.',
         '/services/out-of-gauge-cargo': 'We plan handling and transport for cargo that is too large for a standard container.',
         '/services/warehousing': 'We provide covered storage, stock tracking and separate areas for hazardous goods.',
@@ -685,7 +697,7 @@ class Redesign:
         elif path == '/services':
             main = (
                 page_hero('Our services', 'Cargo handling at Kipevu',
-                          'Container, vehicle, refrigerated and project cargo services at Kipevu.',
+                          'Container, vehicle, reefer and project cargo services at Kipevu, with 24/7 operations and customized free storage days.',
                           SERVICE_PHOTO) +
                 service_section(services) + contact_panel()
             )
@@ -714,7 +726,9 @@ class Redesign:
             '<link rel="icon" href="/icon.png">'
             f'<link rel="stylesheet" href="{CSS_ROOT}/0oorjurf6ixqp.css">{captured_styles}'
             f'<link rel="stylesheet" href="{self.stylesheet_url}">'
-            f'<script src="{self.script_url}" defer></script></head><body class="focus-site">'
+            '<link rel="stylesheet" href="/_archive/responsive-fixes.css">'
+            f'<script src="{self.script_url}" defer></script>'
+            '<script src="/_archive/mobile-nav.js" defer></script></head><body class="focus-site">'
             f'<a class="focus-skip" href="#main">Skip to content</a>{header(path, navigation, services)}'
             f'<main id="main">{main}</main>'
             f'{section_navigation() if path in {"/", "/services"} else ""}{footer()}</body></html>'

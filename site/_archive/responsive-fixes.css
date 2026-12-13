@@ -1,0 +1,81 @@
+﻿/* Mobile menu: modern right drawer (overrides older inline-menu experiment) */
+.focus-mobile-burger{
+  display:none;
+  width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.1);color:#fff;align-items:center;justify-content:center;
+  cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+  margin-left:auto; flex:0 0 auto;
+}
+.focus-mobile-burger:hover{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.45)}
+.focus-mobile-burger span,.focus-mobile-burger span::before,.focus-mobile-burger span::after{
+  display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:.2s ease;content:"";
+}
+.focus-mobile-burger span::before,.focus-mobile-burger span::after{position:absolute;left:0;}
+.focus-mobile-burger span::before{top:-6px}
+.focus-mobile-burger span::after{top:6px}
+.focus-mobile-burger[aria-expanded="true"] span{background:transparent}
+.focus-mobile-burger[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.focus-mobile-burger[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+
+.focus-mobile-overlay{
+  position:fixed;inset:0;background:rgba(7,24,39,.46);opacity:0;pointer-events:none;
+  transition:opacity .25s ease;z-index:120;
+}
+.focus-mobile-overlay.open{opacity:1;pointer-events:auto}
+.focus-mobile-drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(86vw,360px);background:#0b1f31;color:#f4f7f9;
+  transform:translateX(100%);transition:transform .28s ease;z-index:130;
+  box-shadow:-16px 0 40px rgba(0,0,0,.28);display:flex;flex-direction:column;
+  border-left:1px solid rgba(255,255,255,.08);
+}
+.focus-mobile-drawer.open{transform:translateX(0)}
+.focus-mobile-drawer-head{
+  display:flex;align-items:center;justify-content:space-between;padding:18px 20px;
+  border-bottom:1px solid rgba(255,255,255,.1);min-height:72px;
+}
+.focus-mobile-drawer-title{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9fb2c2}
+.focus-mobile-close{
+  width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.2);
+  background:transparent;color:#fff;font-size:1.3rem;line-height:1;cursor:pointer;
+}
+.focus-mobile-close:hover{background:rgba(255,255,255,.1)}
+.focus-mobile-nav{padding:14px 16px 24px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.focus-mobile-nav a,.focus-mobile-nav summary{
+  display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:10px 12px;
+  color:#eef4f8;text-decoration:none;font-size:.96rem;font-weight:500;border-radius:10px;
+}
+.focus-mobile-nav a:hover,.focus-mobile-nav summary:hover,.focus-mobile-nav a[aria-current="page"]{background:rgba(255,255,255,.08);color:#ffb25a}
+.focus-mobile-nav details{border-radius:10px}
+.focus-mobile-nav summary{list-style:none;cursor:pointer}
+.focus-mobile-nav summary::-webkit-details-marker{display:none}
+.focus-mobile-nav summary::after{content:"+";font-size:1rem;color:#9fb2c2;transition:transform .2s ease; margin-left:12px;}
+.focus-mobile-nav details[open] summary::after{content:"−";color:#ffb25a}
+.focus-mobile-sub{display:flex;flex-direction:column;gap:2px;padding:4px 0 8px 16px;margin:2px 0 2px 12px;border-left:1px solid rgba(255,255,255,.14)}
+.focus-mobile-sub a{min-height:40px;padding:8px 12px;font-size:.9rem;color:#c9d8e3;border-radius:8px}
+.focus-mobile-sub a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.focus-mobile-cta{margin-top:14px;padding:12px 16px !important;justify-content:center !important;background:#ffad42 !important;color:#10263a !important;font-weight:700 !important;border-radius:999px !important;}
+.focus-mobile-cta:hover{background:#ffc06f !important;color:#10263a !important}
+
+@media (max-width: 1024px){
+  /* redesign header */
+  .focus-header-row{display:flex !important; align-items:center !important; justify-content:space-between !important; gap:12px !important; flex-wrap:nowrap !important; min-height:72px !important;}
+  .focus-header .focus-nav{display:none !important;}
+  .focus-header .focus-toggle{display:none !important;}
+  .focus-mobile-burger{display:inline-flex !important;}
+  .focus-header .focus-brand img{width:clamp(8.5rem,34vw,10.5rem) !important; height:auto !important;}
+}
+@media (min-width: 1025px){
+  .focus-mobile-overlay,.focus-mobile-drawer{display:none !important;}
+  .focus-mobile-burger{display:none !important;}
+}
+
+/* Static Next.js pages: hide built-in mobile sheet behavior/trigger visuals issues, use our burger */
+@media (max-width: 1279px){
+  [data-slot="navigation-menu"]{display:none !important;}
+  [data-slot="sheet-trigger"]{display:inline-flex !important;}
+  [data-slot="sheet-overlay"],[data-slot="sheet-content"]{display:none !important;}
+}
+@media (max-width: 640px){
+  .focus-mobile-drawer{width:min(88vw,340px)}
+}
