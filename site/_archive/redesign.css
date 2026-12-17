@@ -698,13 +698,20 @@
   margin-bottom: clamp(1.45rem, 3.2vw, 2.75rem);
 }
 .focus-services-home .focus-section-heading { flex-direction: column; align-items: center; text-align: center; }
+.focus-services-viewport { width: 100%; min-width: 0; overflow: hidden; }
 .focus-services-home .focus-service-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(.8rem, 1.6vw, 1.25rem);
+  --focus-carousel-gap: 1.25rem;
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  gap: var(--focus-carousel-gap);
   align-items: stretch;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
 }
 .focus-services-home .focus-service,
 .focus-services-home .focus-service:nth-child(even) {
+  flex: 0 0 calc(25% - 15px);
+  min-width: 0;
   grid-template-columns: 1fr;
   grid-template-rows: auto 1fr;
   align-content: start;
@@ -750,9 +757,56 @@
   margin-top: auto;
   padding-top: 1rem;
 }
-.focus-services-more { margin: 2rem 0 0; text-align: center; }
-.focus-services-more a { color: var(--focus-rust); font-weight: 750; text-decoration: none; }
-.focus-services-more a:hover { color: var(--focus-navy); }
+.focus-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+.focus-services-carousel { position: relative; width: 100%; min-width: 0; }
+.focus-carousel-arrows {
+  position: absolute;
+  z-index: 2;
+  inset: 0 -4.1875rem 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.focus-carousel-arrow {
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border: 1px solid #006f9e;
+  border-radius: 50%;
+  background: #006f9e;
+  color: #fff;
+  font-size: 1.4rem;
+  box-shadow: 0 .2rem .75rem #10263a25;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+}
+.focus-carousel-arrow:disabled { opacity: .82; cursor: default; }
+.focus-carousel-arrow:hover {
+  border-color: #006f9e;
+  background: #fff;
+  color: #006f9e;
+}
+.focus-carousel-arrow:focus-visible,
+.focus-carousel-dots button:focus-visible { outline: 3px solid var(--focus-orange); outline-offset: 3px; }
+.focus-carousel-dots { display: flex; align-items: center; gap: .55rem; }
+.focus-carousel-dots button {
+  width: .65rem;
+  height: .65rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #bcc5ca;
+  cursor: pointer;
+}
+.focus-carousel-dots button[aria-current="true"] { background: var(--focus-cta-gold); transform: scale(1.2); }
 
 .focus-section-heading h2,
 .focus-contact-panel h2 { font-size: clamp(2rem, 4vw, 3.75rem); }
@@ -1025,7 +1079,17 @@
   .focus-nav { display: none !important; }
   .focus-toggle { display: none !important; }
   .focus-service-grid { grid-template-columns: 1fr; }
-  .focus-services-home .focus-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .focus-services-home .focus-service-grid {
+    --focus-carousel-gap: 1rem;
+    width: 100%;
+  }
+  .focus-services-home .focus-services-viewport {
+    width: auto;
+    margin-inline: 4.1875rem;
+  }
+  .focus-services-home .focus-service,
+  .focus-services-home .focus-service:nth-child(even) { flex-basis: calc(50% - 8px); }
+  .focus-services-home .focus-service { flex-basis: calc(50% - 8px); }
   .focus-service { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .focus-service:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .focus-hero-inner { align-items: start; }
@@ -1063,7 +1127,11 @@
     padding-inline: .65rem;
   }
   .focus-hero-proof strong { font-size: .88rem; }
-  .focus-services-home .focus-service-grid { grid-template-columns: 1fr; }
+  .focus-services-home .focus-service,
+  .focus-services-home .focus-service:nth-child(even) { flex-basis: 100%; }
+  .focus-carousel-arrows { inset-inline: 0; }
+  .focus-carousel-arrow { width: 2.75rem; height: 2.75rem; }
+  .focus-services-home .focus-services-viewport { margin-inline: 3.6875rem; }
   .focus-services-home .focus-service-copy,
   .focus-services-home .focus-service:nth-child(even) .focus-service-copy {
     min-height: 13rem;
@@ -1122,6 +1190,7 @@
   .focus-dropdown,
   .focus-dropdown a,
   .focus-dropdown a::after { transition: none; }
+  .focus-services-home .focus-service-grid { transition: none; }
 }
 
 @keyframes focus-hero-settle {

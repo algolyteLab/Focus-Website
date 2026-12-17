@@ -17,16 +17,16 @@ CONTACT = '<a href="tel:+254202171576">+254 020 217 1576</a><a href="mailto:info
 
 PAGE_INTROS = {
     '/about': (
-        'Cargo handling at the Port of Mombasa',
-        'Since 2008, we have handled containers, vehicles, reefer and project cargo at Kipevu, near the Port of Mombasa. We offer customized free storage days and 24/7 operations.',
+        'A cargo handling partner at the Port of Mombasa',
+        'Since 2008, Focus CFS has received, handled and released containers, vehicles, reefer and project cargo at Kipevu.',
     ),
     '/facilities': (
         'Our facilities at Kipevu',
         'Our container yard, vehicle terminal and warehouse are on one secure site, with separate areas for different types of cargo.',
     ),
     '/quote': (
-        'Request a quote for your cargo',
-        'Tell us what you are shipping, how much you have and where it needs to go. We will reply with the next steps.',
+        'Plan your next cargo move with Focus CFS',
+        'Share your cargo type, quantity, timing and destination. Our team will confirm suitable handling and storage options at Kipevu.',
     ),
     '/contact': (
         'Contact Focus CFS',
@@ -52,36 +52,36 @@ PAGE_INTROS = {
 
 SERVICE_COPY = {
     'container-handling': (
-        'We receive full container loads from the Port of Mombasa, store them securely and release them after checking the documents.',
-        'The container yard is separate from the vehicle terminal. This keeps storage, equipment and truck movements organised. We also handle transit containers moving inland.',
+        'We receive full container loads from the Port of Mombasa, provide secure yard storage and coordinate release once the required documents are in order.',
+        'Separate container and vehicle terminals help keep cargo, equipment and truck movements organised. We also handle transit containers moving inland.',
     ),
     'motor-vehicle-transfer': (
-        'We transfer vehicles from the port to our dedicated terminal for secure storage and collection.',
-        'The terminal can hold up to 3,000 vehicles. Its own ramp and gates help keep arrivals, loading and collection organised.',
+        'We transfer vehicles from the port to a dedicated terminal for secure storage and planned collection.',
+        'The terminal can hold up to 3,000 vehicles, with its own ramp and gates to help organise arrivals, loading and collection.',
     ),
     'reefer-handling': (
-        'We handle reefer containers and store perishable goods, with 36 plugging points and coordinated clearance to protect temperature-sensitive cargo.',
-        'Our team plans documentation and clearance ahead of arrival to help reduce delays while cargo is at the station.',
+        'We handle reefer containers and perishable goods using 36 plugging points, with on-site clearance coordination.',
+        'Share shipment details and timing with our team so documentation and clearance steps can be coordinated ahead of arrival.',
     ),
     'project-cargo': (
-        'We plan and handle heavy or complex cargo, including transport, permits, insurance and customs clearance.',
+        'We coordinate heavy or complex cargo moves, including transport, permits, insurance and customs clearance.',
         'Our team stages large equipment in the yard and coordinates the next steps for each shipment.',
     ),
     'out-of-gauge-cargo': (
-        'We handle cargo too large for a standard container and plan each move around its size and transport needs.',
+        'We plan handling for loads outside standard container dimensions, based on cargo measurements and transport requirements.',
         'We coordinate transfer, permits and handling space for loads that cannot be stacked or moved as standard cargo.',
     ),
     'warehousing': (
-        'We offer covered storage, stock tracking and separate storage for hazardous goods.',
+        'Covered storage, stock tracking and separate areas for hazardous goods help keep cargo managed before delivery.',
         'Our warehouse system records stock while it is stored. Hazardous goods are kept apart according to compatibility requirements.',
     ),
     'loose-cargo': (
-        'We unload consolidated containers and track each shipment until it is ready for collection.',
-        'Our team works with clearing agents on the documents for each shipment in a shared container.',
+        'We unload consolidated containers and track individual consignments through to collection readiness.',
+        'We coordinate the documents for each shipment in a shared container to support a clear handover and collection.',
     ),
     'export-cargo': (
-        'We receive export cargo, prepare documents and consolidate shipments before transfer to the port.',
-        'KRA, Kenya Police and KEBS can check cargo on site before it leaves for the Port of Mombasa.',
+        'We receive export cargo, prepare documents and consolidate shipments before transfer to the Port of Mombasa.',
+        'KRA, Kenya Police and KEBS are on site to examine cargo before it leaves for the port.',
     ),
 }
 
@@ -207,15 +207,33 @@ def header(path, navigation, services):
     )
 
 
-def add_about_sustainability_tab(content):
+def add_about_sustainability(content, sustainability_source):
+    sustainability_main = main_markup(sustainability_source)
+    sections = []
+    for section_id in ('policy', 'practice', 'quality'):
+        match = re.search(
+            rf'<section\b(?=[^>]*\bid="{section_id}")[^>]*>.*?</section>',
+            sustainability_main,
+            re.S,
+        )
+        if match:
+            sections.append(match.group(0))
+    if not sections:
+        return content
+
     tab = (
-        '<li class="shrink-0"><a href="/sustainability" class="relative flex h-11 items-center '
+        '<li class="shrink-0"><a href="#sustainability" class="relative flex h-11 items-center '
         'rounded-full px-3.5 text-[0.8125rem] font-medium whitespace-nowrap transition-colors sm:h-9 '
         'text-steel-600 hover:text-navy-900">Sustainability</a></li>'
     )
     pattern = r'(<nav\b[^>]*aria-label="On this page"[^>]*>.*?<ul\b[^>]*>.*?)(</ul>\s*</div>\s*</nav>)'
-    return re.sub(pattern, lambda match: match.group(1) + tab + match.group(2), content,
-                  count=1, flags=re.S)
+    content = re.sub(pattern, lambda match: match.group(1) + tab + match.group(2), content,
+                     count=1, flags=re.S)
+    sustainability = (
+        '<div id="sustainability" class="scroll-mt-36" aria-label="Sustainability, health and safety">'
+        + ''.join(sections) + '</div>'
+    )
+    return content + sustainability
 
 
 def embed_about_proof(content):
@@ -309,7 +327,7 @@ def page_hero(label, title, body, picture='', alt='', home=False, proof_items=No
     headline = '<br>'.join(escape(line) for line in title.splitlines())
     actions = (
         '<div class="focus-actions">'
-        '<a class="focus-button" href="#services">Explore services</a>'
+        '<a class="focus-button" href="/quote">Plan a cargo move</a>'
         '</div>'
     ) if home else ''
     proof = homepage_proof(proof_items) if home else ''
@@ -395,17 +413,17 @@ def focus_capabilities():
     advantages = (
         (
             'Clearance support on site',
-            'KRA, Kenya Police and KEBS are on site to support cargo checks and clearance.',
+            'Coordinate cargo checks with KRA, Kenya Police and KEBS, all represented at the station.',
             '<path d="M5 12.5 9.2 17 19 7"/>',
         ),
         (
             'Separate cargo terminals',
-            'Dedicated areas keep container and vehicle handling organised.',
+            'Container and vehicle terminals keep different cargo flows organised.',
             '<path d="M3 20h18M5 20V8l7-4 7 4v12M9 20v-6h6v6M8 9h.01M16 9h.01"/>',
         ),
         (
             'Handling for specialist cargo',
-            'We handle reefer and perishable goods, project and oversized cargo, with customized free storage days.',
+            'Plan specialist moves for reefer, perishable, project and oversized cargo with our team.',
             '<path d="M12 3v18M5 7l14 10M5 17 19 7M7 4l10 16M17 4 7 20"/>',
         ),
     )
@@ -447,8 +465,8 @@ def focus_capabilities():
         '<circle cx="12" cy="10" r="2.5"/></svg><span>Mombasa, Kenya</span></figcaption>'
         '</figure><div class="focus-capabilities-content">'
         '<p class="focus-kicker">The Focus CFS advantage</p>'
-        '<h2 id="focus-capabilities-title">More than a place to store cargo.</h2>'
-        '<p class="focus-capabilities-lead">Our Kipevu site brings cargo storage, handling and clearance services together near the Port of Mombasa.</p>'
+        '<h2 id="focus-capabilities-title">A CFS partner for the work behind every shipment.</h2>'
+        '<p class="focus-capabilities-lead">At Kipevu, cargo handling, storage and on-site clearance support come together close to the Port of Mombasa.</p>'
         f'<ul class="focus-capabilities-list">{features}</ul>'
         f'<a class="focus-capabilities-link" href="/facilities">Explore our facilities <span aria-hidden="true">→</span></a>'
         '</div></section>'
@@ -464,8 +482,7 @@ def why_focus():
         '</div><div class="focus-award-copy"><h2 id="focus-award-title">Recognised as Mombasa’s best container freight station</h2>'
         '<p>The Kenya National Chamber of Commerce and Industry named Focus CFS '
         '<strong>Best Container Freight Station</strong> at the Mombasa Business Awards.</p>'
-        '<p>Since 2008, we have helped businesses move containers, vehicles, reefer and perishable goods and '
-        'oversized cargo through Mombasa and across East Africa.</p>'
+        '<p>Since 2008, we have helped move containers, vehicles, reefer and perishable goods, and oversized cargo through Mombasa.</p>'
         '<div class="focus-actions">'
         f'{link("/about", "Read our story", "focus-button")}'
         '</div></div></div></section>'
@@ -540,12 +557,12 @@ def testimonials():
         'aria-labelledby="focus-testimonials-title"><div class="focus-wrap">'
         '<div class="focus-testimonials-heading">'
         '<h2 id="focus-testimonials-title">Client Testimonials</h2>'
-        '<p>Our customers count on clear updates, careful handling and a team that follows through.</p></div>'
+        '<p>Whether you arrange the vessel call, coordinate clearance or manage the freight, our team is ready to coordinate the CFS side of the move.</p></div>'
         f'<div class="focus-testimonial-grid">{cards}</div></div></section>'
     )
 
 
-def service_grid(services):
+def service_grid(services, unwrapped=False):
     cards = []
     photographs = {
         '/services/container-handling': '/_archive/media/container-yard.jpg',
@@ -558,14 +575,14 @@ def service_grid(services):
         '/services/export-cargo': '/_archive/media/export-cargo.jpg',
     }
     summaries = {
-        '/services/container-handling': 'We receive, store and release full container loads after checking the documents. Our yard is close to the Port of Mombasa.',
-        '/services/motor-vehicle-transfer': 'We transfer vehicles from the port to our dedicated terminal for secure storage and collection.',
-        '/services/reefer-handling': 'We handle reefer containers and store perishable goods, with 36 plugging points and coordinated clearance.',
-        '/services/project-cargo': 'We plan and handle heavy or complex cargo, including transport, permits and customs clearance.',
-        '/services/out-of-gauge-cargo': 'We plan handling and transport for cargo that is too large for a standard container.',
-        '/services/warehousing': 'We provide covered storage, stock tracking and separate areas for hazardous goods.',
-        '/services/loose-cargo': 'We unload shared containers, track each shipment and prepare it for collection.',
-        '/services/export-cargo': 'We receive export cargo, prepare documents and consolidate shipments before transfer to the port.',
+        '/services/container-handling': 'Container receipt, secure yard storage and coordinated release at Kipevu, close to the Port of Mombasa.',
+        '/services/motor-vehicle-transfer': 'Port transfer to a dedicated terminal for secure vehicle storage and organised collection.',
+        '/services/reefer-handling': 'Reefer handling with 36 plugging points and on-site clearance coordination for temperature-sensitive cargo.',
+        '/services/project-cargo': 'Coordinated handling for heavy cargo, including transport, permits and clearance.',
+        '/services/out-of-gauge-cargo': 'Planned handling and transport for cargo outside standard container dimensions.',
+        '/services/warehousing': 'Covered storage, stock tracking and designated areas for hazardous goods.',
+        '/services/loose-cargo': 'Individual shipment tracking and coordinated documentation for shared containers.',
+        '/services/export-cargo': 'Export cargo receipt, document preparation and consolidation before transfer to the port.',
     }
     for service in services:
         path = escape(service['destination'], quote=True)
@@ -578,21 +595,41 @@ def service_grid(services):
             f'<h3>{escape(service["title"])}</h3>'
             f'<p>{escape(summary)}</p><span class="focus-service-link" aria-hidden="true">Explore service <b>→</b></span></div></a>'
         )
-    return '<div class="focus-service-grid">' + ''.join(cards) + '</div>' if cards else '<p>No services are currently published.</p>'
+    if not cards:
+        return '<p>No services are currently published.</p>'
+    return ''.join(cards) if unwrapped else '<div class="focus-service-grid">' + ''.join(cards) + '</div>'
 
 
 def service_section(services, home=False):
-    visible_services = services[:6] if home else services
-    more_services = (
-        '<p class="focus-services-more"><a href="/services">View all services <span aria-hidden="true">→</span></a></p>'
-        if home and len(services) > len(visible_services) else ''
-    )
+    cards = service_grid(services, unwrapped=home)
+    carousel = ''
+    if home and services:
+        dot_buttons = []
+        for index, service in enumerate(services):
+            current = ' aria-current="true"' if index == 0 else ''
+            dot_buttons.append(
+                f'<button type="button" data-carousel-dot="{index}" '
+                f'aria-label="Show {escape(service["title"], quote=True)}"{current}></button>'
+            )
+        dots = ''.join(dot_buttons)
+        carousel = (
+            '<div class="focus-services-carousel" data-services-carousel role="region" aria-label="Focus CFS services" aria-roledescription="carousel">'
+            f'<div class="focus-services-viewport" data-services-viewport><div class="focus-service-grid" data-services-track tabindex="0">{cards}</div></div>'
+            '<div class="focus-carousel-arrows">'
+            '<button class="focus-carousel-arrow" type="button" data-carousel-prev aria-label="Previous services" disabled>←</button>'
+            '<button class="focus-carousel-arrow" type="button" data-carousel-next aria-label="Next services">→</button>'
+            '</div><div class="focus-carousel-controls">'
+            f'<div class="focus-carousel-dots" role="group" aria-label="Choose a service">{dots}</div>'
+            '</div></div>'
+        )
+    else:
+        carousel = cards
     return (
         f'<section class="focus-services{" focus-services-home" if home else ""}" '
         'id="services" data-scroll-section>'
         '<div class="focus-wrap"><div class="focus-section-heading">'
         '<div><p class="focus-kicker">At Kipevu, Mombasa</p><h2>Cargo handling and storage</h2></div>'
-        f'</div>{service_grid(visible_services)}{more_services}</div></section>'
+        f'</div>{carousel}</div></section>'
     )
 
 
@@ -611,7 +648,7 @@ def homepage_contact(services):
         '<div class="focus-wrap focus-contact-layout"><div class="focus-contact-column">'
         '<div class="focus-enquiry-panel"><p class="focus-kicker">Focus CFS · Kipevu</p>'
         '<h2 id="focus-contact-title">Let’s discuss your cargo</h2>'
-        '<p class="focus-enquiry-intro">Share a few details about your cargo and enquiry.</p>'
+        '<p class="focus-enquiry-intro">For a quote or operational enquiry, share your cargo type, reference, timing and what your team needs from the station.</p>'
         '<form class="focus-enquiry-form" method="post" action="/contact">'
         '<label>Name<input name="name" autocomplete="name" required maxlength="120"></label>'
         '<label>Phone <span>(optional)</span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>'
@@ -676,14 +713,20 @@ class Redesign:
             statistics = self.published('content/statistics')
             hero_title = hero.get('title') or HERO_TITLE
             hero_body = hero.get('body') or HERO_DESCRIPTION
-            if hero_title == 'Cargo handling\nat the Port of Mombasa':
+            if hero_title in {
+                'Cargo handling\nat the Port of Mombasa',
+                'Your cargo operations\nstart at Kipevu',
+            }:
                 hero_title = HERO_TITLE
-            if hero_body == 'Reliable container, vehicle, reefer and project cargo handling, storage and customs clearance at Kipevu, Mombasa.':
+            if hero_body in {
+                'We handle containers, vehicles, reefer and project cargo at Kipevu, Mombasa. Our team supports storage and clearance with 24/7 operations and customized free storage days.',
+                'Reliable container, vehicle, reefer and project cargo handling, storage and customs clearance at Kipevu, Mombasa.',
+            }:
                 hero_body = HERO_DESCRIPTION
             hero_photo = hero.get('original_image') or '/_archive/media/focus-yard-project-cargo.jpg'
             hero_alt = hero.get('alt') or 'Project cargo and equipment staged in the Focus CFS yard at Kipevu, Mombasa'
             main = (
-                page_hero('Container freight station · Mombasa',
+                page_hero('For freight forwarders · Shipping agents · Clearing agents',
                           hero_title,
                           hero_body,
                           hero_photo,
@@ -708,7 +751,7 @@ class Redesign:
             content = plain_language_copy(content, path)
             if path == '/about':
                 content = embed_about_proof(content)
-                content = add_about_sustainability_tab(content)
+                content = add_about_sustainability(content, self.pages.get('/sustainability', ''))
             elif path.startswith('/services/'):
                 content = service_get_started_section(content, path)
             main = f'<div class="focus-captured">{content}</div>'

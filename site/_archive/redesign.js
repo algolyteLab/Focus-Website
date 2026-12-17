@@ -70,6 +70,49 @@ if (logos) {
   updateLogoMotion();
 }
 
+for (const carousel of document.querySelectorAll('[data-services-carousel]')) {
+  const track = carousel.querySelector('[data-services-track]');
+  const cards = [...track.children];
+  const previous = carousel.querySelector('[data-carousel-prev]');
+  const next = carousel.querySelector('[data-carousel-next]');
+  const dots = [...carousel.querySelectorAll('[data-carousel-dot]')];
+  let activeIndex = 0;
+
+  const render = () => {
+    const style = window.getComputedStyle(track);
+    const gap = parseFloat(style.columnGap) || 0;
+    const cardWidth = cards[0]?.getBoundingClientRect().width || 0;
+    const step = cardWidth + gap;
+    const visibleCount = window.matchMedia('(max-width: 42rem)').matches ? 1
+      : window.matchMedia('(max-width: 65rem)').matches ? 2 : 4;
+    const lastStart = Math.max(0, cards.length - visibleCount);
+    activeIndex = Math.min(activeIndex, lastStart);
+    track.style.transform = `translateX(${-activeIndex * step}px)`;
+    previous.disabled = activeIndex === 0;
+    next.disabled = activeIndex >= lastStart;
+    dots.forEach((dot, index) => {
+      dot.hidden = index > lastStart;
+      if (index === activeIndex) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+  };
+
+  previous.addEventListener('click', () => {
+    activeIndex = Math.max(0, activeIndex - 1);
+    render();
+  });
+  next.addEventListener('click', () => {
+    activeIndex += 1;
+    render();
+  });
+  dots.forEach((dot, index) => dot.addEventListener('click', () => {
+    activeIndex = index;
+    render();
+  }));
+  window.addEventListener('resize', render);
+  render();
+}
+
 const sectionNavigation = document.querySelector('.focus-section-nav');
 if (sectionNavigation) {
   const sections = [...document.querySelectorAll('[data-scroll-section]')];

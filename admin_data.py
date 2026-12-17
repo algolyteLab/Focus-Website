@@ -54,8 +54,8 @@ NAV = (
     ('/contact', 'Contact'),
 )
 
-HERO_TITLE = 'Cargo handling\nat the Port of Mombasa'
-HERO_DESCRIPTION = 'We handle containers, vehicles, reefer and project cargo at Kipevu, Mombasa. Our team supports storage and clearance with 24/7 operations and customized free storage days.'
+HERO_TITLE = 'Your cargo operations\nstart at Focus'
+HERO_DESCRIPTION = 'At Kipevu, Focus CFS coordinates cargo handling, storage and on-site clearance support near the Port of Mombasa.'
 
 EDITOR_FIELDS = {
     'content/services': ('Service', 'Summary'), 'content/facilities': ('Facility', 'Description'),
