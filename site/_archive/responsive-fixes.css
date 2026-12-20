@@ -720,3 +720,8 @@ html[data-theme="dark"] body.focus-site .focus-services-home .focus-service:is(:
   color: #ffffff !important;
 }
 
+html[data-theme="dark"] body.focus-site :is(.focus-agencies-logos, .focus-organizations) img[src$="/kra.png"] {
+  filter: invert(1) hue-rotate(180deg) saturate(1.15) !important;
+  opacity: .96 !important;
+}
+

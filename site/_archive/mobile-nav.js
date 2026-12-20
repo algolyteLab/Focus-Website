@@ -13,7 +13,6 @@
   ]},
   {label:'Facilities', href:'/facilities'},
   {label:'FAQs', href:'/faqs'},
-  {label:'News', href:'/news'},
   {label:'Contact', href:'/contact'},
 ];
 

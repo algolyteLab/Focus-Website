@@ -518,7 +518,7 @@ def organizations():
     )
     industry = (
         ('kpa.png', 'Kenya Ports Authority'),
-        ('kra.jpg', 'Kenya Revenue Authority'),
+        ('kra.png', 'Kenya Revenue Authority'),
         ('ntsa.svg', 'National Transport and Safety Authority'),
         ('kebs.png', 'Kenya Bureau of Standards'),
         ('kenya-railways.png', 'Kenya Railways'),
@@ -576,7 +576,7 @@ def focus_capabilities():
         '</span></h2></div>'
         '<div class="focus-agencies"><span class="focus-agencies-label">On-site agencies</span>'
         '<div class="focus-agencies-logos">'
-        f'{image("/_archive/organizations/kra.jpg", "Kenya Revenue Authority")}'
+        f'{image("/_archive/organizations/kra.png", "Kenya Revenue Authority")}'
         f'{image("/_archive/organizations/kebs.png", "Kenya Bureau of Standards")}'
         f'{image("/_archive/organizations/kenya-police.png", "Kenya Police")}'
         '</div></div></div>'
