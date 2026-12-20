@@ -41,18 +41,7 @@
       "url": "https://www.focus.co.ke/sustainability",
       "route": "/sustainability",
       "path": "sustainability/index.html"
-    },
-    {
-      "url": "https://www.focus.co.ke/careers",
-      "route": "/careers",
-      "path": "careers/index.html"
-    },
-    {
-      "url": "https://www.focus.co.ke/news",
-      "route": "/news",
-      "path": "news/index.html"
-    },
-    {
+    },{
       "url": "https://www.focus.co.ke/tracking",
       "route": "/tracking",
       "path": "tracking/index.html"

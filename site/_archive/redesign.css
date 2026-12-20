@@ -508,6 +508,11 @@
 }
 .focus-capabilities-content { min-width: 0; }
 .focus-capabilities-content > .focus-kicker { margin-bottom: .75rem; }
+#focus-capabilities-title {
+  max-width: none;
+  font-size: clamp(1.25rem, 4vw, 2.8rem);
+  white-space: nowrap;
+}
 .focus-capabilities h2 {
   max-width: 17ch;
   margin: 0;
@@ -699,6 +704,7 @@
 }
 .focus-services-home .focus-section-heading { flex-direction: column; align-items: center; text-align: center; }
 .focus-services-viewport { width: 100%; min-width: 0; overflow: hidden; }
+.focus-services-home .focus-services-viewport { touch-action: pan-y; }
 .focus-services-home .focus-service-grid {
   --focus-carousel-gap: 1.25rem;
   display: flex;
@@ -710,7 +716,7 @@
 }
 .focus-services-home .focus-service,
 .focus-services-home .focus-service:nth-child(even) {
-  flex: 0 0 calc(25% - 15px);
+  flex: 0 0 calc(33.333333% - .833333rem);
   min-width: 0;
   grid-template-columns: 1fr;
   grid-template-rows: auto 1fr;
@@ -736,6 +742,7 @@
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 10;
+  margin: 0;
   border-radius: 0;
 }
 .focus-services-home .focus-service-copy,
@@ -745,17 +752,45 @@
   max-width: none;
   align-self: stretch;
   justify-content: flex-start;
-  min-height: 15rem;
-  padding: clamp(1.25rem, 2vw, 1.75rem);
+  min-height: 13.75rem;
+  padding: 2rem clamp(1.25rem, 2vw, 1.5rem) 1.5rem;
 }
 .focus-services-home .focus-service p {
   max-width: none;
   min-height: 0;
+  margin-top: .55rem;
+  color: #5f6f7e;
+  font-size: 1.08rem;
+  line-height: 1.65;
+}
+.focus-services-home .focus-service h3 {
+  color: #297aa0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: clamp(1.55rem, 1.9vw, 1.85rem);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: -.04em;
 }
 .focus-services-home .focus-service-link {
-  align-self: flex-end;
+  align-self: flex-start;
   margin-top: auto;
-  padding-top: 1rem;
+  padding-top: 1.5rem;
+  color: #10263a;
+  font-size: .95rem;
+  font-weight: 600;
+  gap: .65rem;
+}
+.focus-services-home .focus-service-link b {
+  display: inline-block;
+  width: 1.8rem;
+  height: 1px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: #f28b32;
+  color: transparent;
+  font-size: 0;
 }
 .focus-carousel-controls {
   display: flex;
@@ -1128,10 +1163,9 @@
   }
   .focus-hero-proof strong { font-size: .88rem; }
   .focus-services-home .focus-service,
-  .focus-services-home .focus-service:nth-child(even) { flex-basis: 100%; }
-  .focus-carousel-arrows { inset-inline: 0; }
-  .focus-carousel-arrow { width: 2.75rem; height: 2.75rem; }
-  .focus-services-home .focus-services-viewport { margin-inline: 3.6875rem; }
+  .focus-services-home .focus-service:nth-child(even) { flex-basis: calc(100% - 2.75rem); }
+  .focus-carousel-arrows { display: none; }
+  .focus-services-home .focus-services-viewport { width: 100%; margin-inline: 0; }
   .focus-services-home .focus-service-copy,
   .focus-services-home .focus-service:nth-child(even) .focus-service-copy {
     min-height: 13rem;
@@ -1157,6 +1191,7 @@
   .focus-service:nth-child(even) .focus-service-media,
   .focus-service:nth-child(even) .focus-service-copy { grid-column: 1; grid-row: auto; }
   .focus-service-media { height: auto; aspect-ratio: 16 / 10; border-radius: .9rem; }
+  .focus-services-home .focus-service-copy { padding: 1.1rem 1rem .75rem; }
   .focus-service-copy { padding: 1.1rem 0 .35rem; }
 }
 
@@ -1298,6 +1333,75 @@ body.focus-site:has(.focus-captured) .focus-header {
 body.focus-site:has(.focus-captured) .focus-header {
   background: #0a1a2bd9 !important;
   backdrop-filter: blur(12px);
+}
+
+/* Center the tracking process introduction and keep its summary on one line. */
+body.focus-site:has(.focus-captured #process) #process > .shell > .flex {
+  justify-content: center;
+  text-align: center;
+}
+
+body.focus-site:has(.focus-captured #process) #process > .shell > .flex > .max-w-3xl {
+  max-width: none;
+}
+
+body.focus-site:has(.focus-captured #process) #process .eyebrow {
+  justify-content: center;
+}
+
+body.focus-site:has(.focus-captured #process) #process .text-lead {
+  max-width: none;
+  margin-inline: auto;
+  white-space: nowrap;
+}
+
+/* Present each service scope as a centered title followed by its description. */
+body.focus-site [data-focus-service-scope="true"] > .shell > .relative > :is(.grid, .flex) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 2.5rem;
+  text-align: center;
+}
+
+body.focus-site [data-focus-service-scope="true"] > .shell > .relative > :is(.grid, .flex) > div:first-child {
+  order: 2;
+  width: min(100%, 62rem);
+}
+
+body.focus-site [data-focus-service-scope="true"] > .shell > .relative > :is(.grid, .flex) > div:first-child > div:first-child {
+  display: none;
+}
+
+body.focus-site [data-focus-service-scope="true"] > .shell > .relative > :is(.grid, .flex) > div:first-child > div:nth-child(2) > div {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+body.focus-site [data-focus-service-scope="true"] > .shell > .relative > :is(.grid, .flex) > div:nth-child(2) {
+  order: 1;
+  width: min(100%, 70rem);
+}
+
+body.focus-site [data-focus-service-scope="true"] > .shell > .relative > :is(.grid, .flex) h2 {
+  max-width: none;
+  margin-inline: auto;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  body.focus-site:has(.focus-captured #process) #process .text-lead {
+    white-space: normal;
+  }
+}
+
+/* Keep the brand mark clear against one consistent navy header. */
+body.focus-site .focus-header,
+body.focus-site:has(.focus-hero) .focus-header,
+body.focus-site:has(.focus-captured) .focus-header {
+  background: rgba(20, 35, 55, 0.78) !important;
+  backdrop-filter: blur(12px) !important;
 }
 
 body.focus-site:has(.focus-captured) .focus-nav > a,

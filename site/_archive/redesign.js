@@ -77,6 +77,10 @@ for (const carousel of document.querySelectorAll('[data-services-carousel]')) {
   const next = carousel.querySelector('[data-carousel-next]');
   const dots = [...carousel.querySelectorAll('[data-carousel-dot]')];
   let activeIndex = 0;
+  let swipeStartX = null;
+  let swipeStartY = null;
+  let swipePointerId = null;
+  let suppressClick = false;
 
   const render = () => {
     const style = window.getComputedStyle(track);
@@ -84,7 +88,7 @@ for (const carousel of document.querySelectorAll('[data-services-carousel]')) {
     const cardWidth = cards[0]?.getBoundingClientRect().width || 0;
     const step = cardWidth + gap;
     const visibleCount = window.matchMedia('(max-width: 42rem)').matches ? 1
-      : window.matchMedia('(max-width: 65rem)').matches ? 2 : 4;
+      : window.matchMedia('(max-width: 65rem)').matches ? 2 : 3;
     const lastStart = Math.max(0, cards.length - visibleCount);
     activeIndex = Math.min(activeIndex, lastStart);
     track.style.transform = `translateX(${-activeIndex * step}px)`;
@@ -109,6 +113,40 @@ for (const carousel of document.querySelectorAll('[data-services-carousel]')) {
     activeIndex = index;
     render();
   }));
+  carousel.addEventListener('pointerdown', (event) => {
+    if (!['touch', 'pen'].includes(event.pointerType)) return;
+    swipeStartX = event.clientX;
+    swipeStartY = event.clientY;
+    swipePointerId = event.pointerId;
+    suppressClick = false;
+    carousel.setPointerCapture(event.pointerId);
+  });
+  carousel.addEventListener('pointerup', (event) => {
+    if (event.pointerId !== swipePointerId || swipeStartX === null) return;
+    const deltaX = event.clientX - swipeStartX;
+    const deltaY = event.clientY - swipeStartY;
+    const threshold = Math.max(40, (cards[0]?.getBoundingClientRect().width || 0) * .15);
+    if (Math.abs(deltaX) > threshold && Math.abs(deltaX) > Math.abs(deltaY)) {
+      activeIndex += deltaX < 0 ? 1 : -1;
+      activeIndex = Math.max(0, Math.min(activeIndex, cards.length - 1));
+      suppressClick = true;
+      render();
+    }
+    swipeStartX = null;
+    swipeStartY = null;
+    swipePointerId = null;
+  });
+  carousel.addEventListener('pointercancel', () => {
+    swipeStartX = null;
+    swipeStartY = null;
+    swipePointerId = null;
+  });
+  carousel.addEventListener('click', (event) => {
+    if (!suppressClick) return;
+    event.preventDefault();
+    event.stopPropagation();
+    suppressClick = false;
+  }, true);
   window.addEventListener('resize', render);
   render();
 }

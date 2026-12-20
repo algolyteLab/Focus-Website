@@ -17,8 +17,8 @@ CONTACT = '<a href="tel:+254202171576">+254 020 217 1576</a><a href="mailto:info
 
 PAGE_INTROS = {
     '/about': (
-        'A cargo handling partner at the Port of Mombasa',
-        'Since 2008, Focus CFS has received, handled and released containers, vehicles, reefer and project cargo at Kipevu.',
+        'About Focus CFS',
+        'Focus CFS supports importers, exporters and logistics partners with cargo handling, storage and release through the Port of Mombasa.',
     ),
     '/facilities': (
         'Our facilities at Kipevu',
@@ -45,47 +45,64 @@ PAGE_INTROS = {
         'Join our team at Kipevu and help handle cargo moving through the Port of Mombasa.',
     ),
     '/tracking': (
-        'Ask us about your shipment',
-        'Send your container or shipment reference. Our operations team will check the details and reply.',
+        'Get an update on your shipment',
+        'Provide your shipment reference. Our operations team will review the details and contact you with an update.',
     ),
 }
 
 SERVICE_COPY = {
     'container-handling': (
-        'We receive full container loads from the Port of Mombasa, provide secure yard storage and coordinate release once the required documents are in order.',
-        'Separate container and vehicle terminals help keep cargo, equipment and truck movements organised. We also handle transit containers moving inland.',
+        'Efficient Container Handling. Secure Storage. Controlled Release.',
+        'Focus CFS provides professional container handling and storage for import and transit cargo moving through the Port of Mombasa. Our dedicated 5,000 TEU yard, operational infrastructure and established procedures support shipping lines, major importers, clearing agents and transporters.',
+        'From container receipt to authorised release, we maintain structured cargo management, operational oversight and documented handling procedures.',
     ),
     'motor-vehicle-transfer': (
-        'We transfer vehicles from the port to a dedicated terminal for secure storage and planned collection.',
-        'The terminal can hold up to 3,000 vehicles, with its own ramp and gates to help organise arrivals, loading and collection.',
+        'Dedicated Vehicle Handling. Organised Storage. Controlled Release.',
+        'Focus CFS operates a dedicated vehicle terminal with capacity for up to 3,000 units. We serve vehicle importers, dealers, clearing agents and fleet operators moving vehicles through the Port of Mombasa.',
+        'Vehicles are received, recorded and stored separately from container cargo. Authorised representatives collect vehicles after the required release documents are confirmed.',
     ),
     'reefer-handling': (
-        'We handle reefer containers and perishable goods using 36 plugging points, with on-site clearance coordination.',
-        'Share shipment details and timing with our team so documentation and clearance steps can be coordinated ahead of arrival.',
+        'Specialist Reefer Handling. Coordinated Cargo Release.',
+        'Focus CFS coordinates the receipt, placement and release of reefer containers carrying perishable and other temperature-sensitive cargo through the Port of Mombasa. The facility has 36 plug-in points for reefer containers.',
+        'Our team works with appointed agents to confirm handling arrangements. Provide the shipment reference, cargo type, expected arrival date and any specific requirements before transfer.',
     ),
     'project-cargo': (
-        'We coordinate heavy or complex cargo moves, including transport, permits, insurance and customs clearance.',
-        'Our team stages large equipment in the yard and coordinates the next steps for each shipment.',
+        'Planned Handling for Heavy and Project Cargo.',
+        'Focus CFS coordinates the receipt, handling and staging of heavy or complex project cargo moving through the Port of Mombasa. Arrangements are assessed for each consignment.',
+        'Our operations team reviews cargo dimensions, weight, lifting points, shipment details and timing to determine the handling and staging requirements before transfer.',
     ),
     'out-of-gauge-cargo': (
-        'We plan handling for loads outside standard container dimensions, based on cargo measurements and transport requirements.',
-        'We coordinate transfer, permits and handling space for loads that cannot be stacked or moved as standard cargo.',
+        'Specialist Handling for Out-of-Gauge Cargo.',
+        'Focus CFS assesses handling and staging requirements for out-of-gauge cargo moving through the Port of Mombasa. Each load is reviewed before transfer.',
+        'Provide the cargo dimensions, weight and lifting details so our operations team can evaluate the requirements and coordinate the next steps.',
     ),
     'warehousing': (
-        'Covered storage, stock tracking and separate areas for hazardous goods help keep cargo managed before delivery.',
-        'Our warehouse system records stock while it is stored. Hazardous goods are kept apart according to compatibility requirements.',
+        'Covered Warehousing. Organised Inventory. Controlled Release.',
+        'Focus CFS provides covered storage for accepted palletised and loose cargo moving through the Port of Mombasa. Designated storage areas and cargo records support orderly handling and inventory control.',
+        'Goods are held pending collection or onward movement and released to authorised parties. Provide the cargo description, package count and expected storage period so our team can confirm arrangements.',
     ),
     'loose-cargo': (
-        'We unload consolidated containers and track individual consignments through to collection readiness.',
-        'We coordinate the documents for each shipment in a shared container to support a clear handover and collection.',
+        'LCL Cargo Handling. Accurate Sorting. Organised Release.',
+        'Focus CFS handles less-than-container-load (LCL) cargo received in shared containers. Shipments are unloaded, identified by recipient or reference, recorded and prepared for storage and release.',
+        'Provide the shipment reference, cargo description, package count and planned collection details. Confirm release documents with your clearing agent before collection.',
     ),
     'export-cargo': (
-        'We receive export cargo, prepare documents and consolidate shipments before transfer to the Port of Mombasa.',
-        'KRA, Kenya Police and KEBS are on site to examine cargo before it leaves for the port.',
+        'Export Cargo Handling. Coordinated Preparation. Port Transfer.',
+        'Focus CFS receives and prepares export cargo for transfer through the Port of Mombasa. Services include cargo staging and consolidation in accordance with the shipment plan.',
+        'Provide the shipment reference, cargo description, package count and planned dispatch date so our operations team can coordinate preparation and transfer requirements.',
     ),
 }
 
-
+SERVICE_PROCESS_INTROS = {
+    'container-handling': 'Containers are received, recorded, positioned and released through a coordinated yard process.',
+    'motor-vehicle-transfer': 'Vehicles are transferred, recorded, stored and released through a dedicated terminal process.',
+    'reefer-handling': 'Refrigerated containers are coordinated from arrival and positioning through verified release.',
+    'project-cargo': 'Each project cargo consignment is assessed, staged and dispatched to its agreed plan.',
+    'out-of-gauge-cargo': 'Each out-of-gauge load is assessed, staged and prepared for authorised onward dispatch.',
+    'warehousing': 'Cargo is received, recorded, stored and prepared for authorised collection or onward movement.',
+    'loose-cargo': 'Shared-container cargo is received, sorted, recorded and released by consignment.',
+    'export-cargo': 'Export consignments are received, staged, documented and prepared for port transfer.',
+}
 def link(path, label, style='', current=''):
     active = ' aria-current="page"' if path == current else ''
     external = ''
@@ -127,14 +144,93 @@ def plain_language_copy(content, path):
         service_copy = SERVICE_COPY.get(slug)
         if not service_copy:
             return content
+        content = re.sub(
+            r'(<section\b(?=[^>]*\bid="capabilities")[^>]*)(>)',
+            r'\1 data-focus-service-scope="true"\2', content, count=1,
+        )
         content = replace_text_lead(content, service_copy[0])
         overview = re.search(r'<section\b[^>]*id="overview"[^>]*>.*?</section>', content, re.S)
         if overview:
-            section = replace_paragraphs(overview.group(0), service_copy)
+            section = replace_paragraphs(overview.group(0), service_copy[1:])
             content = content[:overview.start()] + section + content[overview.end():]
+        content = content.replace('Good to know', 'Collection guidance')
+        content = content.replace('>Related</p>', '>Explore services</p>')
+        content = content.replace('KEBS, KRA and KPS', 'KRA · KEBS · KPS')
         if slug == 'container-handling':
             content = content.replace('What happens if my Delivery Order expires before I process my gate pass?',
                                       'What should I do if my Delivery Order expires before I get a gate pass?')
+        elif slug == 'reefer-handling':
+            content = content.replace(
+                'We coordinate reefer container receipt, designated placement, applicable connection arrangements and release.',
+                'We coordinate the receipt, handling, designated positioning and applicable electrical connection of refrigerated containers, alongside the necessary documentation and release arrangements to support the proper handling of temperature-sensitive cargo.',
+            )
+            content = re.sub(
+                r'(<section\b[^>]*data-focus-page="reefer"[^>]*>.*?<h2\b[^>]*>)Reefer Handling(</h2>)',
+                r'\1Reefer Container Handling\2', content, count=1, flags=re.S,
+            )
+            content = content.replace(
+                'A coordinated process for receiving, positioning and releasing reefer containers.',
+                'A structured operational process for receiving, positioning and releasing refrigerated containers.',
+            )
+            replacements = {
+                'Reefer Container Receipt': 'Container Receipt &amp; Verification',
+                'Reefer Transfer and Receipt': 'Container Receipt &amp; Verification',
+                'Designated Reefer Handling Area': 'Designated Positioning &amp; Connection',
+                'Designated Placement and Connection': 'Designated Positioning &amp; Connection',
+                'Shipment Documentation Coordination': 'Documentation &amp; Release Verification',
+                'Pre-release Documentation and Checks': 'Documentation &amp; Release Verification',
+                'Authorised Cargo Release': 'Authorised Container Release',
+                'Reefer units are transferred to the facility and received in the designated handling area.':
+                    'Reefer containers are received and relevant shipment and container details recorded.',
+                'Reefer containers carrying temperature-sensitive cargo are received and recorded.':
+                    'Reefer containers are received and relevant shipment and container details recorded.',
+                'Units are placed in the designated reefer handling area.':
+                    'Containers are positioned in designated reefer areas, with electrical connection arrangements made where applicable.',
+                'Shipment documents and release requirements are coordinated with appointed agents.':
+                    'Relevant shipment documentation and release requirements are coordinated and verified.',
+                'Shipment details and required documents are coordinated with appointed agents before transfer.':
+                    'Shipment details, arrival information and relevant documentation are coordinated with appointed agents ahead of arrival.',
+                'Units are positioned and connected at designated points where required.':
+                    'Containers are positioned in designated reefer areas, with electrical connection arrangements made where applicable.',
+                'Applicable checks and release documents are coordinated before cargo is released.':
+                    'Relevant shipment documentation and release requirements are coordinated and verified.',
+            }
+            for original, updated in replacements.items():
+                content = content.replace(original, updated)
+            content = content.replace(
+                'A coordinated process for receiving, positioning and releasing reefer containers.',
+                'A structured operational process for receiving, positioning and releasing refrigerated containers.',
+            )
+            content = content.replace(
+                'Shipment documents are coordinated with the appointed agent before release.',
+                'Relevant shipment documentation and release requirements are coordinated and verified.',
+            )
+            content = content.replace(
+                'Containers are released to authorised parties after required checks are complete.',
+                'Containers are released to authorised representatives upon fulfilment of applicable release requirements.',
+            )
+            content = content.replace(
+                'Cargo is released to authorised representatives after release documents are confirmed.',
+                'Containers are released to authorised representatives upon fulfilment of applicable release requirements.',
+            )
+        process_intro = SERVICE_PROCESS_INTROS.get(slug)
+        process_section = re.search(
+            r'<section\b(?=[^>]*\bid="process")[^>]*>.*?</section>', content, re.S,
+        )
+        if process_intro and process_section:
+            section = re.sub(
+                r'(<div\b[^>]*class="[^"]*\btext-lead\b[^"]*"[^>]*>).*?(</div>)',
+                lambda match: match.group(1) + escape(process_intro) + match.group(2),
+                process_section.group(0), count=1, flags=re.S,
+            )
+            section = re.sub(
+                r'<p\b(?=[^>]*\bclass="[^"]*\beyebrow\b[^"]*")[^>]*>.*?Workflow.*?</p>',
+                '', section, count=1, flags=re.S,
+            )
+            section = re.sub(
+                r'(<h2\b[^>]*class="[^"]*)\bmt-6\s+', r'\1', section, count=1,
+            )
+            content = content[:process_section.start()] + section + content[process_section.end():]
         content = content.replace('Every stage happens inside the same perimeter, with the agencies that release your cargo already on site.',
                                   'Each step happens at Kipevu, with KRA, Kenya Police and KEBS on site. Customized free storage days and 24/7 operations keep cargo moving.')
         content = content.replace('Get a quote for this', 'Request a quote')
@@ -153,14 +249,50 @@ def plain_language_copy(content, path):
         overview = re.search(r'<section\b[^>]*id="overview"[^>]*>.*?</section>', content, re.S)
         if overview:
             section = re.sub(r'(<h2\b[^>]*>).*?(</h2>)',
-                             r'\1Cargo handling in Mombasa since 2008\2',
+                             r'\1Experience and capacity in cargo handling\2',
                              overview.group(0), count=1, flags=re.S)
-            section = replace_paragraphs(section, (
-                'A container freight station receives cargo from the port, checks it, clears it and releases it for inland transport. Focus CFS provides these services at Kipevu.',
-                'We handle containers, vehicles and other cargo moving through Mombasa to destinations across East Africa.',
-                'We can combine cargo handling, storage and distribution to suit each customer’s needs.',
-            ))
+            lead_copy = (
+                'Focus Container Freight Station is a premier Container handling and storage facility at the Port of Mombasa, serving leading global brands, shipping lines and trade partners with efficient, reliable cargo solutions.'
+            )
+            section = re.sub(
+                r'(<(?:p|div)\b[^>]*class="[^"]*\btext-lead\b[^"]*"[^>]*>).*?(</(?:p|div)>)',
+                lambda match: match.group(1) + lead_copy + match.group(2),
+                section,
+                count=1,
+                flags=re.S,
+            )
+            cargo_copy = (
+                'With capacity for <strong>5,000 TEUs</strong> and a dedicated vehicle terminal accommodating '
+                '<strong>3,000 units</strong>, we provide professional container handling, vehicle storage, '
+                'reefer, project cargo, out-of-gauge cargo and secure warehousing — backed by efficient '
+                'operations and a commitment to excellence.'
+            )
+            section = re.sub(
+                r'(<p class="mt-5 text-\[1rem\] leading-relaxed text-steel-700">).*?(</p>)',
+                lambda match: match.group(1) + cargo_copy + match.group(2),
+                section,
+                count=1,
+                flags=re.S,
+            )
             content = content[:overview.start()] + section + content[overview.end():]
+    elif path == '/tracking':
+        content = content.replace('Submit Your Reference', 'Submit a Shipment Enquiry')
+        content = content.replace('Submit Shipment Enquiry', 'Submit Enquiry')
+        content = content.replace('Reference received', 'Enquiry received')
+        content = content.replace(
+            'The container number, bill of lading or your own reference — plus how to reach you.',
+            'We receive your shipment reference and contact details to identify the consignment concerned.',
+        )
+        content = content.replace('Operational review', 'Verification &amp; Review')
+        content = content.replace(
+            'Our team checks the relevant yard and documentation records.',
+            'Our operations team reviews the relevant cargo records, yard information and documentation status.',
+        )
+        content = content.replace('>Response<', '>Feedback &amp; Guidance<')
+        content = content.replace(
+            'We contact you with the available update and any actions required before release.',
+            'We provide an update on the shipment status and advise on any outstanding requirements or next steps relating to cargo release or collection.',
+        )
     return content
 
 
@@ -246,9 +378,12 @@ def embed_about_proof(content):
     pattern = r'<span role="img" aria-label="([^"]+)"[^>]*>.*?</span>.*?<p class="mt-5[^\"]*">(.*?)</p>'
     for value, label in re.findall(pattern, section[0], re.S):
         label = re.sub(r'<[^>]+>', '', label).strip()
-        if label.lower() == 'government agencies':
+        if label.lower() in {'government agencies', 'on-site agencies'}:
             continue
         value = value.replace(',', '').strip()
+        if value.startswith('18+'):
+            metrics.append('<span><strong>18+</strong> years in operation</span>')
+            continue
         metrics.append(f'<span><strong>{escape(value)}</strong> {escape(label)}</span>')
     if not metrics:
         return content
@@ -308,17 +443,6 @@ def footer():
         '<div class="focus-footer-base"><span>© Focus Container Freight Station Ltd</span>'
         '<nav aria-label="Legal"><a href="/privacy">Privacy</a><a href="/terms">Terms</a>'
         '<a href="/admin">Staff sign-in</a></nav></div></div></footer>'
-    )
-
-
-def section_navigation():
-    return (
-        '<nav class="focus-section-nav" aria-label="Section navigation" hidden>'
-        '<button class="focus-section-nav-button" type="button" data-scroll-control data-direction="down" '
-        'aria-label="Scroll to next section">'
-        '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">'
-        '<path d="M12 5v14m7-7-7 7-7-7"/></svg></button>'
-        '</nav>'
     )
 
 
@@ -412,18 +536,18 @@ def organizations():
 def focus_capabilities():
     advantages = (
         (
-            'Clearance support on site',
-            'Coordinate cargo checks with KRA, Kenya Police and KEBS, all represented at the station.',
+            'On-site agencies',
+            'KEBS, KRA and Kenya Police (KPS) are represented at the station. Contact our team about the requirements for your cargo.',
             '<path d="M5 12.5 9.2 17 19 7"/>',
         ),
         (
             'Separate cargo terminals',
-            'Container and vehicle terminals keep different cargo flows organised.',
+            'Container storage and vehicle handling use separate terminals, with designated areas for each cargo type.',
             '<path d="M3 20h18M5 20V8l7-4 7 4v12M9 20v-6h6v6M8 9h.01M16 9h.01"/>',
         ),
         (
-            'Handling for specialist cargo',
-            'Plan specialist moves for reefer, perishable, project and oversized cargo with our team.',
+            'Specialist cargo handling',
+            'We handle reefer, perishable, project and out-of-gauge cargo. Contact our team to discuss your shipment requirements.',
             '<path d="M12 3v18M5 7l14 10M5 17 19 7M7 4l10 16M17 4 7 20"/>',
         ),
     )
@@ -439,16 +563,16 @@ def focus_capabilities():
         'aria-labelledby="focus-capabilities-title"><div class="focus-wrap">'
         '<div class="focus-capabilities-intro">'
         '<div class="focus-capabilities-intro-copy">'
-        '<h2 class="focus-capabilities-type-line" aria-label="Focus CFS. At the Port of Mombasa. '
-        'Handling cargo in Mombasa since 2008.">'
+        '<h2 class="focus-capabilities-type-line" aria-label="Focus CFS. Kipevu, Mombasa.'
+'">'
         '<span class="focus-typewriter-part" aria-hidden="true">Focus CFS · </span>'
         '<svg class="focus-location-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" '
         'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'
         '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>'
         '<circle cx="12" cy="10" r="2.5"/></svg>'
         '<span class="focus-typewriter-part focus-typewriter-accent" aria-hidden="true">'
-        'At the Port of Mombasa · '
-        'Handling cargo in Mombasa since 2008</span></h2></div>'
+        'Kipevu, Mombasa'
+        '</span></h2></div>'
         '<div class="focus-agencies"><span class="focus-agencies-label">On-site agencies</span>'
         '<div class="focus-agencies-logos">'
         f'{image("/_archive/organizations/kra.jpg", "Kenya Revenue Authority")}'
@@ -464,9 +588,8 @@ def focus_capabilities():
         '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>'
         '<circle cx="12" cy="10" r="2.5"/></svg><span>Mombasa, Kenya</span></figcaption>'
         '</figure><div class="focus-capabilities-content">'
-        '<p class="focus-kicker">The Focus CFS advantage</p>'
-        '<h2 id="focus-capabilities-title">A CFS partner for the work behind every shipment.</h2>'
-        '<p class="focus-capabilities-lead">At Kipevu, cargo handling, storage and on-site clearance support come together close to the Port of Mombasa.</p>'
+        '<h2 id="focus-capabilities-title">The Focus CFS Advantage</h2>'
+        '<p class="focus-capabilities-lead">Port access. Dedicated terminals. On-site agencies.</p>'
         f'<ul class="focus-capabilities-list">{features}</ul>'
         f'<a class="focus-capabilities-link" href="/facilities">Explore our facilities <span aria-hidden="true">→</span></a>'
         '</div></section>'
@@ -557,7 +680,7 @@ def testimonials():
         'aria-labelledby="focus-testimonials-title"><div class="focus-wrap">'
         '<div class="focus-testimonials-heading">'
         '<h2 id="focus-testimonials-title">Client Testimonials</h2>'
-        '<p>Whether you arrange the vessel call, coordinate clearance or manage the freight, our team is ready to coordinate the CFS side of the move.</p></div>'
+        '<p>Building Trust Through Reliable Service.</p></div>'
         f'<div class="focus-testimonial-grid">{cards}</div></div></section>'
     )
 
@@ -575,25 +698,26 @@ def service_grid(services, unwrapped=False):
         '/services/export-cargo': '/_archive/media/export-cargo.jpg',
     }
     summaries = {
-        '/services/container-handling': 'Container receipt, secure yard storage and coordinated release at Kipevu, close to the Port of Mombasa.',
-        '/services/motor-vehicle-transfer': 'Port transfer to a dedicated terminal for secure vehicle storage and organised collection.',
-        '/services/reefer-handling': 'Reefer handling with 36 plugging points and on-site clearance coordination for temperature-sensitive cargo.',
-        '/services/project-cargo': 'Coordinated handling for heavy cargo, including transport, permits and clearance.',
-        '/services/out-of-gauge-cargo': 'Planned handling and transport for cargo outside standard container dimensions.',
-        '/services/warehousing': 'Covered storage, stock tracking and designated areas for hazardous goods.',
-        '/services/loose-cargo': 'Individual shipment tracking and coordinated documentation for shared containers.',
-        '/services/export-cargo': 'Export cargo receipt, document preparation and consolidation before transfer to the port.',
+        '/services/container-handling': 'Professional handling, storage and controlled release for import and transit containers.',
+        '/services/motor-vehicle-transfer': 'Coordinated port transfer, dedicated vehicle storage and authorised collection.',
+        '/services/reefer-handling': 'Reefer handling with 36 plug-in points for temperature-sensitive cargo.',
+        '/services/project-cargo': 'Planned handling and staging for heavy or complex project cargo.',
+        '/services/out-of-gauge-cargo': 'Planned handling for cargo exceeding standard container dimensions.',
+        '/services/warehousing': 'Covered storage with structured inventory management for palletised and loose cargo.',
+        '/services/loose-cargo': 'Shared-container cargo sorted, recorded and prepared for authorised collection.',
+        '/services/export-cargo': 'Export cargo receipt, staging and preparation for transfer through Mombasa.',
     }
     for service in services:
         path = escape(service['destination'], quote=True)
         raw_path = service['destination']
         photo = photographs.get(raw_path) or item_image(service)
         summary = summaries.get(raw_path, service["body"])
+        action_label = 'View Service' if unwrapped else 'Explore service'
         cards.append(
             f'<a class="focus-service" href="{path}"><div class="focus-service-media">'
             f'{image(photo, service["title"] + " at Focus CFS")}</div><div class="focus-service-copy">'
             f'<h3>{escape(service["title"])}</h3>'
-            f'<p>{escape(summary)}</p><span class="focus-service-link" aria-hidden="true">Explore service <b>→</b></span></div></a>'
+            f'<p>{escape(summary)}</p><span class="focus-service-link" aria-hidden="true">{action_label} <b>→</b></span></div></a>'
         )
     if not cards:
         return '<p>No services are currently published.</p>'
@@ -723,8 +847,8 @@ class Redesign:
                 'Reliable container, vehicle, reefer and project cargo handling, storage and customs clearance at Kipevu, Mombasa.',
             }:
                 hero_body = HERO_DESCRIPTION
-            hero_photo = hero.get('original_image') or '/_archive/media/focus-yard-project-cargo.jpg'
-            hero_alt = hero.get('alt') or 'Project cargo and equipment staged in the Focus CFS yard at Kipevu, Mombasa'
+            hero_photo = hero.get('original_image') or '/photos/site-ready/home-container-yard.jpg'
+            hero_alt = hero.get('alt') or 'Container stacks and handling equipment in the Focus CFS yard at Kipevu, Mombasa'
             main = (
                 page_hero('For freight forwarders · Shipping agents · Clearing agents',
                           hero_title,
@@ -774,5 +898,5 @@ class Redesign:
             '<script src="/_archive/mobile-nav.js" defer></script></head><body class="focus-site">'
             f'<a class="focus-skip" href="#main">Skip to content</a>{header(path, navigation, services)}'
             f'<main id="main">{main}</main>'
-            f'{section_navigation() if path in {"/", "/services"} else ""}{footer()}</body></html>'
+            f'{footer()}</body></html>'
         )

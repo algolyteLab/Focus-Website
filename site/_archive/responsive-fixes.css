@@ -79,3 +79,240 @@
 @media (max-width: 640px){
   .focus-mobile-drawer{width:min(88vw,340px)}
 }
+
+/* Shared responsive safeguards for the redesigned and archived pages. */
+:is(.focus-site, body.flex.min-h-full.flex-col) {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+:is(.focus-site, body.flex.min-h-full.flex-col) :is(img, video, iframe) {
+  max-width: 100%;
+}
+
+:is(.focus-site, body.flex.min-h-full.flex-col) :is(input, select, textarea, button) {
+  max-width: 100%;
+}
+
+:is(.focus-site, body.flex.min-h-full.flex-col) :is(main, section, article, .focus-wrap, .shell, form, figure) {
+  min-width: 0;
+}
+
+:is(.focus-site, body.flex.min-h-full.flex-col) :is(p, li, dd, dt, address, label) {
+  overflow-wrap: anywhere;
+}
+
+.focus-mobile-nav a,
+.focus-mobile-nav summary,
+.focus-mobile-close,
+.focus-mobile-burger {
+  min-height: 44px;
+}
+
+.focus-mobile-nav a,
+.focus-mobile-nav summary {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 65rem) {
+  :is(.focus-site, body.flex.min-h-full.flex-col) :is(.focus-wrap, .shell) {
+    width: auto;
+    max-width: var(--focus-wrap-max, 87rem);
+    margin-inline: var(--focus-gutter, 1.25rem);
+  }
+
+  .focus-footer-main {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .focus-footer-main > * {
+    min-width: 0;
+  }
+
+  .focus-contact-layout,
+  .focus-home-contact .focus-contact-layout {
+    align-items: start;
+  }
+}
+
+@media (max-width: 48rem) {
+  :is(.focus-site, body.flex.min-h-full.flex-col) table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  :is(.focus-site, body.flex.min-h-full.flex-col) :is(pre, code) {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  :is(.focus-site, body.flex.min-h-full.flex-col) .focus-header-row {
+    min-height: 4.5rem;
+    padding-block: .5rem;
+  }
+
+  :is(.focus-site, body.flex.min-h-full.flex-col) .focus-header .focus-brand img {
+    width: min(8.75rem, calc(100vw - 6rem)) !important;
+    height: auto !important;
+  }
+
+  .focus-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
+
+  .focus-contact-layout,
+  .focus-enquiry-form:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .focus-contact-layout > *,
+  .focus-enquiry-form > * {
+    min-width: 0;
+  }
+
+  .focus-enquiry-panel {
+    padding: 1.25rem;
+  }
+
+  body.focus-site main .focus-captured > section:first-of-type.on-dark:not(.focus-hero) {
+    min-height: min(36rem, 100svh) !important;
+  }
+
+  body.focus-site main .focus-captured > section:first-of-type.on-dark:not(.focus-hero) .shell {
+    padding: calc(6rem + env(safe-area-inset-top)) 1rem 3rem !important;
+  }
+
+  body.focus-site main .focus-captured > section:first-of-type.on-dark:not(.focus-hero) .shell > .mt-7.max-w-3xl {
+    width: 100%;
+    max-width: 42rem !important;
+  }
+
+  body.focus-site main .focus-captured > section:first-of-type.on-dark:not(.focus-hero) .shell h1 {
+    max-width: 14ch;
+    font-size: clamp(2.35rem, 9vw, 3.5rem) !important;
+    line-height: 1.05;
+  }
+
+  body.focus-site main .focus-captured > nav[aria-label="On this page"] {
+    top: 4.5rem;
+    gap: .75rem;
+    padding: .75rem 1rem;
+    overscroll-behavior-inline: contain;
+  }
+
+  body.focus-site main .focus-captured > nav[aria-label="On this page"] a {
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+@media (max-width: 42rem) {
+  .focus-hero > .focus-wrap {
+    min-height: max(34rem, 100svh);
+    padding-top: calc(4.5rem + env(safe-area-inset-top));
+  }
+
+  .focus-hero-inner {
+    width: 100%;
+    gap: 1.1rem;
+    margin-block: 1.5rem 1.25rem;
+    padding-bottom: 1rem;
+  }
+
+  .focus-hero h1 {
+    max-width: 13ch;
+    font-size: clamp(2.35rem, 10vw, 3.5rem);
+    line-height: 1.04;
+  }
+
+  .focus-hero .focus-hero-copy {
+    font-size: 1rem;
+  }
+
+  .focus-hero-proof {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem 0;
+    font-size: .75rem;
+  }
+
+  .focus-hero-proof span {
+    min-width: 0;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .15rem;
+    padding-inline: .65rem;
+    line-height: 1.35;
+  }
+
+  .focus-hero-proof span:nth-child(odd) {
+    padding-inline-start: 0;
+    border-left: 0;
+  }
+
+  .focus-hero-proof span:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .focus-hero-proof strong {
+    font-size: .95rem;
+  }
+
+  .focus-page-hero .focus-wrap {
+    padding-block: 3rem;
+  }
+
+  .focus-page-hero h1 {
+    font-size: clamp(2.35rem, 9vw, 3.5rem);
+  }
+
+  .focus-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .focus-footer-brand,
+  .focus-footer-contact {
+    grid-column: 1 / -1;
+  }
+
+  :is(.focus-site, body.flex.min-h-full.flex-col) .focus-captured [class~="grid-cols-2"],
+  :is(.focus-site, body.flex.min-h-full.flex-col) .focus-captured [class~="grid-cols-3"],
+  :is(.focus-site, body.flex.min-h-full.flex-col) .focus-captured [class~="grid-cols-4"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  :is(.focus-site, body.flex.min-h-full.flex-col) .focus-captured :is(.grid, [class*="grid-cols-"]) > * {
+    min-width: 0;
+  }
+
+  :is(.focus-site, body.flex.min-h-full.flex-col) :is(.focus-button, .focus-button-outline, .focus-button-light) {
+    min-height: 2.75rem;
+  }
+}
+
+@media (max-width: 23rem) {
+  .focus-footer-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .focus-footer-brand,
+  .focus-footer-contact {
+    grid-column: auto;
+  }
+
+  .focus-hero-proof {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .focus-hero-proof span,
+  .focus-hero-proof span:nth-child(odd) {
+    grid-column: auto;
+    padding-inline: 0;
+    border-left: 0;
+  }
+}
