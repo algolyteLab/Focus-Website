@@ -707,3 +707,16 @@ html[data-theme="dark"] body.focus-site .focus-captured .group\/card [data-slot=
 html[data-theme="dark"] body.focus-site .focus-captured .group\/point .eyebrow {
   color: #f0cf7a !important;
 }
+
+html[data-theme="dark"] body.focus-site .focus-services-home .focus-service-link {
+  color: #f0cf7a !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-services-home .focus-service-link b {
+  background: #f0cf7a !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-services-home .focus-service:is(:hover, :focus-visible) .focus-service-link {
+  color: #ffffff !important;
+}
+
