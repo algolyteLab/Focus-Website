@@ -45,6 +45,19 @@ def asset_file(asset, cache=SITE):
     return bundled if bundled.is_file() else cache / relative
 
 
+def ensure_theme_assets(html):
+    head = []
+    if '/_archive/theme-init.js' not in html:
+        head.append('<script src="/_archive/theme-init.js"></script>')
+    if '/_archive/responsive-fixes.css' not in html:
+        head.append('<link rel="stylesheet" href="/_archive/responsive-fixes.css">')
+    if '/_archive/mobile-nav.js' not in html:
+        head.append('<script src="/_archive/mobile-nav.js" defer></script>')
+    if not head:
+        return html
+    return html.replace('</head>', ''.join(head) + '</head>', 1)
+
+
 def is_asset(asset, data):
     suffix = asset_file(asset).suffix.lower()
     if suffix == ".png":
@@ -265,13 +278,13 @@ class ArchiveHandler(SimpleHTTPRequestHandler):
         if public_route in self.server.pages:
             seo = next((item for item in self.server.admin.records('seo', published=True, overrides=True)
                         if item['destination'] == public_route), None)
+            html = (SITE / self.server.pages[public_route]).read_text(encoding='utf-8')
             if seo:
-                html = (SITE / self.server.pages[public_route]).read_text(encoding='utf-8')
                 title = f'<title>{escape(seo["title"])}</title>'
                 meta = f'<meta name="description" content="{escape(seo["body"], quote=True)}">'
                 html = re.sub(r'<title>[^<]*</title>', lambda _: title, html, count=1)
                 html = re.sub(r'<meta name="description" content="[^"]*"[^>]*>', lambda _: meta, html, count=1)
-                return self.admin_response(200, {}, html)
+            return self.admin_response(200, {}, self.ensure_theme_assets(html))
         elif route.endswith('.html') or route.startswith(('/services/', '/news/', '/careers/', '/pages/')):
             self.send_error(HTTPStatus.NOT_FOUND)
             return None

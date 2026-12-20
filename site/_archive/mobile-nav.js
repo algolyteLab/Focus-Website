@@ -87,6 +87,43 @@ function addBurger(){
       window.__focusSetMobileOpen(!open);
     }, true);
   }
+
+  addThemeToggle();
+}
+
+function currentTheme(){
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+}
+
+function updateThemeToggle(button){
+  const dark = currentTheme() === 'dark';
+  const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  button.setAttribute('aria-label', label);
+  button.setAttribute('title', label);
+  button.setAttribute('aria-pressed', String(dark));
+  button.innerHTML = dark
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"></path></svg>';
+}
+
+function setTheme(theme){
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem('focus-theme', theme); } catch (_) {}
+  document.querySelectorAll('.focus-theme-toggle').forEach(updateThemeToggle);
+}
+
+function addThemeToggle(){
+  const header = document.querySelector('header');
+  const row = header && (header.querySelector('.focus-header-row') ||
+    Array.from(header.querySelectorAll('.shell')).find(node =>
+      node.querySelector('.focus-brand, [data-slot="navigation-menu"], [data-slot="sheet-trigger"], .focus-nav')));
+  if(!row || row.querySelector('.focus-theme-toggle')) return;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'focus-theme-toggle';
+  button.addEventListener('click', ()=>setTheme(currentTheme() === 'dark' ? 'light' : 'dark'));
+  updateThemeToggle(button);
+  row.appendChild(button);
 }
 
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', addBurger); else addBurger();

@@ -1,4 +1,4 @@
-﻿"""Render published CMS records on the public side of the local site."""
+"""Render published CMS records on the public side of the local site."""
 
 from contextlib import closing
 from html import escape
@@ -65,7 +65,10 @@ def wrap(admin, path, category, heading, description, interior, image=None, priv
         '<!doctype html><html lang="en-KE"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<title>{escape(title)}</title><meta name="description" content="{escape(meta, quote=True)}">'
-        '<link rel="stylesheet" href="/_archive/cms-public.css"></head><body>'
+        '<script src="/_archive/theme-init.js"></script>'
+        '<link rel="/_archive/cms-public.css">'
+        '<link rel="/_archive/responsive-fixes.css">'
+        '<script src="/_archive/mobile-nav.js" defer></script></head><body class="focus-site cms-public">'
         '<a class="cms-skip" href="#main">Skip to content</a>'
         '<div class="cms-contact"><div class="cms-wrap">Kipevu, Mombasa'
         '<div><a href="tel:+254202171576">+254 020 217 1576</a><a href="mailto:info@focus.co.ke">info@focus.co.ke</a></div></div></div>'

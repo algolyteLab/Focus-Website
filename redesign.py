@@ -891,6 +891,7 @@ class Redesign:
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{escape(title)}</title><meta name="description" content="{escape(description, quote=True)}">'
             '<link rel="icon" href="/icon.png">'
+            '<script src="/_archive/theme-init.js"></script>'
             f'<link rel="stylesheet" href="{CSS_ROOT}/0oorjurf6ixqp.css">{captured_styles}'
             f'<link rel="stylesheet" href="{self.stylesheet_url}">'
             '<link rel="stylesheet" href="/_archive/responsive-fixes.css">'

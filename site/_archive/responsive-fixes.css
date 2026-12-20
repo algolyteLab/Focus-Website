@@ -1,4 +1,4 @@
-﻿/* Mobile menu: modern right drawer (overrides older inline-menu experiment) */
+/* Mobile menu: modern right drawer (overrides older inline-menu experiment) */
 .focus-mobile-burger{
   display:none;
   width:44px;height:44px;border-radius:999px;border:1px solid rgba(255,255,255,.28);
@@ -315,4 +315,275 @@
     padding-inline: 0;
     border-left: 0;
   }
+}
+
+.focus-theme-toggle {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline-start: .5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.focus-theme-toggle:hover {
+  background: rgba(255, 255, 255, .14);
+}
+
+.focus-theme-toggle:focus-visible {
+  outline: 3px solid #ffad42;
+  outline-offset: 3px;
+}
+
+.focus-theme-toggle svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (max-width: 23rem) {
+  .focus-theme-toggle {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-inline-start: .25rem;
+  }
+
+  .focus-header .focus-brand img {
+    width: min(7.25rem, calc(100vw - 6.5rem)) !important;
+  }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --focus-ink: #e7edf4;
+  --focus-paper: #101b27;
+  --focus-line: #293747;
+  --focus-muted: #a9b7c5;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] body.focus-site,
+html[data-theme="dark"] body.flex.min-h-full.flex-col {
+  color: #e6edf4 !important;
+  background: #09131e !important;
+}
+
+html[data-theme="dark"] body.focus-site main,
+html[data-theme="dark"] body.flex.min-h-full.flex-col main {
+  color: #e6edf4;
+  background: #09131e;
+}
+
+html[data-theme="dark"] body.focus-site :is(
+  .focus-capabilities,
+  .focus-services,
+  .focus-news-latest,
+  .focus-testimonials,
+  .focus-organizations,
+  .focus-news-card,
+  .focus-testimonial-card,
+  .focus-services-home .focus-service
+),
+html[data-theme="dark"] body.flex.min-h-full.flex-col :is(
+  [class~="bg-white"],
+  [class~="bg-steel-50"],
+  [class~="bg-steel-100"],
+  [class~="bg-slate-50"],
+  [class~="bg-gray-50"],
+  [class~="bg-zinc-50"]
+),
+html[data-theme="dark"] body.focus-site .focus-captured :is(
+  [class~="bg-white"],
+  [class~="bg-steel-50"],
+  [class~="bg-steel-100"],
+  [class~="bg-slate-50"],
+  [class~="bg-gray-50"],
+  [class~="bg-zinc-50"]
+) {
+  color: #e6edf4 !important;
+  background-color: #111e2b !important;
+}
+
+html[data-theme="dark"] body.flex.min-h-full.flex-col :is(
+  [class*="bg-white/"],
+  [class*="bg-steel-50/"],
+  [class*="bg-slate-50/"],
+  [class*="bg-gray-50/"]
+),
+html[data-theme="dark"] body.focus-site .focus-captured :is(
+  [class*="bg-white/"],
+  [class*="bg-steel-50/"],
+  [class*="bg-slate-50/"],
+  [class*="bg-gray-50/"]
+) {
+  color: #e6edf4 !important;
+  background-color: #111e2b !important;
+}
+
+html[data-theme="dark"] body.flex.min-h-full.flex-col :is(
+  [class~="text-navy-950"],
+  [class~="text-navy-900"],
+  [class~="text-steel-900"],
+  [class~="text-steel-800"],
+  [class~="text-steel-700"],
+  [class~="text-steel-600"],
+  [class~="text-slate-900"],
+  [class~="text-slate-800"],
+  [class~="text-slate-700"],
+  [class~="text-gray-900"],
+  [class~="text-gray-800"],
+  [class~="text-gray-700"],
+  [class~="text-zinc-900"],
+  [class~="text-zinc-800"],
+  [class~="text-zinc-700"]
+),
+html[data-theme="dark"] body.focus-site .focus-captured :is(
+  [class~="text-navy-950"],
+  [class~="text-navy-900"],
+  [class~="text-steel-900"],
+  [class~="text-steel-800"],
+  [class~="text-steel-700"],
+  [class~="text-steel-600"],
+  [class~="text-slate-900"],
+  [class~="text-slate-800"],
+  [class~="text-slate-700"],
+  [class~="text-gray-900"],
+  [class~="text-gray-800"],
+  [class~="text-gray-700"],
+  [class~="text-zinc-900"],
+  [class~="text-zinc-800"],
+  [class~="text-zinc-700"]
+),
+html[data-theme="dark"] body.focus-site :is(
+  .focus-section-heading h2,
+  .focus-news-latest h2,
+  .focus-capabilities h2,
+  .focus-service h3 a,
+  .focus-news-card h3 a,
+  .focus-testimonial-card blockquote,
+  .focus-testimonial-card figcaption strong,
+  .focus-capabilities-content h2,
+  .focus-capabilities-list h3
+) {
+  color: #e6edf4 !important;
+}
+
+html[data-theme="dark"] body.flex.min-h-full.flex-col :is(
+  h1, h2, h3, h4,
+  [class~="text-steel-500"],
+  [class~="text-steel-400"],
+  [class~="text-slate-600"],
+  [class~="text-slate-500"],
+  [class~="text-gray-600"],
+  [class~="text-gray-500"]
+),
+html[data-theme="dark"] body.focus-site .focus-captured :is(
+  h1, h2, h3, h4,
+  [class~="text-steel-500"],
+  [class~="text-steel-400"],
+  [class~="text-slate-600"],
+  [class~="text-slate-500"],
+  [class~="text-gray-600"],
+  [class~="text-gray-500"]
+) {
+  color: #dce6ef !important;
+}
+
+html[data-theme="dark"] body.flex.min-h-full.flex-col :is(
+  [class~="border-steel-100"],
+  [class~="border-steel-200"],
+  [class~="border-slate-100"],
+  [class~="border-slate-200"],
+  [class~="border-gray-100"],
+  [class~="border-gray-200"]
+),
+html[data-theme="dark"] body.focus-site .focus-captured :is(
+  [class~="border-steel-100"],
+  [class~="border-steel-200"],
+  [class~="border-slate-100"],
+  [class~="border-slate-200"],
+  [class~="border-gray-100"],
+  [class~="border-gray-200"]
+) {
+  border-color: #2a3949 !important;
+}
+
+html[data-theme="dark"] body.flex.min-h-full.flex-col :is(input, select, textarea) {
+  color: #edf3f8;
+  background-color: #101c29;
+  border-color: #405164;
+}
+
+html[data-theme="dark"] body.flex.min-h-full.flex-col :is(input, select, textarea)::placeholder {
+  color: #a3b2c0;
+}
+
+html[data-theme="dark"] body.focus-site :is(
+  .focus-capabilities-lead,
+  .focus-capabilities-list p,
+  .focus-news-card p,
+  .focus-testimonials-heading > p,
+  .focus-testimonial-card blockquote,
+  .focus-testimonial-card figcaption span
+) {
+  color: #bdc9d4;
+}
+
+html[data-theme="dark"] body.focus-site :is(
+  .focus-capability-icon,
+  .focus-capabilities-photo figcaption,
+  .focus-testimonial-card
+) {
+  border-color: #2a3949;
+  background-color: #152332;
+}
+
+html[data-theme="dark"] body.focus-site :is(.focus-service, .focus-news-card, .focus-testimonial-card) {
+  box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .2);
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured .bg-steel-50,
+html[data-theme="dark"] body.focus-site .focus-captured .section.bg-steel-50,
+html[data-theme="dark"] body.focus-site .focus-captured .section-tight.bg-steel-50 {
+  background-color: #111e2b !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured .on-dark:not(:first-of-type) {
+  background-color: #0b2235 !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured nav[aria-label="On this page"] {
+  background-color: rgba(9, 19, 30, 0.92) !important;
+  border-color: #2a3949 !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured nav[aria-label="On this page"] a {
+  color: #dce6ef !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured nav[aria-label="On this page"] a:hover {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured [class*="bg-steel-200"],
+html[data-theme="dark"] body.focus-site .focus-captured [class*="bg-steel-100"] {
+  background-color: #1a2a39 !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured .on-dark :is(h1, h2, h3, h4, p, li, a, span, [class*="text-steel-"], [class*="text-navy-"]) {
+  color: inherit !important;
+}
+
+html[data-theme="dark"] body.focus-site :is(.focus-header, .focus-footer) {
+  background-color: #07111b;
 }
