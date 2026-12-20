@@ -1,4 +1,4 @@
-﻿"""Present the Focus CFS archive and CMS content in the redesigned public site."""
+"""Present the Focus CFS archive and CMS content in the redesigned public site."""
 
 from hashlib import sha256
 from html import escape
@@ -155,7 +155,7 @@ def plain_language_copy(content, path):
             content = content[:overview.start()] + section + content[overview.end():]
         content = content.replace('Good to know', 'Collection guidance')
         content = content.replace('>Related</p>', '>Explore services</p>')
-        content = content.replace('KEBS, KRA and KPS', 'KRA · KEBS · KPS')
+        content = content.replace('KEBS, KRA and KPS', 'KRA | KEBS | KPS')
         if slug == 'container-handling':
             content = content.replace('What happens if my Delivery Order expires before I process my gate pass?',
                                       'What should I do if my Delivery Order expires before I get a gate pass?')
@@ -419,7 +419,8 @@ def service_get_started_section(content, path):
 def footer():
     columns = (
         ('Explore', [('/about', 'About Focus CFS'), ('/services', 'Services'),
-                     ('/facilities', 'Facilities'), ('/contact', 'Contact')]),
+                     ('/facilities', 'Facilities'), ('https://app.algolytech.com', 'Track & Trace'),
+                     ('/contact', 'Contact')]),
         ('Resources', [('/tracking', 'Shipment enquiry'), ('/quote', 'Request a quote'),
                        ('/faqs', 'FAQs')]),
         ('Useful links', [

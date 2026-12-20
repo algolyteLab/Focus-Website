@@ -580,10 +580,130 @@ html[data-theme="dark"] body.focus-site .focus-captured [class*="bg-steel-100"] 
   background-color: #1a2a39 !important;
 }
 
+html[data-theme="dark"] body.focus-site .focus-captured :is(h1, h2, h3),
+html[data-theme="dark"] body.focus-site .focus-captured :is(.text-h2, .text-h3, .text-h4) {
+  color: #e7c26a !important;
+}
+
 html[data-theme="dark"] body.focus-site .focus-captured .on-dark :is(h1, h2, h3, h4, p, li, a, span, [class*="text-steel-"], [class*="text-navy-"]) {
   color: inherit !important;
 }
 
+html[data-theme="dark"] body.focus-site .focus-captured .on-dark :is(h1, h2, h3),
+html[data-theme="dark"] body.focus-site .focus-captured .on-dark :is(.text-h2, .text-h3, .text-h4) {
+  color: #f0cf7a !important;
+}
+
 html[data-theme="dark"] body.focus-site :is(.focus-header, .focus-footer) {
   background-color: #07111b;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured .group\/point {
+  background-color: #152332 !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured .group\/point:hover {
+  background-color: #1a2c3d !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured .group\/point .text-steel-100 {
+  color: rgba(231, 194, 106, 0.18) !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured .group\/point:hover .text-steel-100 {
+  color: rgba(231, 194, 106, 0.30) !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured .group\/point .text-navy-950,
+html[data-theme="dark"] body.focus-site .focus-captured .group\/point .text-navy-900 {
+  color: #f2f6fa !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured .group\/point p.text-steel-700 {
+  color: #c2ced9 !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured .bg-steel-200 {
+  background-color: #2a3949 !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-dropdown {
+  background: #152332 !important;
+  border-color: #2a3949 !important;
+  box-shadow: 0 1rem 2.25rem rgba(0, 0, 0, .35) !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-dropdown-label {
+  color: #a9b7c5 !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-dropdown a {
+  color: #edf3f8 !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-dropdown a:hover,
+html[data-theme="dark"] body.focus-site .focus-dropdown a:focus-visible {
+  color: #f0cf7a !important;
+  background: #1a2c3d !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-dropdown a::after {
+  background: #f0cf7a !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-dropdown {
+  background: #152332 !important;
+  border-color: #2a3949 !important;
+  box-shadow: 0 1rem 2.25rem rgba(0, 0, 0, .35) !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-dropdown-label {
+  color: #a9b7c5 !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-dropdown a {
+  color: #edf3f8 !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-dropdown a:hover,
+html[data-theme="dark"] body.focus-site .focus-dropdown a:focus-visible {
+  color: #f0cf7a !important;
+  background: #1a2c3d !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-dropdown a::after {
+  background: #f0cf7a !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured [class*="text-[4.5rem]"] {
+  display: none !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured .group\/card {
+  background-color: #152332 !important;
+  border-color: #2a3949 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured .group\/card:hover {
+  background-color: #182a3a !important;
+  border-color: #3a5a72 !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured .group\/card [data-slot="card-icon"] {
+  background: #1a2c3d !important;
+  border-color: #35516a !important;
+  color: #f0cf7a !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured .group\/card .font-mono {
+  color: #f0cf7a !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured .group\/card [data-slot="separator"] {
+  background-color: #2f4356 !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured .group\/point .eyebrow {
+  color: #f0cf7a !important;
 }
