@@ -202,7 +202,7 @@
   }
 
   body.focus-site main .focus-captured > section:first-of-type.on-dark:not(.focus-hero) .shell > .mt-7.max-w-3xl {
-    width: 100%;
+    width: min(100%, calc(100vw - 4.5rem)) !important;
     max-width: 42rem !important;
   }
 
@@ -779,6 +779,168 @@ html[data-theme="dark"] body.focus-site .focus-services-home .focus-service:is(:
 html[data-theme="dark"] body.focus-site :is(.focus-agencies-logos, .focus-organizations) img[src$="/kra.png"] {
   filter: invert(1) hue-rotate(180deg) saturate(1.15) !important;
   opacity: .96 !important;
+}
+
+/* Keep captured page layouts comfortable on narrow touch screens. */
+@media (max-width: 48rem) {
+  body.focus-site main .focus-captured > section:first-of-type.on-dark:not(.focus-hero) .shell {
+    width: auto;
+    max-width: none;
+    margin-inline: 1.25rem;
+  }
+
+  body.focus-site main .focus-captured > section:first-of-type.on-dark:not(.focus-hero) .shell > .mt-7.max-w-3xl {
+    width: 100%;
+    max-width: 42rem !important;
+  }
+
+  body.focus-site main .focus-captured > section:first-of-type.on-dark:not(.focus-hero) .shell h1 {
+    max-width: calc(100vw - 4.5rem) !important;
+    font-size: clamp(2rem, 8vw, 2.35rem) !important;
+    line-height: 1.08 !important;
+    overflow-wrap: anywhere;
+  }
+
+  body.focus-site main .focus-captured > section:first-of-type.on-dark:not(.focus-hero) .shell .text-lead {
+    width: 100%;
+    max-width: calc(100vw - 4.5rem) !important;
+    min-width: 0;
+    font-size: 1rem !important;
+    line-height: 1.65 !important;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  body.focus-site main .focus-captured > section[data-focus-service-hero] .focus-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, calc(100vw - 4.5rem));
+  }
+
+  body.focus-site main .focus-captured > section[data-focus-service-hero] .focus-actions > a {
+    width: 100%;
+    min-height: 2.75rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  body.focus-site main .focus-captured .section {
+    padding-top: clamp(3rem, 8vw, 4.5rem) !important;
+    padding-bottom: clamp(3rem, 8vw, 4.5rem) !important;
+  }
+
+  body.focus-site main .focus-captured :is(h1, h2) {
+    max-width: 100%;
+    text-wrap: balance;
+  }
+
+  :is(.focus-site, body.flex.min-h-full.flex-col) .focus-captured [class*="grid-cols-"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  :is(.focus-site, body.flex.min-h-full.flex-col) .focus-captured [class~="p-8"],
+  :is(.focus-site, body.flex.min-h-full.flex-col) .focus-captured [class~="p-7"] {
+    padding: 1.25rem !important;
+  }
+
+  .focus-captured #overview dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .2rem;
+  }
+
+  .focus-captured #overview dl > div > dt {
+    width: auto;
+    white-space: normal;
+  }
+
+  .focus-responsible-operations-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .focus-responsible-operations-photo {
+    aspect-ratio: 16 / 10;
+  }
+
+  body.focus-site main .focus-captured > section[data-focus-service-hero] .shell h1 {
+    max-width: none !important;
+    font-size: clamp(.95rem, 4.8vw, 1.5rem) !important;
+    line-height: 1.15 !important;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 24rem) {
+  body.focus-site main .focus-captured > section[data-focus-service-hero] .shell h1 {
+    font-size: clamp(.85rem, 4.5vw, 1rem) !important;
+  }
+
+  .focus-header-row {
+    gap: .5rem !important;
+  }
+
+  .focus-header .focus-brand img {
+    width: min(7rem, calc(100vw - 7rem)) !important;
+  }
+
+  .focus-safety-measures li {
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: .55rem;
+  }
+
+  .focus-mobile-drawer {
+    width: min(92vw, 22rem);
+  }
+}
+
+/* Reserve explicit space for both mobile header controls at phone widths. */
+@media (max-width: 48rem) {
+  .focus-header .focus-header-row {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 2.5rem 2.5rem !important;
+    justify-content: initial !important;
+    column-gap: .5rem !important;
+  }
+
+  .focus-header .focus-brand {
+    min-width: 0;
+  }
+
+  .focus-header .focus-brand img {
+    width: clamp(7.25rem, 32vw, 8.5rem) !important;
+    max-width: 100%;
+    height: auto !important;
+  }
+
+  .focus-header .focus-mobile-burger,
+  .focus-header .focus-theme-toggle {
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+    margin: 0 !important;
+    justify-self: end;
+  }
+
+  body.focus-site main .focus-captured > nav[aria-label="On this page"] .shell {
+    position: relative;
+  }
+
+  body.focus-site main .focus-captured > nav[aria-label="On this page"] .shell::after {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 1.25rem;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .95));
+    content: "";
+    pointer-events: none;
+  }
+
+  body.focus-site main .focus-captured > nav[aria-label="On this page"] ul {
+    scroll-padding-inline: .5rem;
+    overscroll-behavior-inline: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  html[data-theme="dark"] body.focus-site main .focus-captured > nav[aria-label="On this page"] .shell::after {
+    background: linear-gradient(90deg, transparent, rgba(9, 19, 30, .96));
+  }
 }
 
 
