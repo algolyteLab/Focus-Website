@@ -3,6 +3,448 @@ const menuButton = header.querySelector('.focus-toggle');
 const groups = [...header.querySelectorAll('.focus-group')];
 header.dataset.interactive = '';
 
+const serviceMain = document.querySelector('main');
+if (serviceMain && location.pathname.startsWith('/services/')) {
+  const replaceExact = (selector, before, after) => {
+    serviceMain.querySelectorAll(selector).forEach((node) => {
+      if (node.textContent.trim() === before) node.textContent = after;
+    });
+  };
+  serviceMain.querySelectorAll('[data-slot="card-title"]').forEach((title) => {
+    const label = title.textContent.trim();
+    if (/^Customs (?:Release|clearance)$/i.test(label)
+      || (location.pathname === '/services/container-handling'
+        && /^(Import & Transit Container Management|Container Storage|Customs Release|Customs clearance|Controlled Container Release|Container Collection Checks)$/i.test(label))) {
+      const card = title.closest('[data-slot="card"]');
+      (card?.parentElement?.classList.contains('reveal') ? card.parentElement : card)?.remove();
+    }
+  });
+  replaceExact('dt, h3, p, span', 'On-site Agencies', 'Government Agencies');
+  replaceExact('dt, h3, p, span', 'On-site agencies', 'Government Agencies');
+  serviceMain.querySelectorAll('h3').forEach((heading) => {
+    const card = heading.closest('[data-slot="card"]');
+    const description = card?.querySelector('[data-slot="card-description"]');
+    const label = heading.textContent.trim().toLowerCase();
+    if (!description) return;
+    if (label === 'strategic location') {
+      heading.textContent = 'Strategic Location';
+      description.textContent = 'Strategically located less than 800 metres from Mombasa Port Gate 18, our terminal provides easy port access and facilitates seamless cargo movement.';
+    } else if (label === 'government agencies') {
+      description.textContent = 'Customs and other relevant government agencies carry out the required cargo verification and inspection.';
+    } else if (label === 'secure operations') {
+      heading.textContent = 'Secure Operations';
+      description.textContent = 'Controlled site access, CCTV monitoring and supervised terminal operations support secure cargo handling and storage.';
+    }
+  });
+  serviceMain.querySelectorAll('p, div, span, dd').forEach((node) => {
+    if (node.children.length) return;
+    const value = node.textContent
+      .replace(/dedicated vehicle terminal/gi, 'designated vehicle terminal')
+      .replace(/dedicated Focus CFS terminal/gi, 'designated Focus CFS terminal')
+      .replace(/KRA\s*\|\s*KEBS\s*\|\s*KPS(?!\s*\|\s*KEPHIS)/gi, 'KRA | KEBS | KPS | KEPHIS');
+    if (location.pathname === '/services/motor-vehicle-transfer'
+      && /^Our designated vehicle terminal supports vehicle transfer, recorded (?:receipt|entry), separate storage and authorised release\.$/i.test(value)) {
+      node.textContent = 'Our dedicated vehicle terminal ensures secure, efficient transfers and enhanced documentation.';
+    } else {
+      node.textContent = value;
+    }
+  });
+  const capabilityGrid = serviceMain.querySelector('#capabilities .mt-12.grid');
+  if (capabilityGrid) {
+    capabilityGrid.classList.remove('lg:grid-cols-3', 'lg:grid-cols-4');
+    capabilityGrid.classList.add('lg:grid-cols-2');
+  }
+  const editorialPlans = {
+    'reefer-handling': {
+      serviceTitle: 'Reefer Container Handling',
+      overviewHeading: 'Reefer container handling for temperature-sensitive cargo',
+      capHeading: 'Reefer Handling Capabilities',
+      processHeading: 'Reefer Handling Process',
+      processSummary: 'Reefer containers are transferred, documented and positioned in designated areas, with electrical connections arranged where required.',
+      capabilities: [
+        ['Port & Terminal Operations', 'We coordinate efficient reefer container transfers from the Port of Mombasa to our facility.'],
+        ['Designated Reefer Storage', 'Containers are positioned in designated reefer areas with access to 36 plug-in points.'],
+        ['Documentation & Verification', 'Shipment and container details are recorded and verified to support accurate cargo identification and handling.'],
+        ['Reefer Connection Arrangements', 'Electrical connections are arranged for reefer containers requiring power supply.'],
+      ],
+      steps: [
+        ['Pre-arrival Documentation', 'Shipment details, arrival information and handling requirements are agreed with appointed agents ahead of arrival.'],
+        ['Transfer to Focus CFS', 'Reefer containers are transferred from the Port of Mombasa to our facility.'],
+        ['Container Entry & Reefer Positioning', 'Each container is received, documented and allocated a designated reefer position. Electrical connections are arranged where applicable.'],
+        ['Documentation & Verification', 'Container details and applicable documentation are verified in line with operational and regulatory requirements.'],
+      ],
+      operationsTitle: 'Reefer Handling Infrastructure',
+      operationsIntro: 'Our reefer handling infrastructure supports designated container positioning and electrical connection arrangements.',
+      equipment: ['Designated reefer handling area.', '36 reefer container plug-in points.', 'Controlled container access and positioning.', 'Shipment documentation and verification procedures.'],
+      security: ['CCTV monitoring across the yard.', 'Manned access control for reefer handling areas.', 'Controlled terminal access.', 'Supervised reefer container handling and storage.'],
+    },
+    'project-cargo': {
+      serviceTitle: 'Project Cargo Handling',
+      overviewHeading: 'Handling and staging for heavy and complex cargo',
+      capHeading: 'Project Cargo Handling Capabilities',
+      processHeading: 'Project Cargo Handling Process',
+      processSummary: 'Project cargo is assessed, transferred, received and positioned according to its handling and staging requirements.',
+      capabilities: [
+        ['Port & Terminal Operations', 'We coordinate cargo transfers and staging arrangements for heavy and complex consignments.'],
+        ['Consignment Assessment & Planning', 'Cargo dimensions, weight and lifting points are assessed to determine suitable handling requirements.'],
+        ['Designated Cargo Staging', 'Project cargo is positioned in designated yard areas according to consignment-specific requirements.'],
+        ['Documentation & Verification', 'Cargo details and relevant documentation are managed and verified with appointed agents.'],
+      ],
+      steps: [
+        ['Pre-arrival Cargo Assessment', 'Cargo dimensions, weight, lifting points and expected arrival details are reviewed before transfer.'],
+        ['Handling & Staging Plan', 'Equipment, access and designated staging requirements are assessed for each consignment.'],
+        ['Cargo Transfer & Yard Placement', 'Cargo is transferred to Focus CFS, received and positioned in a designated staging area.'],
+        ['Documentation & Verification', 'Cargo details and applicable documentation are checked in line with operational and regulatory requirements.'],
+      ],
+      operationsTitle: 'Infrastructure for Project Cargo Operations',
+      operationsIntro: 'Our operational infrastructure supports the handling, positioning and staging of heavy and complex consignments.',
+      equipment: ['Designated cargo staging areas.', 'Handling equipment suited to heavy and specialist loads.', 'Planned cargo access and transfer arrangements.', 'Controlled facility access and supervised operations.'],
+      security: ['Perimeter wall and electric fencing.', 'CCTV monitoring of cargo movements within the facility.', 'Manned security gates.', 'Supervised cargo handling and storage operations.'],
+    },
+    'out-of-gauge-cargo': {
+      serviceTitle: 'Out-of-Gauge (OOG) Cargo Handling',
+      overviewHeading: 'Handling and staging for out-of-gauge cargo',
+      capHeading: 'Out-of-Gauge Cargo Handling Capabilities',
+      processHeading: 'Out-of-Gauge Cargo Handling Process',
+      processSummary: 'Out-of-gauge cargo is assessed, transferred, received and positioned according to its dimensions and handling requirements.',
+      capabilities: [
+        ['Port & Terminal Operations', 'We coordinate the transfer of out-of-gauge cargo from the Port of Mombasa to our facility.'],
+        ['Cargo Measurement & Assessment', 'Cargo dimensions, weight and lifting details are reviewed to determine suitable handling requirements.'],
+        ['Designated Open-yard Staging', 'Out-of-gauge cargo is positioned in designated open-yard areas according to its dimensions and handling requirements.'],
+        ['Documentation & Verification', 'Cargo details and applicable documentation are managed and verified with appointed agents.'],
+      ],
+      steps: [
+        ['Cargo Measurement & Assessment', 'Cargo dimensions, weight and lifting details are reviewed before handling arrangements are confirmed.'],
+        ['Load-specific Handling Plan', 'Staging space, handling equipment and access requirements are assessed for each load.'],
+        ['Port Transfer & Cargo Placement', 'Cargo is transferred from the Port of Mombasa, received and positioned in a suitable staging area.'],
+        ['Documentation & Verification', 'Cargo details and applicable documentation are checked in line with operational and regulatory requirements.'],
+      ],
+      operationsTitle: 'Infrastructure for Out-of-Gauge Cargo',
+      operationsIntro: 'Our infrastructure supports the handling, positioning and staging of cargo beyond standard container dimensions.',
+      equipment: ['Designated open-yard staging areas.', 'Space suited to varying cargo dimensions.', 'Handling equipment appropriate to cargo requirements.', 'Controlled facility access and supervised operations.'],
+      security: ['CCTV monitoring of yard movements.', 'Manned security gates.', 'Controlled facility access.', 'Supervised cargo handling and storage.'],
+    },
+    warehousing: {
+      serviceTitle: 'Warehousing',
+      overviewHeading: 'Covered storage for palletised and loose cargo',
+      capHeading: 'Warehousing Capabilities',
+      processHeading: 'Warehousing Process',
+      processSummary: 'Cargo is received, documented, positioned and managed through organised warehouse operations.',
+      capabilities: [
+        ['Cargo Receipt & Terminal Operations', 'We receive, inspect and record accepted cargo entering our warehouse facility.'],
+        ['Designated Cargo Storage', 'Palletised and loose cargo are positioned in designated covered storage areas according to their requirements.'],
+        ['Documentation & Inventory Control', 'Cargo records support accurate identification, stock tracking and storage management.'],
+        ['Cargo Handling & Preparation', 'Stored goods are organised and prepared for authorised collection or onward movement.'],
+      ],
+      steps: [
+        ['Cargo Receipt & Inspection', 'Cargo is received, inspected and recorded upon arrival at the facility.'],
+        ['Designated Storage', 'Goods are positioned in designated warehouse areas according to their storage requirements.'],
+        ['Inventory Records', 'Cargo details and storage records are maintained to support identification and inventory tracking.'],
+        ['Cargo Preparation & Dispatch Planning', 'Cargo is prepared according to authorised collection or onward movement instructions.'],
+      ],
+      operationsTitle: 'Warehousing Infrastructure',
+      operationsIntro: 'Our warehouse infrastructure supports covered cargo storage, organised positioning and inventory management.',
+      equipment: ['Covered storage for accepted palletised and loose cargo.', 'Designated warehouse storage areas.', 'Cargo receipt and dispatch recording procedures.', 'Controlled site access and supervised operations.'],
+      security: ['Warehouse located within the walled and electric-fenced perimeter.', 'Manned access control at facility gates.', 'CCTV monitoring within the facility.', 'Supervised cargo handling and storage operations.'],
+    },
+    'loose-cargo': {
+      serviceTitle: 'Loose Cargo (LCL) Handling',
+      overviewHeading: 'Less-than-container-load cargo handling',
+      capHeading: 'LCL Cargo Handling Capabilities',
+      processHeading: 'LCL Handling Process',
+      processSummary: 'LCL cargo is received, unloaded, sorted and positioned in designated storage areas.',
+      capabilities: [
+        ['Container Handling & Unloading', 'Shared containers are received and unloaded to facilitate individual consignment identification.'],
+        ['Consignment Sorting & Storage', 'Cargo is sorted by recipient or reference and positioned in designated storage areas.'],
+        ['Documentation & Verification', 'Shipment details and cargo records are maintained to support accurate consignment identification and verification.'],
+        ['Cargo Handling & Preparation', 'Individual consignments are organised and prepared for authorised collection or onward movement.'],
+      ],
+      steps: [
+        ['Shared Container Receipt', 'Shared containers are received and recorded at the facility.'],
+        ['Container Unloading', 'Containers are unloaded and individual consignments identified.'],
+        ['Consignment Sorting & Storage', 'Each consignment is documented, sorted by recipient or reference and positioned in the designated LCL storage area.'],
+        ['Documentation & Verification', 'Shipment details and applicable documentation are checked in line with operational and regulatory requirements.'],
+      ],
+      operationsTitle: 'Infrastructure for Loose Cargo Operations',
+      operationsIntro: 'Our infrastructure supports shared-container unloading, consignment sorting and organised cargo storage.',
+      equipment: ['Designated LCL and warehouse storage areas.', 'Consignment identification and documentation procedures.', 'Segregated cargo handling where required.', 'Controlled cargo handling and storage areas.'],
+      security: ['Cargo handling within the controlled facility perimeter.', 'CCTV monitoring of cargo handling and storage areas.', 'Manned security gates.', 'Supervised cargo sorting and storage operations.'],
+    },
+    'export-cargo': {
+      serviceTitle: 'Export Cargo Handling',
+      overviewHeading: 'Export cargo preparation and handling',
+      capHeading: 'Export Cargo Handling Capabilities',
+      processHeading: 'Export Cargo Handling Process',
+      processSummary: 'Export cargo is received, documented, staged and prepared for transfer to the Port of Mombasa.',
+      capabilities: [
+        ['Port & Terminal Operations', 'We coordinate export cargo preparation and transfer arrangements for onward movement to the Port of Mombasa.'],
+        ['Cargo Receipt & Verification', 'Export consignments are received, inspected and recorded at the facility.'],
+        ['Cargo Staging & Consolidation', 'Cargo is staged or consolidated according to shipment requirements and the export plan.'],
+        ['Documentation & Verification', 'Export shipment details and applicable documentation are managed with appointed clearing and shipping agents.'],
+      ],
+      steps: [
+        ['Pre-arrival Documentation', 'Shipment details and required documentation are coordinated with appointed agents before cargo arrives.'],
+        ['Export Cargo Receipt', 'Each consignment is received, inspected and recorded at the facility.'],
+        ['Staging & Consolidation', 'Cargo is positioned, staged or consolidated according to the shipment plan.'],
+        ['Documentation & Transfer Checks', 'Applicable documents and transfer requirements are verified before cargo is prepared for onward movement.'],
+      ],
+      operationsTitle: 'Export Operations Infrastructure',
+      operationsIntro: 'Our infrastructure supports export cargo receipt, staging, consolidation and preparation for port transfer.',
+      equipment: ['Controlled cargo receipt and dispatch procedures.', 'Covered storage and designated staging areas.', 'Cargo documentation and operational management.', 'Designated areas for cargo preparation and consolidation.'],
+      security: ['Export cargo handled within the walled and electric-fenced perimeter.', 'CCTV monitoring of cargo staging and handling areas.', 'Manned gate access control.', 'Supervised cargo receipt, handling and dispatch operations.'],
+    },
+  };
+  const plan = editorialPlans[location.pathname.split('/').filter(Boolean).at(-1)];
+  if (plan) {
+    const pageHeading = serviceMain.querySelector('h1');
+    if (pageHeading) pageHeading.textContent = plan.serviceTitle;
+    const overviewHeading = serviceMain.querySelector('#overview h2');
+    if (overviewHeading) overviewHeading.textContent = plan.overviewHeading;
+    const capabilities = serviceMain.querySelector('#capabilities');
+    const capabilityHeading = capabilities?.querySelector('h2');
+    if (capabilityHeading) capabilityHeading.textContent = plan.capHeading;
+    const capabilityCards = [...(capabilities?.querySelectorAll('[data-slot="card"]') || [])];
+    capabilityCards.forEach((card, index) => {
+      const item = plan.capabilities[index];
+      if (!item) {
+        (card.parentElement?.classList.contains('reveal') ? card.parentElement : card).remove();
+        return;
+      }
+      const title = card.querySelector('[data-slot="card-title"]');
+      const description = card.querySelector('[data-slot="card-description"]');
+      if (title) title.textContent = item[0];
+      if (description) description.textContent = item[1];
+    });
+
+    const process = serviceMain.querySelector('#process');
+    const processHeading = process?.querySelector('h2');
+    if (processHeading) processHeading.textContent = plan.processHeading;
+    const summary = process?.querySelector('.text-lead');
+    if (summary) summary.textContent = plan.processSummary;
+    const processSteps = [...(process?.querySelectorAll('article.group\\/step') || [])];
+    processSteps.forEach((step, index) => {
+      const item = plan.steps[index];
+      if (!item) {
+        step.remove();
+        return;
+      }
+      const title = step.querySelector('h3');
+      const description = step.querySelector('p');
+      if (title) title.textContent = item[0];
+      if (description) description.textContent = item[1];
+    });
+
+    const operations = serviceMain.querySelector('#operations');
+    if (operations) {
+      const eyebrow = operations.querySelector('.eyebrow');
+      const heading = operations.querySelector('h2');
+      if (eyebrow) eyebrow.textContent = 'Infrastructure & Security';
+      if (heading) {
+        heading.textContent = plan.operationsTitle;
+        let intro = operations.querySelector('[data-editorial-infrastructure-intro]');
+        if (!intro) {
+          intro = document.createElement('p');
+          intro.dataset.editorialInfrastructureIntro = '';
+          intro.className = 'mt-5 max-w-3xl text-[0.9375rem] leading-relaxed text-steel-300';
+          heading.insertAdjacentElement('afterend', intro);
+        }
+        intro.textContent = plan.operationsIntro;
+      }
+      operations.querySelectorAll('h3').forEach((subheading) => {
+        const label = subheading.textContent.trim().toLowerCase();
+        const list = subheading.parentElement?.querySelector('ul');
+        const items = label.includes('infrastructure') ? plan.equipment : label.includes('cargo security') ? plan.security : null;
+        if (!list || !items) return;
+        [...list.querySelectorAll('li')].forEach((item, index) => {
+          if (items[index]) {
+            const text = item.querySelector('span:last-child');
+            if (text) text.textContent = items[index];
+          } else item.remove();
+        });
+      });
+    }
+  }
+  if (location.pathname === '/services/motor-vehicle-transfer') {
+    const capabilityCards = serviceMain.querySelectorAll('#capabilities [data-slot="card"]');
+    capabilityCards.forEach((card) => {
+      const title = card.querySelector('[data-slot="card-title"]');
+      const description = card.querySelector('[data-slot="card-description"]');
+      if (!title || !description) return;
+      const label = title.textContent.trim();
+      if (label === 'Port-to-Terminal Vehicle Transfer') {
+        title.textContent = 'Port & Terminal Operations';
+        description.textContent = 'We ensure efficient vehicle transfers from the Port of Mombasa to our terminal through enhanced documentation processes.';
+      } else if (label === 'Dedicated Vehicle Storage') {
+        title.textContent = 'Designated Vehicle Storage';
+        description.textContent = 'Vehicles are positioned in designated storage areas within our 3,000-unit capacity terminal.';
+      } else if (['Recorded Vehicle Receipt and Release', 'Recorded Vehicle Receipt and Collection', 'Recorded Vehicle Entry and Collection', 'Vehicle Documentation & Verification'].includes(label)) {
+        title.textContent = 'Documentation & Verification';
+        description.textContent = 'Vehicle details and relevant documentation are recorded and verified to support accurate vehicle identification and tracking.';
+      } else if (['Authorised Vehicle Release', 'Vehicle Collection Checks'].includes(label)) {
+        title.textContent = 'Vehicle Security';
+        description.textContent = 'Controlled access and supervised vehicle movements support secure handling and storage.';
+      } else if (['Vehicle Documentation and Release Checks', 'Vehicle Documentation Checks', 'Service for Vehicle Importers and Fleets'].includes(label)) {
+        const wrapper = card.parentElement?.classList.contains('reveal') ? card.parentElement : card;
+        wrapper.remove();
+      }
+    });
+    const processSummary = serviceMain.querySelector('#process .text-lead');
+    if (processSummary) {
+      processSummary.textContent = 'Vehicles are transferred to our designated terminal, documented and positioned in allocated storage areas under controlled terminal operations.';
+    }
+    const processSteps = [...serviceMain.querySelectorAll('#process article.group\\/step')];
+    const steps = [
+      ['Pre-transfer Documentation', 'Vehicle and shipment details are documented and transfer plans agreed with appointed agents.'],
+      ['Transfer to Focus CFS', 'Vehicles are transferred from the Port of Mombasa to our designated terminal.'],
+      ['Terminal Entry & Yard Placement', 'Each vehicle is received, documented and assigned a designated storage position.'],
+      ['Documentation & Verification', 'Vehicle details and applicable documentation are verified to support accurate records and secure terminal operations.'],
+    ];
+    processSteps.forEach((step, index) => {
+      if (index >= steps.length) {
+        step.remove();
+        return;
+      }
+      const heading = step.querySelector('h3');
+      const description = step.querySelector('p');
+      if (heading) heading.textContent = steps[index][0];
+      if (description) description.textContent = steps[index][1];
+    });
+  }
+  if (location.pathname === '/services/container-handling') {
+    replaceExact('h3', 'Container Receipt & Recording', 'Port & Terminal Operations');
+    replaceExact('h3', 'Pre-arrival Planning', 'Pre-arrival Documentation');
+    replaceExact('span, p, li', 'On-site agency support.', 'On site Government Agencies');
+    replaceExact('span, p, li', 'On-site agency support', 'On site Government Agencies');
+    serviceMain.querySelectorAll('h3').forEach((heading) => {
+      const label = heading.textContent.trim();
+      if (/^(Container Collection Checks|Authorised Release)$/i.test(label)) {
+        const block = heading.closest('[data-slot="card"], .group\\/point, article, li') || heading.parentElement;
+        block?.remove();
+      }
+      const card = heading.closest('[data-slot="card"]');
+      const description = card?.querySelector('[data-slot="card-description"]');
+      if (!description) return;
+      if (/documentation.*verification|verification.*documentation/i.test(label)) {
+        description.textContent = 'General cargo is placed at the terminal for verification, then released to the importer by Customs.';
+      } else if (/government agencies/i.test(label)) {
+        description.textContent = 'Customs and other relevant government agencies carry out the required cargo verification and inspection.';
+      } else if (/secure operations/i.test(label)) {
+        description.textContent = 'Cargo documentation and gate passes are verified by Customs to ensure compliance and secure cargo handling';
+      }
+    });
+    serviceMain.querySelectorAll('span').forEach((node) => {
+      const value = node.textContent.trim();
+      if (value === 'Verification of release documentation and gate passes. Supervised cargo handling and release procedures.') {
+        node.textContent = 'Verification of cargo documentation and gate passes, alongside supervised cargo handling and efficient terminal operations.';
+      }
+    });
+    serviceMain.querySelectorAll('[data-slot="card-description"]').forEach((description) => {
+      if (description.textContent.trim() === 'Strategically positioned road access facilitates the onward movement of cargo to inland destinations.') {
+        description.textContent = 'Government agencies, including KEPHIS, support cargo verification and inspection at the terminal.';
+      }
+    });
+    serviceMain.querySelectorAll('[data-slot="card-title"]').forEach((title) => {
+      const card = title.closest('[data-slot="card"]');
+      const description = card?.querySelector('[data-slot="card-description"]');
+      if (!description) return;
+      if (title.textContent.trim() === 'Port & Terminal Operations') {
+        description.textContent = 'We ensure enhanced documentation processes and efficient transfer of cargo from the port to our terminal.';
+      } else if (/designated yard storage/i.test(title.textContent)) {
+        description.textContent = 'Containers are positioned in designated storage areas to ensure organised stacking and efficient loading.';
+      } else if (/inland|location/i.test(title.textContent)
+        || /Port of Mombasa.*road connections to inland/i.test(description.textContent)) {
+        description.textContent = 'Strategically located less than 800 metres from Mombasa Port Gate 18, our terminal provides easy port access and facilitates seamless cargo movement.';
+      } else if (/security|secure operations/i.test(title.textContent)) {
+        description.textContent = 'Cargo documentation and gate passes are verified by Customs to ensure compliance and secure cargo handling';
+      } else if (/yard/i.test(title.textContent)) {
+        description.textContent = 'Dedicated yard operations support efficient loading and organised stacking.';
+      }
+    });
+    serviceMain.querySelectorAll('#process h3').forEach((heading) => {
+      if (/^Authorised Release$/i.test(heading.textContent.trim())) {
+        (heading.closest('[data-slot="card"], .group\\/point, article, li') || heading.parentElement)?.remove();
+      } else if (/^Verification & Clearance$/i.test(heading.textContent.trim())) {
+        const block = heading.closest('[data-slot="card"], .group\\/point, article, li') || heading.parentElement;
+        const description = block?.querySelector('p, [data-slot="card-description"]');
+        if (description) description.textContent = 'Cargo is presented for verification, with documentation support ahead of subsequent release by Customs.';
+      }
+    });
+    serviceMain.querySelectorAll('p').forEach((node) => {
+      const value = node.textContent.trim();
+      if (value.startsWith('From container receipt')) node.remove();
+      else if (value === 'Pre-arrival Planning') node.textContent = 'Pre-arrival Documentation';
+      else if (value === 'Containers are positioned in designated storage areas to ensure organised stacking and efficient retrieval.') {
+        node.textContent = 'Containers are positioned in designated storage areas to ensure organised stacking and efficient loading.';
+      }
+      else if (value.startsWith('Containers are placed at the terminal')) {
+        node.textContent = 'Containers are placed at the terminal for Customs verification and released to the importer by Customs after clearance by the relevant government agencies.';
+      }
+      else if (value.includes('Kipevu') && /transfer/i.test(value)) {
+        node.textContent = value
+          .replace(/our\s+Kipevu\s+facility/gi, 'our facility')
+          .replace(/Kipevu/gi, 'our facility')
+          .replace(/(?:our\s+){2,}facility(?:\s+facility)+/gi, 'our facility');
+      } else if (/^Containers are transferred from the Port of Mombasa/i.test(value)) {
+        node.textContent = value.replace(/(?:our\s+){2,}facility(?:\s+facility)+/gi, 'our facility');
+      } else if (value.includes('Required documentation and applicable cargo checks are managed before release')) {
+        node.textContent = 'General cargo is placed at the terminal for verification, then released to the importer by Customs.';
+      } else if (value.includes('Supervised cargo handling and release procedures')) {
+        node.textContent = value.replace('Verification of release documentation and gate passes. Supervised cargo handling and release procedures', 'Verification of cargo documentation and gate passes, alongside supervised cargo handling and efficient terminal operations.');
+      } else if (value.includes('To facilitate container collection, manage with your clearing agent or our operations team')) {
+        node.textContent = value.replace('To facilitate container collection, manage with your clearing agent or our operations team', 'To facilitate container collection, liaise with your clearing agent or our operations team');
+      } else if (value.includes('Manage with your clearing agent or our operations team')) {
+        node.textContent = value.replace('Manage with your clearing agent or our operations team', 'Liaise with your clearing agent or our operations team');
+      }
+    });
+    serviceMain.querySelectorAll('p').forEach((node) => {
+      if (/to facilitate container collection, manage with your clearing agent or our operations team to confirm the applicable documentation requirements\./i.test(node.textContent.trim())) {
+        node.textContent = 'To facilitate container collection, liaise with your clearing agent or our operations team to confirm the applicable documentation requirements.';
+      }
+    });
+    const processSummary = serviceMain.querySelector('#process .text-lead');
+    if (processSummary) {
+      processSummary.textContent = 'The Focus CFS team receives, records and positions containers, while assisting with documentation for verification and subsequent container release by Customs.';
+    }
+  }
+
+  const sectionNav = serviceMain.querySelector('nav[aria-label="On this page"]');
+  if (sectionNav) {
+    const links = [...sectionNav.querySelectorAll('a[href*="#"]')];
+    const sections = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+      .filter(Boolean);
+    const activate = (id) => links.forEach((link) => {
+      const current = link.hash.slice(1) === id;
+      link.classList.toggle('is-current-section', current);
+      if (current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    if (sections.length && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        const current = entries.filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (current) activate(current.target.id);
+      }, { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.15, 0.35, 0.6] });
+      sections.forEach((section) => observer.observe(section));
+      activate(location.hash ? decodeURIComponent(location.hash.slice(1)) : sections[0].id);
+    }
+  }
+
+  serviceMain.querySelectorAll('p, div, span, dd, dt, h1, h2, h3, h4, li').forEach((node) => {
+    if (node.children.length) return;
+    const dutyReceiptMarker = '__PRESERVE_DUTY_RECEIPT__';
+    const value = node.textContent
+      .replace(/Duty Receipt/gi, dutyReceiptMarker)
+      .replace(/\breceipt\b/gi, (word) => /^[A-Z]/.test(word) ? 'Entry' : 'entry')
+      .replace(/\bcoordinating\b/gi, (word) => /^[A-Z]/.test(word) ? 'Arranging' : 'arranging')
+      .replace(/\bcoordinated\b/gi, (word) => /^[A-Z]/.test(word) ? 'Arranged' : 'arranged')
+      .replace(/\bcoordination\b/gi, (word) => /^[A-Z]/.test(word) ? 'Planning' : 'planning')
+      .replace(/\bcoordinates\b/gi, (word) => /^[A-Z]/.test(word) ? 'Arranges' : 'arranges')
+      .replace(/\bcoordinate\b/gi, (word) => /^[A-Z]/.test(word) ? 'Arrange' : 'arrange')
+      .replaceAll(dutyReceiptMarker, 'Duty payment confirmation');
+    if (node.textContent !== value) node.textContent = value;
+  });
+}
+
 if (document.querySelector('.focus-hero')) {
   const homepageHeader = header.closest('.focus-header');
   const updateHeader = () => homepageHeader.toggleAttribute('data-scrolled', window.scrollY > 16);

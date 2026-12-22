@@ -114,6 +114,21 @@
   overflow-wrap: anywhere;
 }
 
+/* Keep service detail labels intact while values wrap in the second column. */
+.focus-captured #overview dl > div {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.focus-captured #overview dl > div > dt {
+  width: max-content;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
 @media (max-width: 65rem) {
   :is(.focus-site, body.flex.min-h-full.flex-col) :is(.focus-wrap, .shell) {
     width: auto;
@@ -690,6 +705,47 @@ html[data-theme="dark"] body.focus-site .focus-captured .group\/card:hover {
   border-color: #3a5a72 !important;
 }
 
+html[data-theme="dark"] body.focus-site .focus-captured #process [data-slot="card"],
+html[data-theme="dark"] body.focus-site .focus-captured #process [data-slot="card"]:hover {
+  background-color: #152332 !important;
+  color: #e7edf3 !important;
+  border-color: #2a3949 !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured #process [data-slot="card"]:hover :is(h3, p, span, li) {
+  color: inherit !important;
+}
+
+/* Process steps are articles with a hoverable inner panel, not card slots. */
+html[data-theme="dark"] body.focus-site .focus-captured #process article.group\/step > div {
+  color: #e7edf3 !important;
+  background-color: #152332 !important;
+  border-color: #2a3949 !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured #process article.group\/step:hover > div {
+  color: #e7edf3 !important;
+  background-color: #1a2c3d !important;
+  border-color: #3a5a72 !important;
+}
+
+html[data-theme="dark"] body.focus-site .focus-captured #process article.group\/step > div :is(h3, p, span, li),
+html[data-theme="dark"] body.focus-site .focus-captured #process article.group\/step:hover > div :is(h3, p, span, li) {
+  color: #e7edf3 !important;
+}
+
+body.focus-site main nav[aria-label="On this page"] a.is-current-section {
+  color: #0b1e2d !important;
+}
+
+body.focus-site main nav[aria-label="On this page"] a.is-current-section::after {
+  transform: scaleX(1) !important;
+}
+
+html[data-theme="dark"] body.focus-site main nav[aria-label="On this page"] a.is-current-section {
+  color: #fff !important;
+}
+
 html[data-theme="dark"] body.focus-site .focus-captured .group\/card [data-slot="card-icon"] {
   background: #1a2c3d !important;
   border-color: #35516a !important;
@@ -724,4 +780,5 @@ html[data-theme="dark"] body.focus-site :is(.focus-agencies-logos, .focus-organi
   filter: invert(1) hue-rotate(180deg) saturate(1.15) !important;
   opacity: .96 !important;
 }
+
 
