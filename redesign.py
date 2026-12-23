@@ -714,6 +714,20 @@ def footer():
     )
 
 
+def ampersands_in_titles(markup):
+    """Use ampersands in page and section titles without changing body copy."""
+    def replace_text(text):
+        return re.sub(r'\band\b', '&amp;', text, flags=re.I)
+
+    def replace_heading(match):
+        opening, body, closing = match.groups()
+        body = re.sub(r'>([^<]+)', lambda part: '>' + replace_text(part.group(1)), '>' + body)[1:]
+        return opening + body + closing
+
+    return re.sub(r'(?is)(<(?:h[1-6]|title)\b[^>]*>)(.*?)(</(?:h[1-6]|title)\s*>)',
+                  replace_heading, markup)
+
+
 def page_hero(label, title, body, picture='', alt='', home=False, proof_items=None):
     kicker = f'<p class="focus-kicker">{escape(label)}</p>'
     headline = '<br>'.join(escape(line) for line in title.splitlines())
@@ -1157,7 +1171,9 @@ class Redesign:
         main = rewrite_public_copy(main)
         if path.startswith('/services/'):
             main = service_language_copy(main)
+        main = ampersands_in_titles(main)
         title = rewrite_public_copy(title)
+        title = re.sub(r'\band\b', '&', title, flags=re.I)
         description = rewrite_public_copy(description)
         if path.startswith('/services/'):
             title = service_language_copy(title)
