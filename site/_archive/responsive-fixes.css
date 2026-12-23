@@ -869,6 +869,19 @@ html[data-theme="dark"] body.focus-site :is(.focus-agencies-logos, .focus-organi
     text-wrap: balance;
     overflow-wrap: break-word;
   }
+
+  /* Stack the About story badge so its "18+ / Years at Kipevu" label never collapses into a narrow column. */
+  body.focus-site main .focus-captured .on-dark.flex.items-center.gap-6.rounded-media {
+    margin-left: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+    gap: .75rem 1rem;
+    padding: 1rem;
+  }
+
+  body.focus-site main .focus-captured .on-dark.flex.items-center.gap-6.rounded-media > span[aria-hidden="true"] {
+    display: none;
+  }
 }
 
 @media (max-width: 24rem) {
@@ -921,27 +934,31 @@ html[data-theme="dark"] body.focus-site :is(.focus-agencies-logos, .focus-organi
     justify-self: end;
   }
 
+  /* Show every section link on phones instead of a clipped horizontal strip. */
+  body.focus-site main .focus-captured > nav[aria-label="On this page"] {
+    position: static;
+    padding: .5rem 1rem;
+    overflow-x: visible;
+  }
+
   body.focus-site main .focus-captured > nav[aria-label="On this page"] .shell {
     position: relative;
   }
 
   body.focus-site main .focus-captured > nav[aria-label="On this page"] .shell::after {
-    position: absolute;
-    inset: 0 0 0 auto;
-    width: 1.25rem;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .95));
-    content: "";
-    pointer-events: none;
+    display: none;
   }
 
   body.focus-site main .focus-captured > nav[aria-label="On this page"] ul {
+    flex-wrap: wrap;
+    overflow-x: visible;
     scroll-padding-inline: .5rem;
     overscroll-behavior-inline: contain;
     -webkit-overflow-scrolling: touch;
   }
 
-  html[data-theme="dark"] body.focus-site main .focus-captured > nav[aria-label="On this page"] .shell::after {
-    background: linear-gradient(90deg, transparent, rgba(9, 19, 30, .96));
+  body.focus-site main .focus-captured > nav[aria-label="On this page"] a {
+    min-height: 2.25rem;
   }
 }
 
