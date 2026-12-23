@@ -1,0 +1,23 @@
+import fs from 'fs';
+(async()=>{
+  const ver = await (await fetch('http://127.0.0.1:9222/json/version')).json();
+  const ws = new WebSocket(ver.webSocketDebuggerUrl);
+  let id=0; const pending=new Map();
+  const send=(method,params={},sessionId)=>new Promise((res,rej)=>{const msg={id:++id,method,params}; if(sessionId) msg.sessionId=sessionId; pending.set(id,{res,rej}); ws.send(JSON.stringify(msg));});
+  ws.addEventListener('message', (e)=>{const msg=JSON.parse(e.data); if(msg.id && pending.has(msg.id)){const p=pending.get(msg.id); pending.delete(msg.id); msg.error? p.rej(msg.error):p.res(msg.result);}});
+  await new Promise(r=>ws.addEventListener('open',r));
+  const {targetId} = await send('Target.createTarget',{url:'about:blank'});
+  const {sessionId} = await send('Target.attachToTarget',{targetId,flatten:true});
+  await send('Runtime.enable',{},sessionId);
+  await send('Page.enable',{},sessionId);
+  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:2,mobile:true},sessionId);
+  await send('Page.navigate',{url:'http://127.0.0.1:8424/services/container-handling'},sessionId);
+  await new Promise(r=>setTimeout(r,1600));
+  const click = await send('Runtime.evaluate',{expression:`(()=>{const b=document.querySelector('.focus-mobile-burger'); b.click(); return {expanded:b.getAttribute('aria-expanded'), drawerOpen:!!document.querySelector('.focus-mobile-drawer.open'), overlay:!!document.querySelector('.focus-mobile-overlay.open')};})()`,returnByValue:true},sessionId);
+  console.log('after open', click.result.value);
+  const drawer = await send('Runtime.evaluate',{expression:`(()=>{const d=document.querySelector('.focus-mobile-drawer'); const r=d.getBoundingClientRect(); const bad=[...d.querySelectorAll('a,summary,button,span')].filter(n=>{const rr=n.getBoundingClientRect(); return rr.width>0 && (rr.right>innerWidth+2||rr.left<-2);}).slice(0,8).map(n=>{const rr=n.getBoundingClientRect(); return {tag:n.tagName.toLowerCase(), text:(n.innerText||'').trim().slice(0,30), left:+rr.left.toFixed(1), right:+rr.right.toFixed(1), width:+rr.width.toFixed(1)};}); return {left:r.left,right:r.right,width:r.width, vw:innerWidth, overflow:r.right>innerWidth+2||r.left<-2, bad};})()`,returnByValue:true},sessionId);
+  console.log('drawer', JSON.stringify(drawer.result.value,null,2));
+  const close = await send('Runtime.evaluate',{expression:`(()=>{document.querySelector('.focus-mobile-close').click(); const b=document.querySelector('.focus-mobile-burger'); return {expanded:b.getAttribute('aria-expanded'), drawerOpen:!!document.querySelector('.focus-mobile-drawer.open')};})()`,returnByValue:true},sessionId);
+  console.log('after close', close.result.value);
+  ws.close();
+})().catch(e=>{console.error(e); process.exit(1);});

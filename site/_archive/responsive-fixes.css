@@ -862,16 +862,18 @@ html[data-theme="dark"] body.focus-site :is(.focus-agencies-logos, .focus-organi
   }
 
   body.focus-site main .focus-captured > section[data-focus-service-hero] .shell h1 {
-    max-width: none !important;
-    font-size: clamp(.95rem, 4.8vw, 1.5rem) !important;
-    line-height: 1.15 !important;
-    white-space: nowrap;
+    max-width: 100% !important;
+    font-size: clamp(1.35rem, 7vw, 2rem) !important;
+    line-height: 1.12 !important;
+    white-space: normal !important;
+    text-wrap: balance;
+    overflow-wrap: break-word;
   }
 }
 
 @media (max-width: 24rem) {
   body.focus-site main .focus-captured > section[data-focus-service-hero] .shell h1 {
-    font-size: clamp(.85rem, 4.5vw, 1rem) !important;
+    font-size: clamp(1.2rem, 7vw, 1.6rem) !important;
   }
 
   .focus-header-row {

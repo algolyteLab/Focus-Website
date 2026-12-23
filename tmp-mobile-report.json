@@ -1,0 +1,2179 @@
+[
+  {
+    "route": "/",
+    "title": "Container Freight Station in Mombasa | Focus CFS",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "h1": [
+      {
+        "text": "Your cargo operations\nstart at Focus",
+        "left": 20,
+        "right": 361.9,
+        "width": 341.9,
+        "fontSize": "39px",
+        "ws": "normal"
+      }
+    ],
+    "mobileBurger": true,
+    "overflowingImgs": [
+      {
+        "src": "/_archive/media/vehicle-yard.jpg",
+        "w": 304,
+        "left": 343,
+        "right": 647
+      },
+      {
+        "src": "/_archive/media/reefer-handling.jpg",
+        "w": 304,
+        "left": 665,
+        "right": 969
+      },
+      {
+        "src": "/_archive/media/project-cargo-lift.jpg",
+        "w": 304,
+        "left": 987,
+        "right": 1291
+      },
+      {
+        "src": "/_archive/media/focus-yard-project-cargo.jpg",
+        "w": 304,
+        "left": 1309,
+        "right": 1613
+      },
+      {
+        "src": "/_archive/media/warehouse-exterior.png",
+        "w": 304,
+        "left": 1631,
+        "right": 1935
+      },
+      {
+        "src": "/_archive/media/loose-cargo.jpg",
+        "w": 304,
+        "left": 1953,
+        "right": 2257
+      },
+      {
+        "src": "/_archive/media/export-cargo.jpg",
+        "w": 304,
+        "left": 2275,
+        "right": 2579
+      },
+      {
+        "src": "/_archive/organizations/msc.png",
+        "w": 78.7,
+        "left": 364.9,
+        "right": 443.5
+      }
+    ],
+    "badCount": 10,
+    "bad": [
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "focus-service",
+        "left": 342,
+        "right": 648,
+        "width": 306,
+        "text": "Motor Vehicle Transfer\n\nCoordinated port transfer, dedicated"
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-service-media",
+        "left": 343,
+        "right": 647,
+        "width": 304,
+        "text": ""
+      },
+      {
+        "tag": "img",
+        "id": "",
+        "cls": "",
+        "left": 343,
+        "right": 647,
+        "width": 304,
+        "text": ""
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-service-copy",
+        "left": 343,
+        "right": 647,
+        "width": 304,
+        "text": "Motor Vehicle Transfer\n\nCoordinated port transfer, dedicated"
+      },
+      {
+        "tag": "h3",
+        "id": "",
+        "cls": "",
+        "left": 363,
+        "right": 594.9,
+        "width": 231.9,
+        "text": "Motor Vehicle Transfer"
+      },
+      {
+        "tag": "p",
+        "id": "",
+        "cls": "",
+        "left": 363,
+        "right": 627,
+        "width": 264,
+        "text": "Coordinated port transfer, dedicated vehicle storage and aut"
+      },
+      {
+        "tag": "span",
+        "id": "",
+        "cls": "focus-service-link",
+        "left": 363,
+        "right": 498.5,
+        "width": 135.5,
+        "text": "View Service\n→"
+      },
+      {
+        "tag": "b",
+        "id": "",
+        "cls": "",
+        "left": 469.7,
+        "right": 498.5,
+        "width": 28.8,
+        "text": "→"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "focus-service",
+        "left": 664,
+        "right": 970,
+        "width": 306,
+        "text": "Reefer Handling\n\nReefer handling with 36 plug-in points for "
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-service-media",
+        "left": 665,
+        "right": 969,
+        "width": 304,
+        "text": ""
+      }
+    ]
+  },
+  {
+    "route": "/services",
+    "title": "CFS Cargo Handling Services in Mombasa | Focus CFS",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "h1": [
+      {
+        "text": "Cargo handling at Kipevu",
+        "left": 20,
+        "right": 370,
+        "width": 350,
+        "fontSize": "37.6px",
+        "ws": "normal"
+      }
+    ],
+    "mobileBurger": true,
+    "overflowingImgs": [],
+    "badCount": 10,
+    "bad": [
+      {
+        "tag": "aside",
+        "id": "",
+        "cls": "focus-mobile-drawer",
+        "left": 390,
+        "right": 730,
+        "width": 340,
+        "text": "MENU\n×\nHome\nAbout\nServices\nContainer Handling\nMotor Vehicle "
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-drawer-head",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "MENU\n×"
+      },
+      {
+        "tag": "span",
+        "id": "",
+        "cls": "focus-mobile-drawer-title",
+        "left": 411,
+        "right": 454.9,
+        "width": 43.9,
+        "text": "MENU"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "focus-mobile-close",
+        "left": 670,
+        "right": 710,
+        "width": 40,
+        "text": "×"
+      },
+      {
+        "tag": "nav",
+        "id": "",
+        "cls": "focus-mobile-nav",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "Home\nAbout\nServices\nContainer Handling\nMotor Vehicle Transfe"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Home"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "About"
+      },
+      {
+        "tag": "details",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Services\nContainer Handling\nMotor Vehicle Transfer\nReefer Ha"
+      },
+      {
+        "tag": "summary",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Services"
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-sub",
+        "left": 419,
+        "right": 714,
+        "width": 295,
+        "text": "Container Handling\nMotor Vehicle Transfer\nReefer Handling\nPr"
+      }
+    ]
+  },
+  {
+    "route": "/about",
+    "title": "About Focus CFS | Container Freight Station in Mombasa, Kenya",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "h1": [
+      {
+        "text": "About Focus CFS",
+        "left": 36,
+        "right": 354,
+        "width": 318,
+        "fontSize": "32px",
+        "ws": "normal"
+      }
+    ],
+    "mobileBurger": true,
+    "overflowingImgs": [],
+    "badCount": 10,
+    "bad": [
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 370.7,
+        "right": 438.7,
+        "width": 68,
+        "text": "Values"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 370.7,
+        "right": 438.7,
+        "width": 68,
+        "text": "Values"
+      },
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 442.7,
+        "right": 536.7,
+        "width": 94,
+        "text": "Our people"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 442.7,
+        "right": 536.7,
+        "width": 94,
+        "text": "Our people"
+      },
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 540.7,
+        "right": 613.3,
+        "width": 72.6,
+        "text": "Why us"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 540.7,
+        "right": 613.3,
+        "width": 72.6,
+        "text": "Why us"
+      },
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 617.3,
+        "right": 725.6,
+        "width": 108.3,
+        "text": "Sustainability"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 617.3,
+        "right": 725.6,
+        "width": 108.3,
+        "text": "Sustainability"
+      },
+      {
+        "tag": "aside",
+        "id": "",
+        "cls": "focus-mobile-drawer",
+        "left": 390,
+        "right": 730,
+        "width": 340,
+        "text": "MENU\n×\nHome\nAbout\nServices\nFacilities\nFAQs\nContact\nRequest a"
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-drawer-head",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "MENU\n×"
+      }
+    ]
+  },
+  {
+    "route": "/facilities",
+    "title": "CFS Facilities & Infrastructure in Mombasa | Focus CFS",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "h1": [
+      {
+        "text": "Our facilities at Kipevu",
+        "left": 36,
+        "right": 354,
+        "width": 318,
+        "fontSize": "32px",
+        "ws": "normal"
+      }
+    ],
+    "mobileBurger": true,
+    "overflowingImgs": [],
+    "badCount": 10,
+    "bad": [
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 299.8,
+        "right": 395.3,
+        "width": 95.5,
+        "text": "Warehouse"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 299.8,
+        "right": 395.3,
+        "width": 95.5,
+        "text": "Warehouse"
+      },
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 399.3,
+        "right": 466.4,
+        "width": 67.1,
+        "text": "Reefer"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 399.3,
+        "right": 466.4,
+        "width": 67.1,
+        "text": "Reefer"
+      },
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 470.4,
+        "right": 644.8,
+        "width": 174.4,
+        "text": "Examination & clearance"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 470.4,
+        "right": 644.8,
+        "width": 174.4,
+        "text": "Examination & clearance"
+      },
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 648.8,
+        "right": 726.7,
+        "width": 77.9,
+        "text": "Security"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 648.8,
+        "right": 726.7,
+        "width": 77.9,
+        "text": "Security"
+      },
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 730.7,
+        "right": 822.5,
+        "width": 91.8,
+        "text": "Equipment"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 730.7,
+        "right": 822.5,
+        "width": 91.8,
+        "text": "Equipment"
+      }
+    ]
+  },
+  {
+    "route": "/quote",
+    "title": "Request a Cargo Handling Quotation | Focus CFS Mombasa",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "h1": [
+      {
+        "text": "Plan Your Cargo Operations with Focus CFS",
+        "left": 36,
+        "right": 354,
+        "width": 318,
+        "fontSize": "32px",
+        "ws": "normal"
+      }
+    ],
+    "mobileBurger": true,
+    "overflowingImgs": [],
+    "badCount": 10,
+    "bad": [
+      {
+        "tag": "label",
+        "id": "",
+        "cls": "",
+        "left": -9999,
+        "right": -9983.2,
+        "width": 15.8,
+        "text": "Website (leave this field empty)"
+      },
+      {
+        "tag": "aside",
+        "id": "",
+        "cls": "focus-mobile-drawer",
+        "left": 390,
+        "right": 730,
+        "width": 340,
+        "text": "MENU\n×\nHome\nAbout\nServices\nFacilities\nFAQs\nContact\nRequest a"
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-drawer-head",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "MENU\n×"
+      },
+      {
+        "tag": "span",
+        "id": "",
+        "cls": "focus-mobile-drawer-title",
+        "left": 411,
+        "right": 454.9,
+        "width": 43.9,
+        "text": "MENU"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "focus-mobile-close",
+        "left": 670,
+        "right": 710,
+        "width": 40,
+        "text": "×"
+      },
+      {
+        "tag": "nav",
+        "id": "",
+        "cls": "focus-mobile-nav",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "Home\nAbout\nServices\nFacilities\nFAQs\nContact\nRequest a Quote"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Home"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "About"
+      },
+      {
+        "tag": "details",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Services"
+      },
+      {
+        "tag": "summary",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Services"
+      }
+    ]
+  },
+  {
+    "route": "/contact",
+    "title": "Contact Focus CFS | Container Freight Station in Kipevu, Mombasa",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "h1": [
+      {
+        "text": "Contact Focus CFS",
+        "left": 36,
+        "right": 354,
+        "width": 318,
+        "fontSize": "32px",
+        "ws": "normal"
+      }
+    ],
+    "mobileBurger": true,
+    "overflowingImgs": [],
+    "badCount": 10,
+    "bad": [
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 322.6,
+        "right": 443.8,
+        "width": 121.2,
+        "text": "Visit Focus CFS"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 322.6,
+        "right": 443.8,
+        "width": 121.2,
+        "text": "Visit Focus CFS"
+      },
+      {
+        "tag": "label",
+        "id": "",
+        "cls": "",
+        "left": -9999,
+        "right": -9983.2,
+        "width": 15.8,
+        "text": "Website (leave this field empty)"
+      },
+      {
+        "tag": "aside",
+        "id": "",
+        "cls": "focus-mobile-drawer",
+        "left": 390,
+        "right": 730,
+        "width": 340,
+        "text": "MENU\n×\nHome\nAbout\nServices\nFacilities\nFAQs\nContact\nRequest a"
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-drawer-head",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "MENU\n×"
+      },
+      {
+        "tag": "span",
+        "id": "",
+        "cls": "focus-mobile-drawer-title",
+        "left": 411,
+        "right": 454.9,
+        "width": 43.9,
+        "text": "MENU"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "focus-mobile-close",
+        "left": 670,
+        "right": 710,
+        "width": 40,
+        "text": "×"
+      },
+      {
+        "tag": "nav",
+        "id": "",
+        "cls": "focus-mobile-nav",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "Home\nAbout\nServices\nFacilities\nFAQs\nContact\nRequest a Quote"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Home"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "About"
+      }
+    ]
+  },
+  {
+    "route": "/faqs",
+    "title": "CFS FAQs | Cargo Collection, Gate Pass & Documents | Focus CFS",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "h1": [
+      {
+        "text": "Answers to common cargo questions",
+        "left": 36,
+        "right": 354,
+        "width": 318,
+        "fontSize": "32px",
+        "ws": "normal"
+      }
+    ],
+    "mobileBurger": true,
+    "overflowingImgs": [],
+    "badCount": 10,
+    "bad": [
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 366.8,
+        "right": 494.3,
+        "width": 127.4,
+        "text": "Trucks & Access"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 366.8,
+        "right": 494.3,
+        "width": 127.4,
+        "text": "Trucks & Access"
+      },
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 498.3,
+        "right": 643.9,
+        "width": 145.6,
+        "text": "Working with Focus"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 498.3,
+        "right": 643.9,
+        "width": 145.6,
+        "text": "Working with Focus"
+      },
+      {
+        "tag": "aside",
+        "id": "",
+        "cls": "focus-mobile-drawer",
+        "left": 390,
+        "right": 730,
+        "width": 340,
+        "text": "MENU\n×\nHome\nAbout\nServices\nFacilities\nFAQs\nContact\nRequest a"
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-drawer-head",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "MENU\n×"
+      },
+      {
+        "tag": "span",
+        "id": "",
+        "cls": "focus-mobile-drawer-title",
+        "left": 411,
+        "right": 454.9,
+        "width": 43.9,
+        "text": "MENU"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "focus-mobile-close",
+        "left": 670,
+        "right": 710,
+        "width": 40,
+        "text": "×"
+      },
+      {
+        "tag": "nav",
+        "id": "",
+        "cls": "focus-mobile-nav",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "Home\nAbout\nServices\nFacilities\nFAQs\nContact\nRequest a Quote"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Home"
+      }
+    ]
+  },
+  {
+    "route": "/sustainability",
+    "title": "Health, Safety & Responsible Operations | Focus CFS",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "h1": [
+      {
+        "text": "Safe work. Responsible operations.",
+        "left": 36,
+        "right": 354,
+        "width": 318,
+        "fontSize": "32px",
+        "ws": "normal"
+      }
+    ],
+    "mobileBurger": true,
+    "overflowingImgs": [],
+    "badCount": 10,
+    "bad": [
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 185.7,
+        "right": 401.4,
+        "width": 215.8,
+        "text": "Safety in Practice at the Facility"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 185.7,
+        "right": 401.4,
+        "width": 215.8,
+        "text": "Safety in Practice at the Facility"
+      },
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 405.4,
+        "right": 557.2,
+        "width": 151.8,
+        "text": "Quality Management"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 405.4,
+        "right": 557.2,
+        "width": 151.8,
+        "text": "Quality Management"
+      },
+      {
+        "tag": "aside",
+        "id": "",
+        "cls": "focus-mobile-drawer",
+        "left": 390,
+        "right": 730,
+        "width": 340,
+        "text": "MENU\n×\nHome\nAbout\nServices\nFacilities\nFAQs\nContact\nRequest a"
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-drawer-head",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "MENU\n×"
+      },
+      {
+        "tag": "span",
+        "id": "",
+        "cls": "focus-mobile-drawer-title",
+        "left": 411,
+        "right": 454.9,
+        "width": 43.9,
+        "text": "MENU"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "focus-mobile-close",
+        "left": 670,
+        "right": 710,
+        "width": 40,
+        "text": "×"
+      },
+      {
+        "tag": "nav",
+        "id": "",
+        "cls": "focus-mobile-nav",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "Home\nAbout\nServices\nFacilities\nFAQs\nContact\nRequest a Quote"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Home"
+      }
+    ]
+  },
+  {
+    "route": "/tracking",
+    "title": "Shipment Enquiry | Cargo Status Follow-Up | Focus CFS",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "h1": [
+      {
+        "text": "Get an update on your shipment",
+        "left": 36,
+        "right": 354,
+        "width": 318,
+        "fontSize": "32px",
+        "ws": "normal"
+      }
+    ],
+    "mobileBurger": true,
+    "overflowingImgs": [],
+    "badCount": 10,
+    "bad": [
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 174.7,
+        "right": 394.5,
+        "width": 219.8,
+        "text": "What Happens After You Submit"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 174.7,
+        "right": 394.5,
+        "width": 219.8,
+        "text": "What Happens After You Submit"
+      },
+      {
+        "tag": "label",
+        "id": "",
+        "cls": "",
+        "left": -9959,
+        "right": -9943.2,
+        "width": 15.8,
+        "text": "Website (leave this field empty)"
+      },
+      {
+        "tag": "aside",
+        "id": "",
+        "cls": "focus-mobile-drawer",
+        "left": 390,
+        "right": 730,
+        "width": 340,
+        "text": "MENU\n×\nHome\nAbout\nServices\nFacilities\nFAQs\nContact\nRequest a"
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-drawer-head",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "MENU\n×"
+      },
+      {
+        "tag": "span",
+        "id": "",
+        "cls": "focus-mobile-drawer-title",
+        "left": 411,
+        "right": 454.9,
+        "width": 43.9,
+        "text": "MENU"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "focus-mobile-close",
+        "left": 670,
+        "right": 710,
+        "width": 40,
+        "text": "×"
+      },
+      {
+        "tag": "nav",
+        "id": "",
+        "cls": "focus-mobile-nav",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "Home\nAbout\nServices\nFacilities\nFAQs\nContact\nRequest a Quote"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Home"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "About"
+      }
+    ]
+  },
+  {
+    "route": "/privacy",
+    "title": "Privacy Policy | Focus CFS",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "h1": [
+      {
+        "text": "Privacy Policy",
+        "left": 36,
+        "right": 354,
+        "width": 318,
+        "fontSize": "32px",
+        "ws": "normal"
+      }
+    ],
+    "mobileBurger": true,
+    "overflowingImgs": [],
+    "badCount": 10,
+    "bad": [
+      {
+        "tag": "aside",
+        "id": "",
+        "cls": "focus-mobile-drawer",
+        "left": 390,
+        "right": 730,
+        "width": 340,
+        "text": "MENU\n×\nHome\nAbout\nServices\nFacilities\nFAQs\nContact\nRequest a"
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-drawer-head",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "MENU\n×"
+      },
+      {
+        "tag": "span",
+        "id": "",
+        "cls": "focus-mobile-drawer-title",
+        "left": 411,
+        "right": 454.9,
+        "width": 43.9,
+        "text": "MENU"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "focus-mobile-close",
+        "left": 670,
+        "right": 710,
+        "width": 40,
+        "text": "×"
+      },
+      {
+        "tag": "nav",
+        "id": "",
+        "cls": "focus-mobile-nav",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "Home\nAbout\nServices\nFacilities\nFAQs\nContact\nRequest a Quote"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Home"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "About"
+      },
+      {
+        "tag": "details",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Services"
+      },
+      {
+        "tag": "summary",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Services"
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-sub",
+        "left": 419,
+        "right": 714,
+        "width": 295,
+        "text": ""
+      }
+    ]
+  },
+  {
+    "route": "/terms",
+    "title": "Terms of Use | Focus CFS",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "h1": [
+      {
+        "text": "Terms of Use",
+        "left": 36,
+        "right": 354,
+        "width": 318,
+        "fontSize": "32px",
+        "ws": "normal"
+      }
+    ],
+    "mobileBurger": true,
+    "overflowingImgs": [],
+    "badCount": 10,
+    "bad": [
+      {
+        "tag": "aside",
+        "id": "",
+        "cls": "focus-mobile-drawer",
+        "left": 390,
+        "right": 730,
+        "width": 340,
+        "text": "MENU\n×\nHome\nAbout\nServices\nFacilities\nFAQs\nContact\nRequest a"
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-drawer-head",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "MENU\n×"
+      },
+      {
+        "tag": "span",
+        "id": "",
+        "cls": "focus-mobile-drawer-title",
+        "left": 411,
+        "right": 454.9,
+        "width": 43.9,
+        "text": "MENU"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "focus-mobile-close",
+        "left": 670,
+        "right": 710,
+        "width": 40,
+        "text": "×"
+      },
+      {
+        "tag": "nav",
+        "id": "",
+        "cls": "focus-mobile-nav",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "Home\nAbout\nServices\nFacilities\nFAQs\nContact\nRequest a Quote"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Home"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "About"
+      },
+      {
+        "tag": "details",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Services"
+      },
+      {
+        "tag": "summary",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Services"
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-sub",
+        "left": 419,
+        "right": 714,
+        "width": 295,
+        "text": ""
+      }
+    ]
+  },
+  {
+    "route": "/services/container-handling",
+    "title": "Container Handling Services in Mombasa | Focus CFS",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "h1": [
+      {
+        "text": "Container Handling",
+        "left": 36,
+        "right": 354,
+        "width": 318,
+        "fontSize": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "mobileBurger": true,
+    "overflowingImgs": [],
+    "badCount": 10,
+    "bad": [
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 322.5,
+        "right": 432.2,
+        "width": 109.7,
+        "text": "Infrastructure"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 322.5,
+        "right": 432.2,
+        "width": 109.7,
+        "text": "Infrastructure"
+      },
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 436.2,
+        "right": 671.5,
+        "width": 235.3,
+        "text": "Container Collection Requirements"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 436.2,
+        "right": 671.5,
+        "width": 235.3,
+        "text": "Container Collection Requirements"
+      },
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 675.5,
+        "right": 748.2,
+        "width": 72.7,
+        "text": "Related"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 675.5,
+        "right": 748.2,
+        "width": 72.7,
+        "text": "Related"
+      },
+      {
+        "tag": "aside",
+        "id": "",
+        "cls": "focus-mobile-drawer",
+        "left": 390,
+        "right": 730,
+        "width": 340,
+        "text": "MENU\n×\nHome\nAbout\nServices\nContainer Handling\nMotor Vehicle "
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-drawer-head",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "MENU\n×"
+      },
+      {
+        "tag": "span",
+        "id": "",
+        "cls": "focus-mobile-drawer-title",
+        "left": 411,
+        "right": 454.9,
+        "width": 43.9,
+        "text": "MENU"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "focus-mobile-close",
+        "left": 670,
+        "right": 710,
+        "width": 40,
+        "text": "×"
+      }
+    ]
+  },
+  {
+    "route": "/services/motor-vehicle-transfer",
+    "title": "Motor Vehicle Transfer & Storage in Mombasa | Focus CFS",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "h1": [
+      {
+        "text": "Motor Vehicle Transfer",
+        "left": 36,
+        "right": 354,
+        "width": 318,
+        "fontSize": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "mobileBurger": true,
+    "overflowingImgs": [],
+    "badCount": 10,
+    "bad": [
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 322.5,
+        "right": 432.2,
+        "width": 109.7,
+        "text": "Infrastructure"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 322.5,
+        "right": 432.2,
+        "width": 109.7,
+        "text": "Infrastructure"
+      },
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 436.2,
+        "right": 508.9,
+        "width": 72.7,
+        "text": "Related"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 436.2,
+        "right": 508.9,
+        "width": 72.7,
+        "text": "Related"
+      },
+      {
+        "tag": "aside",
+        "id": "",
+        "cls": "focus-mobile-drawer",
+        "left": 390,
+        "right": 730,
+        "width": 340,
+        "text": "MENU\n×\nHome\nAbout\nServices\nContainer Handling\nMotor Vehicle "
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-drawer-head",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "MENU\n×"
+      },
+      {
+        "tag": "span",
+        "id": "",
+        "cls": "focus-mobile-drawer-title",
+        "left": 411,
+        "right": 454.9,
+        "width": 43.9,
+        "text": "MENU"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "focus-mobile-close",
+        "left": 670,
+        "right": 710,
+        "width": 40,
+        "text": "×"
+      },
+      {
+        "tag": "nav",
+        "id": "",
+        "cls": "focus-mobile-nav",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "Home\nAbout\nServices\nContainer Handling\nMotor Vehicle Transfe"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Home"
+      }
+    ]
+  },
+  {
+    "route": "/services/reefer-handling",
+    "title": "Reefer Cargo Handling in Mombasa | Focus CFS",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "h1": [
+      {
+        "text": "Reefer Container Handling",
+        "left": 36,
+        "right": 354,
+        "width": 318,
+        "fontSize": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "mobileBurger": true,
+    "overflowingImgs": [],
+    "badCount": 10,
+    "bad": [
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 322.5,
+        "right": 432.2,
+        "width": 109.7,
+        "text": "Infrastructure"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 322.5,
+        "right": 432.2,
+        "width": 109.7,
+        "text": "Infrastructure"
+      },
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 436.2,
+        "right": 508.9,
+        "width": 72.7,
+        "text": "Related"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 436.2,
+        "right": 508.9,
+        "width": 72.7,
+        "text": "Related"
+      },
+      {
+        "tag": "aside",
+        "id": "",
+        "cls": "focus-mobile-drawer",
+        "left": 390,
+        "right": 730,
+        "width": 340,
+        "text": "MENU\n×\nHome\nAbout\nServices\nContainer Handling\nMotor Vehicle "
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-drawer-head",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "MENU\n×"
+      },
+      {
+        "tag": "span",
+        "id": "",
+        "cls": "focus-mobile-drawer-title",
+        "left": 411,
+        "right": 454.9,
+        "width": 43.9,
+        "text": "MENU"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "focus-mobile-close",
+        "left": 670,
+        "right": 710,
+        "width": 40,
+        "text": "×"
+      },
+      {
+        "tag": "nav",
+        "id": "",
+        "cls": "focus-mobile-nav",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "Home\nAbout\nServices\nContainer Handling\nMotor Vehicle Transfe"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Home"
+      }
+    ]
+  },
+  {
+    "route": "/services/project-cargo",
+    "title": "Project Cargo Handling in Mombasa | Focus CFS",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "h1": [
+      {
+        "text": "Project Cargo Handling",
+        "left": 36,
+        "right": 354,
+        "width": 318,
+        "fontSize": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "mobileBurger": true,
+    "overflowingImgs": [],
+    "badCount": 10,
+    "bad": [
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 322.5,
+        "right": 432.2,
+        "width": 109.7,
+        "text": "Infrastructure"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 322.5,
+        "right": 432.2,
+        "width": 109.7,
+        "text": "Infrastructure"
+      },
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 436.2,
+        "right": 508.9,
+        "width": 72.7,
+        "text": "Related"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 436.2,
+        "right": 508.9,
+        "width": 72.7,
+        "text": "Related"
+      },
+      {
+        "tag": "aside",
+        "id": "",
+        "cls": "focus-mobile-drawer",
+        "left": 390,
+        "right": 730,
+        "width": 340,
+        "text": "MENU\n×\nHome\nAbout\nServices\nContainer Handling\nMotor Vehicle "
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-drawer-head",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "MENU\n×"
+      },
+      {
+        "tag": "span",
+        "id": "",
+        "cls": "focus-mobile-drawer-title",
+        "left": 411,
+        "right": 454.9,
+        "width": 43.9,
+        "text": "MENU"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "focus-mobile-close",
+        "left": 670,
+        "right": 710,
+        "width": 40,
+        "text": "×"
+      },
+      {
+        "tag": "nav",
+        "id": "",
+        "cls": "focus-mobile-nav",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "Home\nAbout\nServices\nContainer Handling\nMotor Vehicle Transfe"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Home"
+      }
+    ]
+  },
+  {
+    "route": "/services/out-of-gauge-cargo",
+    "title": "Out-of-Gauge (OOG) Cargo Handling in Mombasa | Focus CFS",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "h1": [
+      {
+        "text": "Out-of-Gauge (OOG) Cargo Handling",
+        "left": 36,
+        "right": 354,
+        "width": 318,
+        "fontSize": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "mobileBurger": true,
+    "overflowingImgs": [],
+    "badCount": 10,
+    "bad": [
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 322.5,
+        "right": 432.2,
+        "width": 109.7,
+        "text": "Infrastructure"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 322.5,
+        "right": 432.2,
+        "width": 109.7,
+        "text": "Infrastructure"
+      },
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 436.2,
+        "right": 508.9,
+        "width": 72.7,
+        "text": "Related"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 436.2,
+        "right": 508.9,
+        "width": 72.7,
+        "text": "Related"
+      },
+      {
+        "tag": "aside",
+        "id": "",
+        "cls": "focus-mobile-drawer",
+        "left": 390,
+        "right": 730,
+        "width": 340,
+        "text": "MENU\n×\nHome\nAbout\nServices\nContainer Handling\nMotor Vehicle "
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-drawer-head",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "MENU\n×"
+      },
+      {
+        "tag": "span",
+        "id": "",
+        "cls": "focus-mobile-drawer-title",
+        "left": 411,
+        "right": 454.9,
+        "width": 43.9,
+        "text": "MENU"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "focus-mobile-close",
+        "left": 670,
+        "right": 710,
+        "width": 40,
+        "text": "×"
+      },
+      {
+        "tag": "nav",
+        "id": "",
+        "cls": "focus-mobile-nav",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "Home\nAbout\nServices\nContainer Handling\nMotor Vehicle Transfe"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Home"
+      }
+    ]
+  },
+  {
+    "route": "/services/warehousing",
+    "title": "Warehousing & Cargo Storage in Mombasa | Focus CFS",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "h1": [
+      {
+        "text": "Warehousing",
+        "left": 36,
+        "right": 354,
+        "width": 318,
+        "fontSize": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "mobileBurger": true,
+    "overflowingImgs": [],
+    "badCount": 10,
+    "bad": [
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 322.5,
+        "right": 432.2,
+        "width": 109.7,
+        "text": "Infrastructure"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 322.5,
+        "right": 432.2,
+        "width": 109.7,
+        "text": "Infrastructure"
+      },
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 436.2,
+        "right": 508.9,
+        "width": 72.7,
+        "text": "Related"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 436.2,
+        "right": 508.9,
+        "width": 72.7,
+        "text": "Related"
+      },
+      {
+        "tag": "aside",
+        "id": "",
+        "cls": "focus-mobile-drawer",
+        "left": 390,
+        "right": 730,
+        "width": 340,
+        "text": "MENU\n×\nHome\nAbout\nServices\nContainer Handling\nMotor Vehicle "
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-drawer-head",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "MENU\n×"
+      },
+      {
+        "tag": "span",
+        "id": "",
+        "cls": "focus-mobile-drawer-title",
+        "left": 411,
+        "right": 454.9,
+        "width": 43.9,
+        "text": "MENU"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "focus-mobile-close",
+        "left": 670,
+        "right": 710,
+        "width": 40,
+        "text": "×"
+      },
+      {
+        "tag": "nav",
+        "id": "",
+        "cls": "focus-mobile-nav",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "Home\nAbout\nServices\nContainer Handling\nMotor Vehicle Transfe"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Home"
+      }
+    ]
+  },
+  {
+    "route": "/services/loose-cargo",
+    "title": "Loose Cargo & LCL Handling in Mombasa | Focus CFS",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "h1": [
+      {
+        "text": "Loose Cargo (LCL) Handling",
+        "left": 36,
+        "right": 354,
+        "width": 318,
+        "fontSize": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "mobileBurger": true,
+    "overflowingImgs": [],
+    "badCount": 10,
+    "bad": [
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 322.5,
+        "right": 432.2,
+        "width": 109.7,
+        "text": "Infrastructure"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 322.5,
+        "right": 432.2,
+        "width": 109.7,
+        "text": "Infrastructure"
+      },
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 436.2,
+        "right": 649.2,
+        "width": 213,
+        "text": "Cargo Collection Requirements"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 436.2,
+        "right": 649.2,
+        "width": 213,
+        "text": "Cargo Collection Requirements"
+      },
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 653.2,
+        "right": 725.9,
+        "width": 72.7,
+        "text": "Related"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 653.2,
+        "right": 725.9,
+        "width": 72.7,
+        "text": "Related"
+      },
+      {
+        "tag": "aside",
+        "id": "",
+        "cls": "focus-mobile-drawer",
+        "left": 390,
+        "right": 730,
+        "width": 340,
+        "text": "MENU\n×\nHome\nAbout\nServices\nContainer Handling\nMotor Vehicle "
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-drawer-head",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "MENU\n×"
+      },
+      {
+        "tag": "span",
+        "id": "",
+        "cls": "focus-mobile-drawer-title",
+        "left": 411,
+        "right": 454.9,
+        "width": 43.9,
+        "text": "MENU"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "focus-mobile-close",
+        "left": 670,
+        "right": 710,
+        "width": 40,
+        "text": "×"
+      }
+    ]
+  },
+  {
+    "route": "/services/export-cargo",
+    "title": "Export Cargo Handling | Focus CFS",
+    "clientWidth": 390,
+    "scrollWidth": 390,
+    "overflow": 0,
+    "h1": [
+      {
+        "text": "Export Cargo Handling",
+        "left": 36,
+        "right": 354,
+        "width": 318,
+        "fontSize": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "mobileBurger": true,
+    "overflowingImgs": [],
+    "badCount": 10,
+    "bad": [
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 322.5,
+        "right": 432.2,
+        "width": 109.7,
+        "text": "Infrastructure"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 322.5,
+        "right": 432.2,
+        "width": 109.7,
+        "text": "Infrastructure"
+      },
+      {
+        "tag": "li",
+        "id": "",
+        "cls": "shrink-0",
+        "left": 436.2,
+        "right": 508.9,
+        "width": 72.7,
+        "text": "Related"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "relative flex h-11 items-center rounded-full px-3.5 text-[0.8125rem] font-medium whitespac",
+        "left": 436.2,
+        "right": 508.9,
+        "width": 72.7,
+        "text": "Related"
+      },
+      {
+        "tag": "aside",
+        "id": "",
+        "cls": "focus-mobile-drawer",
+        "left": 390,
+        "right": 730,
+        "width": 340,
+        "text": "MENU\n×\nHome\nAbout\nServices\nContainer Handling\nMotor Vehicle "
+      },
+      {
+        "tag": "div",
+        "id": "",
+        "cls": "focus-mobile-drawer-head",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "MENU\n×"
+      },
+      {
+        "tag": "span",
+        "id": "",
+        "cls": "focus-mobile-drawer-title",
+        "left": 411,
+        "right": 454.9,
+        "width": 43.9,
+        "text": "MENU"
+      },
+      {
+        "tag": "button",
+        "id": "",
+        "cls": "focus-mobile-close",
+        "left": 670,
+        "right": 710,
+        "width": 40,
+        "text": "×"
+      },
+      {
+        "tag": "nav",
+        "id": "",
+        "cls": "focus-mobile-nav",
+        "left": 391,
+        "right": 730,
+        "width": 339,
+        "text": "Home\nAbout\nServices\nContainer Handling\nMotor Vehicle Transfe"
+      },
+      {
+        "tag": "a",
+        "id": "",
+        "cls": "",
+        "left": 407,
+        "right": 714,
+        "width": 307,
+        "text": "Home"
+      }
+    ]
+  }
+]

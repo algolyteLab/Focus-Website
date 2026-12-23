@@ -1,0 +1,934 @@
+[
+  {
+    "vp": "390",
+    "route": "/",
+    "vw": 390,
+    "sw": 390,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Your cargo operations start at Focus",
+        "w": 341.9,
+        "r": 361.9,
+        "fs": "39px",
+        "ws": "normal"
+      }
+    ],
+    "bad": [
+      {
+        "tag": "ul",
+        "cls": "",
+        "left": -0.9,
+        "right": 699.1,
+        "width": 700,
+        "text": ""
+      },
+      {
+        "tag": "li",
+        "cls": "",
+        "left": 349.1,
+        "right": 453.8,
+        "width": 104.7,
+        "text": ""
+      },
+      {
+        "tag": "img",
+        "cls": "",
+        "left": 362.1,
+        "right": 440.8,
+        "width": 78.7,
+        "text": ""
+      },
+      {
+        "tag": "li",
+        "cls": "",
+        "left": 465.8,
+        "right": 570.5,
+        "width": 104.7,
+        "text": ""
+      },
+      {
+        "tag": "img",
+        "cls": "",
+        "left": 478.8,
+        "right": 557.5,
+        "width": 78.7,
+        "text": ""
+      },
+      {
+        "tag": "li",
+        "cls": "",
+        "left": 582.5,
+        "right": 687.1,
+        "width": 104.7,
+        "text": ""
+      },
+      {
+        "tag": "img",
+        "cls": "",
+        "left": 595.5,
+        "right": 674.1,
+        "width": 78.7,
+        "text": ""
+      },
+      {
+        "tag": "ul",
+        "cls": "",
+        "left": 699.1,
+        "right": 1399.1,
+        "width": 700,
+        "text": ""
+      },
+      {
+        "tag": "li",
+        "cls": "",
+        "left": 699.1,
+        "right": 803.8,
+        "width": 104.7,
+        "text": ""
+      },
+      {
+        "tag": "img",
+        "cls": "",
+        "left": 712.1,
+        "right": 790.8,
+        "width": 78.7,
+        "text": ""
+      },
+      {
+        "tag": "li",
+        "cls": "",
+        "left": 815.8,
+        "right": 920.5,
+        "width": 104.7,
+        "text": ""
+      },
+      {
+        "tag": "img",
+        "cls": "",
+        "left": 828.8,
+        "right": 907.5,
+        "width": 78.7,
+        "text": ""
+      }
+    ]
+  },
+  {
+    "vp": "390",
+    "route": "/services",
+    "vw": 390,
+    "sw": 390,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Cargo handling at Kipevu",
+        "w": 350,
+        "r": 370,
+        "fs": "37.6px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "390",
+    "route": "/about",
+    "vw": 390,
+    "sw": 390,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "About Focus CFS",
+        "w": 318,
+        "r": 354,
+        "fs": "32px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "390",
+    "route": "/facilities",
+    "vw": 390,
+    "sw": 390,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Our facilities at Kipevu",
+        "w": 318,
+        "r": 354,
+        "fs": "32px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "390",
+    "route": "/quote",
+    "vw": 390,
+    "sw": 390,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Plan Your Cargo Operations with Focus CFS",
+        "w": 318,
+        "r": 354,
+        "fs": "32px",
+        "ws": "normal"
+      }
+    ],
+    "bad": [
+      {
+        "tag": "label",
+        "cls": "",
+        "left": -9999,
+        "right": -9983.2,
+        "width": 15.8,
+        "text": "Website (leave this field empty)"
+      }
+    ]
+  },
+  {
+    "vp": "390",
+    "route": "/contact",
+    "vw": 390,
+    "sw": 390,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Contact Focus CFS",
+        "w": 318,
+        "r": 354,
+        "fs": "32px",
+        "ws": "normal"
+      }
+    ],
+    "bad": [
+      {
+        "tag": "label",
+        "cls": "",
+        "left": -9999,
+        "right": -9983.2,
+        "width": 15.8,
+        "text": "Website (leave this field empty)"
+      }
+    ]
+  },
+  {
+    "vp": "390",
+    "route": "/faqs",
+    "vw": 390,
+    "sw": 390,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Answers to common cargo questions",
+        "w": 318,
+        "r": 354,
+        "fs": "32px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "390",
+    "route": "/sustainability",
+    "vw": 390,
+    "sw": 390,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Safe work. Responsible operations.",
+        "w": 318,
+        "r": 354,
+        "fs": "32px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "390",
+    "route": "/tracking",
+    "vw": 390,
+    "sw": 390,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Get an update on your shipment",
+        "w": 318,
+        "r": 354,
+        "fs": "32px",
+        "ws": "normal"
+      }
+    ],
+    "bad": [
+      {
+        "tag": "label",
+        "cls": "",
+        "left": -9959,
+        "right": -9943.2,
+        "width": 15.8,
+        "text": "Website (leave this field empty)"
+      }
+    ]
+  },
+  {
+    "vp": "390",
+    "route": "/privacy",
+    "vw": 390,
+    "sw": 390,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Privacy Policy",
+        "w": 318,
+        "r": 354,
+        "fs": "32px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "390",
+    "route": "/terms",
+    "vw": 390,
+    "sw": 390,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Terms of Use",
+        "w": 318,
+        "r": 354,
+        "fs": "32px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "390",
+    "route": "/services/container-handling",
+    "vw": 390,
+    "sw": 390,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Container Handling",
+        "w": 318,
+        "r": 354,
+        "fs": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "390",
+    "route": "/services/motor-vehicle-transfer",
+    "vw": 390,
+    "sw": 390,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Motor Vehicle Transfer",
+        "w": 318,
+        "r": 354,
+        "fs": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "390",
+    "route": "/services/reefer-handling",
+    "vw": 390,
+    "sw": 390,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Reefer Container Handling",
+        "w": 318,
+        "r": 354,
+        "fs": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "390",
+    "route": "/services/project-cargo",
+    "vw": 390,
+    "sw": 390,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Project Cargo Handling",
+        "w": 318,
+        "r": 354,
+        "fs": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "390",
+    "route": "/services/out-of-gauge-cargo",
+    "vw": 390,
+    "sw": 390,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Out-of-Gauge (OOG) Cargo Handling",
+        "w": 318,
+        "r": 354,
+        "fs": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "390",
+    "route": "/services/warehousing",
+    "vw": 390,
+    "sw": 390,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Warehousing",
+        "w": 318,
+        "r": 354,
+        "fs": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "390",
+    "route": "/services/loose-cargo",
+    "vw": 390,
+    "sw": 390,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Loose Cargo (LCL) Handling",
+        "w": 318,
+        "r": 354,
+        "fs": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "390",
+    "route": "/services/export-cargo",
+    "vw": 390,
+    "sw": 390,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Export Cargo Handling",
+        "w": 318,
+        "r": 354,
+        "fs": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "320",
+    "route": "/",
+    "vw": 320,
+    "sw": 320,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Your cargo operations start at Focus",
+        "w": 280,
+        "r": 300,
+        "fs": "37.6px",
+        "ws": "normal"
+      }
+    ],
+    "bad": [
+      {
+        "tag": "ul",
+        "cls": "",
+        "left": 1.1,
+        "right": 561.1,
+        "width": 560,
+        "text": ""
+      },
+      {
+        "tag": "li",
+        "cls": "",
+        "left": 281.1,
+        "right": 362.4,
+        "width": 81.3,
+        "text": ""
+      },
+      {
+        "tag": "img",
+        "cls": "",
+        "left": 294.1,
+        "right": 349.4,
+        "width": 55.3,
+        "text": ""
+      },
+      {
+        "tag": "li",
+        "cls": "",
+        "left": 374.4,
+        "right": 455.7,
+        "width": 81.3,
+        "text": ""
+      },
+      {
+        "tag": "img",
+        "cls": "",
+        "left": 387.4,
+        "right": 442.7,
+        "width": 55.3,
+        "text": ""
+      },
+      {
+        "tag": "li",
+        "cls": "",
+        "left": 467.7,
+        "right": 549.1,
+        "width": 81.3,
+        "text": ""
+      },
+      {
+        "tag": "img",
+        "cls": "",
+        "left": 480.7,
+        "right": 536.1,
+        "width": 55.3,
+        "text": ""
+      },
+      {
+        "tag": "ul",
+        "cls": "",
+        "left": 561.1,
+        "right": 1121.1,
+        "width": 560,
+        "text": ""
+      },
+      {
+        "tag": "li",
+        "cls": "",
+        "left": 561.1,
+        "right": 642.4,
+        "width": 81.3,
+        "text": ""
+      },
+      {
+        "tag": "img",
+        "cls": "",
+        "left": 574.1,
+        "right": 629.4,
+        "width": 55.3,
+        "text": ""
+      },
+      {
+        "tag": "li",
+        "cls": "",
+        "left": 654.4,
+        "right": 735.7,
+        "width": 81.3,
+        "text": ""
+      },
+      {
+        "tag": "img",
+        "cls": "",
+        "left": 667.4,
+        "right": 722.7,
+        "width": 55.3,
+        "text": ""
+      }
+    ]
+  },
+  {
+    "vp": "320",
+    "route": "/services",
+    "vw": 320,
+    "sw": 320,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Cargo handling at Kipevu",
+        "w": 280,
+        "r": 300,
+        "fs": "37.6px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "320",
+    "route": "/about",
+    "vw": 320,
+    "sw": 320,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "About Focus CFS",
+        "w": 248,
+        "r": 284,
+        "fs": "32px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "320",
+    "route": "/facilities",
+    "vw": 320,
+    "sw": 320,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Our facilities at Kipevu",
+        "w": 248,
+        "r": 284,
+        "fs": "32px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "320",
+    "route": "/quote",
+    "vw": 320,
+    "sw": 320,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Plan Your Cargo Operations with Focus CFS",
+        "w": 248,
+        "r": 284,
+        "fs": "32px",
+        "ws": "normal"
+      }
+    ],
+    "bad": [
+      {
+        "tag": "label",
+        "cls": "",
+        "left": -9999,
+        "right": -9983.2,
+        "width": 15.8,
+        "text": "Website (leave this field empty)"
+      }
+    ]
+  },
+  {
+    "vp": "320",
+    "route": "/contact",
+    "vw": 320,
+    "sw": 320,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Contact Focus CFS",
+        "w": 248,
+        "r": 284,
+        "fs": "32px",
+        "ws": "normal"
+      }
+    ],
+    "bad": [
+      {
+        "tag": "label",
+        "cls": "",
+        "left": -9999,
+        "right": -9983.2,
+        "width": 15.8,
+        "text": "Website (leave this field empty)"
+      }
+    ]
+  },
+  {
+    "vp": "320",
+    "route": "/faqs",
+    "vw": 320,
+    "sw": 320,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Answers to common cargo questions",
+        "w": 248,
+        "r": 284,
+        "fs": "32px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "320",
+    "route": "/sustainability",
+    "vw": 320,
+    "sw": 320,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Safe work. Responsible operations.",
+        "w": 248,
+        "r": 284,
+        "fs": "32px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "320",
+    "route": "/tracking",
+    "vw": 320,
+    "sw": 320,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Get an update on your shipment",
+        "w": 248,
+        "r": 284,
+        "fs": "32px",
+        "ws": "normal"
+      }
+    ],
+    "bad": [
+      {
+        "tag": "label",
+        "cls": "",
+        "left": -9959,
+        "right": -9943.2,
+        "width": 15.8,
+        "text": "Website (leave this field empty)"
+      }
+    ]
+  },
+  {
+    "vp": "320",
+    "route": "/privacy",
+    "vw": 320,
+    "sw": 320,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Privacy Policy",
+        "w": 248,
+        "r": 284,
+        "fs": "32px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "320",
+    "route": "/terms",
+    "vw": 320,
+    "sw": 320,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Terms of Use",
+        "w": 248,
+        "r": 284,
+        "fs": "32px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "320",
+    "route": "/services/container-handling",
+    "vw": 320,
+    "sw": 320,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Container Handling",
+        "w": 248,
+        "r": 284,
+        "fs": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "320",
+    "route": "/services/motor-vehicle-transfer",
+    "vw": 320,
+    "sw": 320,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Motor Vehicle Transfer",
+        "w": 248,
+        "r": 284,
+        "fs": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "320",
+    "route": "/services/reefer-handling",
+    "vw": 320,
+    "sw": 320,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Reefer Container Handling",
+        "w": 248,
+        "r": 284,
+        "fs": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "320",
+    "route": "/services/project-cargo",
+    "vw": 320,
+    "sw": 320,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Project Cargo Handling",
+        "w": 248,
+        "r": 284,
+        "fs": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "320",
+    "route": "/services/out-of-gauge-cargo",
+    "vw": 320,
+    "sw": 320,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Out-of-Gauge (OOG) Cargo Handling",
+        "w": 248,
+        "r": 284,
+        "fs": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "320",
+    "route": "/services/warehousing",
+    "vw": 320,
+    "sw": 320,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Warehousing",
+        "w": 248,
+        "r": 284,
+        "fs": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "320",
+    "route": "/services/loose-cargo",
+    "vw": 320,
+    "sw": 320,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Loose Cargo (LCL) Handling",
+        "w": 248,
+        "r": 284,
+        "fs": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  },
+  {
+    "vp": "320",
+    "route": "/services/export-cargo",
+    "vw": 320,
+    "sw": 320,
+    "overflow": 0,
+    "burger": true,
+    "h1": [
+      {
+        "t": "Export Cargo Handling",
+        "w": 248,
+        "r": 284,
+        "fs": "25.6px",
+        "ws": "normal"
+      }
+    ],
+    "bad": []
+  }
+]
