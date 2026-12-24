@@ -425,6 +425,23 @@ if (serviceMain && location.pathname.startsWith('/services/')) {
 
 const sectionNav = document.querySelector('main nav[aria-label="On this page"]');
 if (sectionNav) {
+  const siteHeader = header.closest('.focus-header');
+  const syncSectionOffsets = () => {
+    if (!siteHeader) return;
+    const headerHeight = Math.ceil(siteHeader.getBoundingClientRect().height);
+    document.documentElement.style.setProperty('--focus-section-nav-top', `${headerHeight}px`);
+    document.documentElement.style.setProperty(
+      '--focus-section-scroll-margin',
+      `${headerHeight + Math.ceil(sectionNav.getBoundingClientRect().height) + 12}px`,
+    );
+  };
+  syncSectionOffsets();
+  window.addEventListener('resize', syncSectionOffsets, { passive: true });
+  window.addEventListener('load', syncSectionOffsets);
+  if (siteHeader && 'ResizeObserver' in window) {
+    new ResizeObserver(syncSectionOffsets).observe(siteHeader);
+  }
+
   const links = [...sectionNav.querySelectorAll('a[href*="#"]')];
   const entries = links.map((link) => ({
     link,

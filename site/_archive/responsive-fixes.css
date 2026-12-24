@@ -972,4 +972,13 @@ html[data-theme="dark"] body.focus-site :is(.focus-agencies-logos, .focus-organi
   }
 }
 
+/* Keep the sticky section nav clear of the site header and anchor targets clear of both bars. */
+body.focus-site main .focus-captured > nav[aria-label="On this page"] {
+  top: var(--focus-section-nav-top, 4.5rem);
+}
+
+body.focus-site main .focus-captured [id] {
+  scroll-margin-top: var(--focus-section-scroll-margin, 12rem);
+}
+
 
