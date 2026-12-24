@@ -407,28 +407,6 @@ if (serviceMain && location.pathname.startsWith('/services/')) {
     }
   }
 
-  const sectionNav = serviceMain.querySelector('nav[aria-label="On this page"]');
-  if (sectionNav) {
-    const links = [...sectionNav.querySelectorAll('a[href*="#"]')];
-    const sections = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
-      .filter(Boolean);
-    const activate = (id) => links.forEach((link) => {
-      const current = link.hash.slice(1) === id;
-      link.classList.toggle('is-current-section', current);
-      if (current) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-    if (sections.length && 'IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        const current = entries.filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (current) activate(current.target.id);
-      }, { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.15, 0.35, 0.6] });
-      sections.forEach((section) => observer.observe(section));
-      activate(location.hash ? decodeURIComponent(location.hash.slice(1)) : sections[0].id);
-    }
-  }
-
   serviceMain.querySelectorAll('p, div, span, dd, dt, h1, h2, h3, h4, li').forEach((node) => {
     if (node.children.length) return;
     const dutyReceiptMarker = '__PRESERVE_DUTY_RECEIPT__';
@@ -443,6 +421,63 @@ if (serviceMain && location.pathname.startsWith('/services/')) {
       .replaceAll(dutyReceiptMarker, 'Duty payment confirmation');
     if (node.textContent !== value) node.textContent = value;
   });
+}
+
+const sectionNav = document.querySelector('main nav[aria-label="On this page"]');
+if (sectionNav) {
+  const links = [...sectionNav.querySelectorAll('a[href*="#"]')];
+  const entries = links.map((link) => ({
+    link,
+    section: document.getElementById(decodeURIComponent(link.hash.slice(1))),
+  })).filter((entry) => entry.section);
+  const list = sectionNav.querySelector('ul');
+  let activeId = null;
+
+  const centerLink = (link, smooth) => {
+    if (!list || list.scrollWidth <= list.clientWidth + 2) return;
+    const linkRect = link.getBoundingClientRect();
+    const listRect = list.getBoundingClientRect();
+    const left = linkRect.left - listRect.left + list.scrollLeft - (list.clientWidth - linkRect.width) / 2;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    list.scrollTo({ left: Math.max(0, left), behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+  };
+
+  const activate = (id, smooth = true) => {
+    if (!id || activeId === id) return;
+    activeId = id;
+    links.forEach((link) => {
+      const current = link.hash.slice(1) === id;
+      link.classList.toggle('is-current-section', current);
+      if (current) {
+        link.setAttribute('aria-current', 'location');
+        centerLink(link, smooth);
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  const updateSection = (smooth = true) => {
+    if (!entries.length) return;
+    const threshold = sectionNav.getBoundingClientRect().bottom + Math.min(160, window.innerHeight * .25);
+    let current = entries[0];
+    for (const entry of entries) {
+      if (entry.section.getBoundingClientRect().top <= threshold) current = entry;
+    }
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
+      current = entries[entries.length - 1];
+    }
+    activate(current.section.id, smooth);
+  };
+
+  links.forEach((link) => link.addEventListener('click', () => {
+    activate(decodeURIComponent(link.hash.slice(1)), false);
+  }));
+  window.addEventListener('scroll', () => updateSection(true), { passive: true });
+  window.addEventListener('resize', () => updateSection(false), { passive: true });
+  window.addEventListener('hashchange', () => updateSection(true));
+  window.addEventListener('load', () => updateSection(false));
+  updateSection(false);
 }
 
 if (document.querySelector('.focus-hero')) {

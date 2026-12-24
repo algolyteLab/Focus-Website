@@ -734,6 +734,18 @@ html[data-theme="dark"] body.focus-site .focus-captured #process article.group\/
   color: #e7edf3 !important;
 }
 
+body.focus-site main nav[aria-label="On this page"] a::after {
+  content: "";
+  position: absolute;
+  inset: auto .875rem .25rem;
+  height: .125rem;
+  border-radius: 999px;
+  background: #f59e0b;
+  transform: scaleX(0) !important;
+  transform-origin: left;
+  pointer-events: none;
+}
+
 body.focus-site main nav[aria-label="On this page"] a.is-current-section {
   color: #0b1e2d !important;
 }
@@ -934,31 +946,29 @@ html[data-theme="dark"] body.focus-site :is(.focus-agencies-logos, .focus-organi
     justify-self: end;
   }
 
-  /* Show every section link on phones instead of a clipped horizontal strip. */
-  body.focus-site main .focus-captured > nav[aria-label="On this page"] {
-    position: static;
-    padding: .5rem 1rem;
-    overflow-x: visible;
-  }
-
   body.focus-site main .focus-captured > nav[aria-label="On this page"] .shell {
     position: relative;
   }
 
   body.focus-site main .focus-captured > nav[aria-label="On this page"] .shell::after {
-    display: none;
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 1.25rem;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .95));
+    content: "";
+    pointer-events: none;
   }
 
   body.focus-site main .focus-captured > nav[aria-label="On this page"] ul {
-    flex-wrap: wrap;
-    overflow-x: visible;
+    padding-right: 1.25rem;
     scroll-padding-inline: .5rem;
     overscroll-behavior-inline: contain;
+    scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
   }
 
-  body.focus-site main .focus-captured > nav[aria-label="On this page"] a {
-    min-height: 2.25rem;
+  html[data-theme="dark"] body.focus-site main .focus-captured > nav[aria-label="On this page"] .shell::after {
+    background: linear-gradient(90deg, transparent, rgba(9, 19, 30, .96));
   }
 }
 
