@@ -741,8 +741,10 @@ body.focus-site main nav[aria-label="On this page"] a::after {
   height: .125rem;
   border-radius: 999px;
   background: #f59e0b;
-  transform: scaleX(0) !important;
-  transform-origin: left;
+  transform: none !important;
+  scale: 0 1 !important;
+  transform-origin: left center;
+  transition: scale .3s ease-out;
   pointer-events: none;
 }
 
@@ -751,7 +753,7 @@ body.focus-site main nav[aria-label="On this page"] a.is-current-section {
 }
 
 body.focus-site main nav[aria-label="On this page"] a.is-current-section::after {
-  transform: scaleX(1) !important;
+  scale: 1 1 !important;
 }
 
 html[data-theme="dark"] body.focus-site main nav[aria-label="On this page"] a.is-current-section {
@@ -893,6 +895,24 @@ html[data-theme="dark"] body.focus-site :is(.focus-agencies-logos, .focus-organi
 
   body.focus-site main .focus-captured .on-dark.flex.items-center.gap-6.rounded-media > span[aria-hidden="true"] {
     display: none;
+  }
+
+  /* The two stacked paragraphs are taller than the 16/10 photo on small screens,
+     so show the dark caption panel below the image instead of clipping its top. */
+  body.focus-site main #our-people .group\/people {
+    display: flex;
+    flex-direction: column;
+  }
+
+  body.focus-site main #our-people .group\/people > span[aria-hidden="true"] {
+    display: none;
+  }
+
+  body.focus-site main #our-people .group\/people > .on-dark.absolute {
+    position: relative;
+    inset: auto;
+    background: #1b2c3e;
+    padding: 1.25rem;
   }
 }
 
