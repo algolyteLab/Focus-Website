@@ -733,7 +733,7 @@ def page_hero(label, title, body, picture='', alt='', home=False, proof_items=No
     headline = '<br>'.join(escape(line) for line in title.splitlines())
     actions = (
         '<div class="focus-actions">'
-        '<a class="focus-button" href="/quote">Plan a cargo move</a>'
+        '<a class="focus-button" href="/quote">Plan Your Cargo Transfer</a>'
         '</div>'
     ) if home else ''
     proof = homepage_proof(proof_items) if home else ''
