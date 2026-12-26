@@ -940,86 +940,12 @@ html[data-theme="dark"] body.focus-site :is(.focus-agencies-logos, .focus-organi
 }
 
 /* Reserve explicit space for both mobile header controls at phone widths. */
-.focus-mobile-bar { display: none; }
 @media (max-width: 48rem) {
-  .focus-mobile-bar {
-    display: flex !important;
-    align-items: center;
-    justify-content: space-between;
-    gap: clamp(.35rem, 2.5vw, 1rem);
-    width: 100%;
-    min-width: 0;
-    color: #fff;
-  }
-
-  .focus-mobile-bar > a,
-  .focus-mobile-services > summary {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: inherit;
-    font-size: clamp(.7rem, 2.8vw, .95rem);
-    font-weight: 650;
-    white-space: nowrap;
-  }
-
-  .focus-mobile-services { position: relative; }
-  .focus-mobile-services > summary {
-    list-style: none;
-    cursor: pointer;
-    gap: .35rem;
-  }
-  .focus-mobile-services > summary::-webkit-details-marker { display: none; }
-  .focus-mobile-services > summary::after {
-    content: "";
-    width: .4rem;
-    height: .4rem;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    transform: translateY(-.1rem) rotate(45deg);
-  }
-  .focus-mobile-services-menu {
-    position: absolute;
-    z-index: 60;
-    top: calc(100% + .25rem);
-    left: 50%;
-    display: none;
-    width: min(18rem, 85vw);
-    max-height: min(70vh, 28rem);
-    overflow: auto;
-    padding: .5rem;
-    border: 1px solid rgba(255,255,255,.16);
-    border-radius: .75rem;
-    background: #071827;
-    box-shadow: 0 1rem 2.5rem rgba(0,0,0,.28);
-    transform: translateX(-50%);
-  }
-  .focus-mobile-services[open] .focus-mobile-services-menu { display: grid; }
-  .focus-mobile-services-menu a {
-    padding: .65rem .75rem;
-    border-radius: .4rem;
-    color: #fff;
-    font-size: .85rem;
-  }
-  .focus-mobile-services-menu a:hover { background: rgba(255,255,255,.1); }
-  .focus-mobile-bar .focus-theme-toggle {
-    flex: none;
-    margin: 0 !important;
-  }
-
-  header .focus-brand,
-  header .focus-nav,
-  header [data-slot="navigation-menu"],
-  header [data-slot="sheet-trigger"],
-  header .focus-header-row > div:has([data-slot="sheet-trigger"]),
-  header .shell > div:has([data-slot="sheet-trigger"]) {
-    display: none !important;
-  }
-
   .focus-header .focus-header-row {
-    display: flex !important;
-    justify-content: space-between !important;
-    gap: .5rem !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 2.5rem 2.5rem !important;
+    justify-content: initial !important;
+    column-gap: .5rem !important;
   }
 
   .focus-header .focus-brand {

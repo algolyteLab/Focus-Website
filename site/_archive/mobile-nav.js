@@ -12,6 +12,11 @@
     ['Export Cargo Handling','/services/export-cargo'],
   ]},
   {label:'Facilities', href:'/facilities'},
+  {label:'Sustainability', href:'/sustainability'},
+  {label:'Careers', href:'/careers'},
+  {label:'News', href:'/news'},
+  {label:'FAQs', href:'/faqs'},
+  {label:'Contact', href:'/contact'},
   {label:'Shipment enquiry', href:'/tracking'},
 ];
 
@@ -58,32 +63,35 @@ function buildDrawer(){
 }
 
 function addBurger(){
-  const header = document.querySelector('header');
-  const headerRow = header && (header.querySelector('.focus-header-row') ||
-    Array.from(header.querySelectorAll('.shell')).find(node =>
-      node.querySelector('.focus-brand, [data-slot="navigation-menu"], [data-slot="sheet-trigger"], .focus-nav')));
-  addThemeToggle();
-  if(!headerRow) return;
-  let bar = headerRow.querySelector('.focus-mobile-bar');
-  if(!bar){
-    bar = document.createElement('nav');
-    bar.className = 'focus-mobile-bar';
-    bar.setAttribute('aria-label', 'Mobile navigation');
-    bar.innerHTML = `
-      <a href="/">Home</a>
-      <a href="/about">About</a>
-      <details class="focus-mobile-services">
-        <summary>Services</summary>
-        <div class="focus-mobile-services-menu">
-          ${NAV.find(item=>item.children).children.map(([label, href])=>`<a href="${href}">${label}</a>`).join('')}
-          <a href="/services">All services</a>
-        </div>
-      </details>
-      <a href="/tracking">Shipment enquiry</a>`;
-    headerRow.appendChild(bar);
+  buildDrawer();
+  // Redesign header
+  const headerRow = document.querySelector('.focus-header-row');
+  if(headerRow && !headerRow.querySelector('.focus-mobile-burger')){
+    const btn = document.createElement('button');
+    btn.type='button'; btn.className='focus-mobile-burger'; btn.setAttribute('aria-label','Open menu'); btn.setAttribute('aria-expanded','false');
+    btn.innerHTML='<span></span>';
+    btn.addEventListener('click', ()=>{
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      window.__focusSetMobileOpen(!open);
+    });
+    // place before nav if exists, else at end
+    const nav = headerRow.querySelector('.focus-nav');
+    if(nav) headerRow.insertBefore(btn, nav); else headerRow.appendChild(btn);
   }
-  const theme = headerRow.querySelector('.focus-theme-toggle');
-  if(theme && theme.parentElement !== bar) bar.appendChild(theme);
+
+  // Static Next.js header: replace sheet trigger behavior
+  const sheetBtn = document.querySelector('[data-slot="sheet-trigger"]');
+  if(sheetBtn && !sheetBtn.dataset.focusBound){
+    sheetBtn.dataset.focusBound='1';
+    sheetBtn.classList.add('focus-replaced-burger');
+    sheetBtn.addEventListener('click', (e)=>{
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      const open = document.querySelector('.focus-mobile-drawer')?.classList.contains('open');
+      window.__focusSetMobileOpen(!open);
+    }, true);
+  }
+
+  addThemeToggle();
 }
 
 function currentTheme(){
