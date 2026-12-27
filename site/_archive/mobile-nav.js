@@ -11,12 +11,6 @@
     ['Loose Cargo Handling','/services/loose-cargo'],
     ['Export Cargo Handling','/services/export-cargo'],
   ]},
-  {label:'Facilities', href:'/facilities'},
-  {label:'Sustainability', href:'/sustainability'},
-  {label:'Careers', href:'/careers'},
-  {label:'News', href:'/news'},
-  {label:'FAQs', href:'/faqs'},
-  {label:'Contact', href:'/contact'},
   {label:'Shipment enquiry', href:'/tracking'},
 ];
 

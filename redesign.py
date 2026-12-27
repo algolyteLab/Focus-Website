@@ -1195,7 +1195,7 @@ class Redesign:
             f'<link rel="stylesheet" href="{self.stylesheet_url}">'
             f'<link rel="stylesheet" href="{self.responsive_stylesheet_url}">'
             f'<script src="{self.script_url}" defer></script>'
-            '<script src="/_archive/mobile-nav.js" defer></script></head><body class="focus-site">'
+            '<script src="/_archive/mobile-nav-20261227b.js" defer></script></head><body class="focus-site">'
             f'<a class="focus-skip" href="#main">Skip to content</a>{header(path, navigation, services)}'
             f'<main id="main">{main}</main>'
             f'{footer()}</body></html>'

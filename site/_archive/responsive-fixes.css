@@ -943,13 +943,15 @@ html[data-theme="dark"] body.focus-site :is(.focus-agencies-logos, .focus-organi
 @media (max-width: 48rem) {
   .focus-header .focus-header-row {
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) 2.5rem 2.5rem !important;
+    grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem !important;
     justify-content: initial !important;
     column-gap: .5rem !important;
   }
 
   .focus-header .focus-brand {
     min-width: 0;
+    grid-column: 2;
+    justify-self: center;
   }
 
   .focus-header .focus-brand img {
@@ -963,6 +965,22 @@ html[data-theme="dark"] body.focus-site :is(.focus-agencies-logos, .focus-organi
     width: 2.5rem !important;
     height: 2.5rem !important;
     margin: 0 !important;
+    justify-self: end;
+  }
+
+  .focus-header .focus-header-row > div:last-child {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .focus-header .focus-header-row > div:last-child [data-slot="sheet-trigger"] {
+    margin: 0 !important;
+  }
+
+  .focus-header .focus-theme-toggle {
+    grid-column: 3;
+    grid-row: 1;
     justify-self: end;
   }
 
@@ -995,6 +1013,90 @@ html[data-theme="dark"] body.focus-site :is(.focus-agencies-logos, .focus-organi
 /* Keep the sticky section nav clear of the site header and anchor targets clear of both bars. */
 body.focus-site main .focus-captured > nav[aria-label="On this page"] {
   top: var(--focus-section-nav-top, 4.5rem);
+}
+
+/* Center the brand and keep both controls on the same row in the captured Next header. */
+@media (max-width: 48rem) {
+  .focus-next-header-row {
+    display: grid !important;
+    grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem !important;
+    align-items: center !important;
+    column-gap: .5rem !important;
+    height: 4.5rem !important;
+    min-height: 4.5rem !important;
+    padding-block: 0 !important;
+  }
+
+  .focus-next-header-brand {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    justify-self: center !important;
+    min-width: 0 !important;
+  }
+
+  .focus-next-header-brand img {
+    width: clamp(7.25rem, 32vw, 8.5rem) !important;
+    height: auto !important;
+  }
+
+  .focus-next-header-controls {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    justify-self: start !important;
+    width: 2.5rem !important;
+  }
+
+  .focus-next-header-controls [data-slot="sheet-trigger"] {
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+  }
+
+  .focus-next-header-row > .focus-theme-toggle {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    justify-self: end !important;
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+  }
+
+  body.flex.min-h-full.flex-col > header > .shell {
+    display: grid !important;
+    grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem !important;
+    align-items: center !important;
+    column-gap: .5rem !important;
+  }
+
+  body.flex.min-h-full.flex-col > header > .shell > a:first-child {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    min-width: 0;
+  }
+
+  body.flex.min-h-full.flex-col > header > .shell > a:first-child img {
+    width: clamp(7.25rem, 32vw, 8.5rem) !important;
+    height: auto !important;
+  }
+
+  body.flex.min-h-full.flex-col > header > .shell > div:has(> [data-slot="sheet-trigger"]) {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    width: 2.5rem;
+  }
+
+  body.flex.min-h-full.flex-col > header > .shell [data-slot="sheet-trigger"] {
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+  }
+
+  body.flex.min-h-full.flex-col > header > .shell > .focus-theme-toggle {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    width: 2.5rem !important;
+    height: 2.5rem !important;
+  }
 }
 
 body.focus-site main .focus-captured [id] {

@@ -49,10 +49,10 @@ def ensure_theme_assets(html):
     head = []
     if '/_archive/theme-init.js' not in html:
         head.append('<script src="/_archive/theme-init.js"></script>')
-    if '/_archive/responsive-fixes.css' not in html:
-        head.append('<link rel="stylesheet" href="/_archive/responsive-fixes.css">')
-    if '/_archive/mobile-nav.js' not in html:
-        head.append('<script src="/_archive/mobile-nav.js" defer></script>')
+    if '/_archive/responsive-fixes-20261227.css' not in html:
+        head.append('<link rel="stylesheet" href="/_archive/responsive-fixes-20261227.css">')
+    if '/_archive/mobile-nav-20261227b.js' not in html:
+        head.append('<script src="/_archive/mobile-nav-20261227b.js" defer></script>')
     if not head:
         return html
     return html.replace('</head>', ''.join(head) + '</head>', 1)
